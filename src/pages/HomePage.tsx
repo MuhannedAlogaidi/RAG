@@ -1,8 +1,8 @@
 export default function HomePage() {
   return (
-    <main>
+    <section>
       <h1>Home</h1>
       <p>Baseline home page.</p>
-    </main>
+    </section>
   )
 }
