@@ -1,6 +1,8 @@
-import React from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 
+import PublicLayout from './layouts/PublicLayout'
+import AppLayout from './layouts/AppLayout'
+import AdminLayout from './layouts/AdminLayout'
 import RootLayout from './pages/RootLayout'
 import RouteErrorPage from './pages/RouteErrorPage'
 
@@ -31,22 +33,26 @@ export const router = createBrowserRouter([
     element: <RootLayout />,
     errorElement: <RouteErrorPage />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: ROUTE_SEGMENTS.about, element: <AboutPage /> },
-      { path: ROUTE_SEGMENTS.applicant, element: <ApplicantPage /> },
-
-      // AUTH ROUTES
       {
-        path: ROUTE_SEGMENTS.auth.root,
+        element: <PublicLayout />,
         children: [
-          { path: ROUTE_SEGMENTS.auth.login, element: <LoginPage /> },
-          { path: ROUTE_SEGMENTS.auth.register, element: <RegisterPage /> },
+          { index: true, element: <HomePage /> },
+          { path: ROUTE_SEGMENTS.about, element: <AboutPage /> },
+          { path: ROUTE_SEGMENTS.applicant, element: <ApplicantPage /> },
+          {
+            path: ROUTE_SEGMENTS.auth.root,
+            children: [
+              { path: ROUTE_SEGMENTS.auth.login, element: <LoginPage /> },
+              { path: ROUTE_SEGMENTS.auth.register, element: <RegisterPage /> },
+            ],
+          },
         ],
       },
 
       // APP ROUTES
       {
         path: ROUTE_SEGMENTS.app.root,
+        element: <AppLayout />,
         children: [
           { path: ROUTE_SEGMENTS.app.dashboard, element: <DashboardPage /> },
           { path: ROUTE_SEGMENTS.app.profile, element: <ProfilePage /> },
@@ -56,6 +62,7 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTE_SEGMENTS.admin.root,
+        element: <AdminLayout />,
         children: [{ path: ROUTE_SEGMENTS.admin.users, element: <AdminUsersPage /> }],
       },
 

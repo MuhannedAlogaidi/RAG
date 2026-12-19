@@ -14,10 +14,11 @@ export default function RouteErrorPage() {
   }
 
   // Generic route error
+  const details = error as { statusText?: unknown; message?: unknown } | null | undefined
   return (
     <main data-testid="page-route-error">
       <h1>Something went wrong</h1>
-      <pre>{String((error as any)?.statusText ?? (error as any)?.message ?? error)}</pre>
+      <pre>{String(details?.statusText ?? details?.message ?? error)}</pre>
     </main>
   )
 }

@@ -20,14 +20,7 @@ export default defineConfig({
       reportsDirectory: './coverage',
 
       include: ['src/**/*.{ts,tsx}'],
-      exclude: [
-        'src/test/**',
-        'src/**/*.test.{ts,tsx}',
-        'src/**/*.spec.{ts,tsx}',
-        'src/main.tsx',
-        'src/router.tsx',
-        'src/layouts/**',
-      ],
+      exclude: ['src/test/**', 'src/**/*.test.{ts,tsx}', 'src/**/*.spec.{ts,tsx}', 'src/main.tsx'],
 
       clean: true,
 

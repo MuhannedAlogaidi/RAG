@@ -59,5 +59,6 @@ describe('RouteErrorPage (integration)', () => {
     render(<RouterProvider router={router} />)
 
     expect(await screen.findByTestId('page-route-error')).toBeInTheDocument()
+    expect(screen.getByText('boom')).toBeInTheDocument()
   })
 })
