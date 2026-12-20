@@ -1,6 +1,11 @@
+import { useSyncExternalStore } from 'react'
+import { ROUTES } from '../router/paths'
+import { browserSession } from '../services/auth/session'
+import { hasAdminRole } from '../services/auth/roles'
 import { Link, Outlet } from 'react-router-dom'
 
 export default function RootLayout() {
+  const session = useSyncExternalStore(browserSession.subscribe, browserSession.getSnapshot)
   return (
     <div>
       <header>
@@ -21,9 +26,11 @@ export default function RootLayout() {
             <li>
               <Link to="/app/settings">Settings</Link>
             </li>
-            <li>
-              <Link to="/admin/users">Admin Users</Link>
-            </li>
+            {session.status === 'authenticated' && hasAdminRole(session.roles) && (
+              <li>
+                <Link to={ROUTES.admin.users}>Admin Users</Link>
+              </li>
+            )}
           </ul>
         </nav>
       </header>

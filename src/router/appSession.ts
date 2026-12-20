@@ -4,7 +4,8 @@ import { appDestination } from './loginDestination'
 import { ROUTES } from './paths'
 
 export function loginForApp(pathname: string) {
-  const query = new URLSearchParams({ returnTo: appDestination(pathname) })
+  const returnTo = pathname === ROUTES.admin.users ? ROUTES.admin.users : appDestination(pathname)
+  const query = new URLSearchParams({ returnTo })
   return `${ROUTES.auth.login}?${query}`
 }
 
