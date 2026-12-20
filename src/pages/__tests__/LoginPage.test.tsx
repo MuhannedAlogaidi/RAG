@@ -57,3 +57,12 @@ describe('LoginPage', () => {
     expect(screen.getByText('Login')).toBeInTheDocument()
   })
 })
+
+it('signs out of the demo without calling a server', async () => {
+  browserSession.login('Alex')
+  const current = createMemoryRouter(router.routes, { initialEntries: ['/app/profile'] })
+  render(<RouterProvider router={current} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }))
+  await screen.findByRole('heading', { name: 'Login' })
+  expect(browserSession.getSnapshot().status).toBe('guest')
+})
