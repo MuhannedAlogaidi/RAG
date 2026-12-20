@@ -61,4 +61,19 @@ describe('RouteErrorPage (integration)', () => {
     expect(await screen.findByTestId('page-route-error')).toBeInTheDocument()
     expect(screen.getByText('boom')).toBeInTheDocument()
   })
+
+  it('shows the thrown value when there is no status text or message', async () => {
+    const router = createMemoryRouter([
+      {
+        path: '/',
+        loader: () => Promise.reject('Service unavailable'),
+        hydrateFallbackElement: <div>Loading</div>,
+        element: <div>home</div>,
+        errorElement: <RouteErrorPage />,
+      },
+    ])
+
+    render(<RouterProvider router={router} />)
+    expect(await screen.findByText('Service unavailable')).toBeInTheDocument()
+  })
 })
