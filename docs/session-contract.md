@@ -1,4 +1,4 @@
-# Shared browser session · RPA-60
+# Shared browser session · RPA-60 and RPA-62
 
 The browser app creates one in-memory store before the router mounts. React subscribes through AuthProvider. Loaders read the same store without hooks. A fresh page starts as a guest in the demo. This store belongs to one browser app and must never be shared across server requests.
 
@@ -54,6 +54,30 @@ Calling beginCheck() clears the previous identity and returns a completion funct
 - **Logout** — Clear local identity immediately. Confirm the server revocation endpoint and recovery if revocation fails. Local logout alone does not revoke a server session.
 - **Invalidation** — Revalidate route data and clear account-specific caches on logout or account change. Confirm the server signal for role changes and cross-tab expiry.
 
-RPA-62 covers initial resolution, concurrent requests and reload behavior. RPA-66 covers server logout and cache cleanup. This contract adds no network calls, persistence, automatic expiry timer or route guards.
+## Optional session lookup
+
+The default demo stays in memory. Reloading it starts a guest session. For a development server that supports the proposed contract, set `VITE_SESSION_PATH=/api/session` before starting Vite or building. This path is an example. Do not put credentials in it. Leave it unset until the API owner confirms the endpoint and response format.
+
+The app and admin layout loaders await `browserSession.resolve()` on direct entry, refresh and navigation inside those groups. Public pages do not initiate lookups. Concurrent callers share one pending request. The loader returns null to avoid retaining user details in router data. A future child loader that needs the session must await the same resolver itself. These loaders do not yet restrict access or redirect visitors. RPA-64 and RPA-65 cover enforcement.
+
+With the option enabled, the browser sends a same-origin GET using the existing cookie, disables caching, rejects redirects and times out after ten seconds. Demo login is disabled. A new page can recover an active session only if the server recognizes the cookie. No identity or token is saved in Web Storage.
+
+| Response                                                    | Result                                                              |
+| ----------------------------------------------------------- | ------------------------------------------------------------------- |
+| 200 with a valid active session                             | Keep only the user ID, name, roles and expiry in memory.            |
+| 401 or a past expiry                                        | Clear the identity and show guest state.                            |
+| Other status, malformed payload, timeout or network failure | Clear the identity and report unavailable. The next lookup retries. |
+
+The proposed 200 body uses a UTC timestamp with seconds and optional three-digit milliseconds.
+
+```json
+{
+  "user": { "id": "u1", "name": "Alex" },
+  "roles": ["user"],
+  "expiresAt": "2030-01-01T00:00:00Z"
+}
+```
+
+The expiry timer clears the in-memory identity. A new check cancels the old timer. Logout drops pending results and suppresses further automatic reads in the current page until a new explicit check. Reloading creates a new store and may restore a still-valid server cookie. Server revocation and protected cache cleanup remain RPA-66. No live backend has been verified.
 
 [React external store reference](https://react.dev/reference/react/useSyncExternalStore) · [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)

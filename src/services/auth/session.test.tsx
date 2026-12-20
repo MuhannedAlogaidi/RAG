@@ -8,7 +8,7 @@ const active = {
   status: 'authenticated',
   user: { id: 'u1', name: 'Alex' },
   roles: ['user'],
-  expiresAt: '2030-01-01T00:00:00Z',
+  expiresAt: null,
 } as const satisfies Session
 
 it('clears identity while checking and distinguishes an outage from a guest', () => {

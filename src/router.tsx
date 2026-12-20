@@ -26,12 +26,23 @@ import AdminUsersPage from './pages/admin/AdminUsersPage'
 import ErrorPage from './pages/errors/ErrorPage'
 
 import { ROUTE_SEGMENTS } from './router/paths'
+import { browserSession } from './services/auth/session'
+
+// Await resolution without caching account data in router.loaderData.
+const sessionLookup = {
+  async loader() {
+    await browserSession.resolve()
+    return null
+  },
+  shouldRevalidate: () => true,
+}
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
     errorElement: <RouteErrorPage />,
+    hydrateFallbackElement: <output>Checking session…</output>,
     children: [
       {
         element: <PublicLayout />,
@@ -52,6 +63,7 @@ export const router = createBrowserRouter([
       // APP ROUTES
       {
         path: ROUTE_SEGMENTS.app.root,
+        ...sessionLookup,
         element: <AppLayout />,
         children: [
           { path: ROUTE_SEGMENTS.app.dashboard, element: <DashboardPage /> },
@@ -62,6 +74,7 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTE_SEGMENTS.admin.root,
+        ...sessionLookup,
         element: <AdminLayout />,
         children: [{ path: ROUTE_SEGMENTS.admin.users, element: <AdminUsersPage /> }],
       },
