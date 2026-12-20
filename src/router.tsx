@@ -42,7 +42,7 @@ export const router = createBrowserRouter([
     path: '/',
     element: <RootLayout />,
     errorElement: <RouteErrorPage />,
-    hydrateFallbackElement: <p role="status">Checking session…</p>,
+    hydrateFallbackElement: <output>Checking session…</output>,
     children: [
       {
         element: <PublicLayout />,
