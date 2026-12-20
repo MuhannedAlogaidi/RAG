@@ -80,7 +80,7 @@ The proposed 200 body uses a UTC timestamp with seconds and optional three-digit
 }
 ```
 
-The expiry timer clears the in-memory identity. A new check cancels the old timer. Logout drops pending results and suppresses further automatic reads in the current page until a new explicit check. Reloading creates a new store and may restore a still-valid server cookie. Server revocation and protected cache cleanup remain RPA-66. No live backend has been verified.
+The expiry timer clears the in-memory identity. A new check cancels the old timer. Logout drops pending results and suppresses further automatic reads in the current page until a new explicit check. Reloading creates a new store. See the logout recovery rules below. No live backend has been verified.
 
 [React external store reference](https://react.dev/reference/react/useSyncExternalStore) · [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 
@@ -98,3 +98,11 @@ With both paths unset, the login form accepts a display name for an in-memory de
 Guests visiting `/admin/users` return through login. An authenticated user needs the exact role `admin` from the session. Other users see Access denied with a dashboard link. The admin link and page disappear when the session loses that role. Demo accounts have no roles. Query parameters cannot grant access.
 
 User management is currently a placeholder. Before connecting real data, confirm the role and denial contract with the API owner. Any future data loader must check access itself before fetching. Verify the API independently with sanitized evidence for a missing or expired session (401), a signed-in non-admin (403 without user data) and an authorized administrator (success). Repeat after revoking the role. These server checks remain unverified.
+
+## Sign out and recovery (RPA-66)
+
+The navigation button and AuthProvider call the same sign-out function. It drops the current identity, roles, expiry timer and pending lookup result immediately. The protected outlet unmounts. No separate account-specific query cache exists in this version. Add eviction here before introducing any such cache. The demo needs no server request.
+
+In API mode, set `VITE_LOGOUT_PATH` to the confirmed same-origin endpoint. The proposed contract sends a CSRF-protected POST with an empty JSON object and a ten-second timeout. The server must invalidate the session and expire its cookie. Confirm 204 for successful revocation and 401 for an already absent session. Other responses, missing configuration, redirects and network errors leave sign-out unconfirmed.
+
+On failure, keep the device private and retry once connectivity or server configuration is restored. A non-sensitive `rag.logoutPending` flag in session storage blocks automatic recovery in the same tab after reload until retry succeeds. The flag cannot protect other tabs, closed tabs or browsers with storage disabled. Do not assume a server cookie is invalid until the API confirms it. Before release, verify revocation against the real API and confirm that Back, reload and protected bookmarks require a fresh login.

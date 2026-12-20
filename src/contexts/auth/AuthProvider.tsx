@@ -1,3 +1,4 @@
+import { signOut } from '../../services/auth/signOut'
 import React, { useMemo, useSyncExternalStore } from 'react'
 import { browserSession } from '../../services/auth/session'
 import { AuthContext } from './AuthContext'
@@ -13,7 +14,7 @@ export function AuthProvider({ children }: Readonly<Props>) {
       session,
       user: session.user,
       login: browserSession.login,
-      logout: browserSession.logout,
+      logout: signOut,
     }),
     [session]
   )

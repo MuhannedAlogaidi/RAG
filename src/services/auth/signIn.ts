@@ -1,3 +1,4 @@
+import { authPost } from './authPost'
 import { readSession } from './readSession'
 import { browserSession, type CheckResult } from './session'
 
@@ -10,22 +11,7 @@ async function submitCredentials(
   password: string,
   signal: AbortSignal
 ): Promise<CheckResult> {
-  const token = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content
-  if (!token || !sessionPath || !loginPath?.startsWith('/') || loginPath.startsWith('//')) {
-    throw new Error('Login configuration missing')
-  }
-  const url = new URL(loginPath, location.origin)
-  if (url.origin !== location.origin) throw new Error('Expected same-origin login')
-  const response = await fetch(url, {
-    method: 'POST',
-    mode: 'same-origin',
-    credentials: 'same-origin',
-    cache: 'no-store',
-    redirect: 'error',
-    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': token },
-    body: JSON.stringify({ username, password }),
-    signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
-  })
+  const response = await authPost(loginPath, signal, { username, password })
   if (response.status === 401) return { status: 'guest', user: null }
   if (!response.ok) throw new Error('Login unavailable')
   return readSession(sessionPath)
