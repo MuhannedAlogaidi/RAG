@@ -52,7 +52,7 @@ export function ApplicantForm() {
 
       <div className="row">
         <label>
-          First Name
+          <span>First Name</span>
           <input
             type="text"
             value={form.firstName}
@@ -61,7 +61,7 @@ export function ApplicantForm() {
         </label>
 
         <label>
-          Middle Name
+          <span>Middle Name</span>
           <input
             type="text"
             value={form.middleName}
@@ -70,7 +70,7 @@ export function ApplicantForm() {
         </label>
 
         <label>
-          Last Name
+          <span>Last Name</span>
           <input
             type="text"
             value={form.lastName}
@@ -81,7 +81,7 @@ export function ApplicantForm() {
 
       <div className="row">
         <label>
-          Date of Birth
+          <span>Date of Birth</span>
           <input
             type="date"
             value={form.dob}
@@ -90,7 +90,7 @@ export function ApplicantForm() {
         </label>
 
         <label>
-          Email
+          <span>Email</span>
           <input
             type="email"
             value={form.email}
@@ -100,7 +100,7 @@ export function ApplicantForm() {
       </div>
 
       <label>
-        Country
+        <span>Country</span>
         <select value={form.country} onChange={(e) => updateField('country', e.target.value)}>
           <option value="">Select country</option>
           <option value="us">United States</option>
@@ -119,7 +119,7 @@ export function ApplicantForm() {
             checked={form.gender === 'male'}
             onChange={(e) => updateField('gender', e.target.value)}
           />
-          Male
+          <span>Male</span>
         </label>
 
         <label>
@@ -130,7 +130,7 @@ export function ApplicantForm() {
             checked={form.gender === 'female'}
             onChange={(e) => updateField('gender', e.target.value)}
           />
-          Female
+          <span>Female</span>
         </label>
       </fieldset>
 
@@ -149,7 +149,7 @@ export function ApplicantForm() {
       </fieldset>
 
       <label>
-        About You
+        <span>About You</span>
         <textarea
           rows={4}
           value={form.about}
