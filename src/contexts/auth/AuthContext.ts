@@ -1,12 +1,11 @@
 // Auth context
 import { createContext, useContext } from 'react'
+import type { Session } from '../../services/auth/session'
 
-export type AuthUser = {
-  id: string
-  name: string
-} | null
+export type AuthUser = Session['user']
 
 export type AuthContextValue = {
+  session: Session
   user: AuthUser
   login: (name: string) => void
   logout: () => void
