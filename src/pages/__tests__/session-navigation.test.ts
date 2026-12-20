@@ -35,6 +35,8 @@ it('waits for a shared session before app navigation and checks again across pag
     expect(Object.values(router.state.loaderData)).toEqual([null])
 
     await router.navigate('/app/settings')
+    expect(router.state.location.pathname).toBe('/auth/login')
+    expect(router.state.location.search).toBe('?returnTo=%2Fapp%2Fsettings')
     expect(browserSession.getSnapshot()).toEqual({ status: 'guest', user: null })
     await router.navigate('/admin/users')
     expect(browserSession.getSnapshot()).toEqual({ status: 'unavailable', user: null })
