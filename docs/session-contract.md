@@ -81,3 +81,12 @@ The proposed 200 body uses a UTC timestamp with seconds and optional three-digit
 The expiry timer clears the in-memory identity. A new check cancels the old timer. Logout drops pending results and suppresses further automatic reads in the current page until a new explicit check. Reloading creates a new store and may restore a still-valid server cookie. Server revocation and protected cache cleanup remain RPA-66. No live backend has been verified.
 
 [React external store reference](https://react.dev/reference/react/useSyncExternalStore) · [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+
+## Login and return destinations (RPA-63)
+
+With both paths unset, the login form accepts a display name for an in-memory demo with no roles. Never use the demo as proof of identity. Setting either path disables the demo. Server login requires both paths and a server-issued CSRF token. The following contract is provisional pending API owner confirmation.
+
+- Set `VITE_LOGIN_PATH` and `VITE_SESSION_PATH` to same-origin paths. The server must supply a fresh token in a meta element named `csrf-token`. Never bake tokens into the build.
+- POST JSON containing `username` and `password` with the `X-CSRF-Token` header. The server must validate the token and origin, establish a secure session cookie on success and return 401 for invalid credentials. A successful response triggers a session lookup. Only a confirmed active session allows the redirect.
+- Use one `returnTo` parameter, for example `/auth/login?returnTo=%2Fapp%2Fprofile`. Exact dashboard, profile and settings paths are allowed. The users page requires the server role `admin`. Missing, duplicate or rejected values use the dashboard. Navigation replaces the login history entry.
+- The destination loader checks the session again. Route enforcement and server permissions remain separate work under RPA-64 and RPA-65. Canceling a request or clearing local state cannot revoke a server cookie.
