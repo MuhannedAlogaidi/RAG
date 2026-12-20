@@ -1,7 +1,8 @@
 import { act, isValidElement } from 'react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, matchRoutes, RouterProvider, type RouteObject } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { browserSession } from '../../services/auth/session'
+import { afterEach, describe, expect, it } from 'vitest'
 import AdminLayout from '../../layouts/AdminLayout'
 import AppLayout from '../../layouts/AppLayout'
 import PublicLayout from '../../layouts/PublicLayout'
@@ -28,7 +29,12 @@ function openAt(path: string) {
 }
 
 describe('production route contract', () => {
+  afterEach(() => {
+    cleanup()
+    browserSession.logout()
+  })
   it.each(destinations)('renders %s without redirecting', async (path, heading, layout) => {
+    if (layout === AppLayout) browserSession.login('Alex')
     const current = openAt(path)
     expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument()
     expect(current.state.location.pathname).toBe(path)
@@ -49,6 +55,7 @@ describe('production route contract', () => {
   })
 
   it('keeps the root navigation mounted across groups and Back', async () => {
+    browserSession.login('Alex')
     const current = openAt('/auth/login')
     const navigation = screen.getByRole('navigation')
     fireEvent.click(screen.getByRole('link', { name: 'Profile' }))

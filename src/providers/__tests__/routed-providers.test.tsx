@@ -50,6 +50,8 @@ it('shares state from first render through navigation and Back', async () => {
     expect(screen.getByRole('status')).toHaveTextContent('ready / dark / Alex')
 
     fireEvent.click(screen.getByRole('button', { name: 'Log out' }))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/auth/login'))
+    expect(router.state.location.search).toBe('?returnTo=%2Fapp%2Fprofile')
     window.history.back()
     await waitFor(() => expect(router.state.location.pathname).toBe('/'))
     expect(screen.getByRole('status')).toHaveTextContent('ready / dark / signed out')

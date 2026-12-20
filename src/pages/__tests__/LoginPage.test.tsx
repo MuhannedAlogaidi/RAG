@@ -1,12 +1,15 @@
 import LoginPage from '../auth/LoginPage'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, expect, it } from 'vitest'
 import { router } from '../../router'
 import { loginDestination } from '../../router/loginDestination'
 import { browserSession } from '../../services/auth/session'
 
-afterEach(() => browserSession.logout())
+afterEach(() => {
+  cleanup()
+  browserSession.logout()
+})
 
 it.each([
   '',

@@ -25,6 +25,7 @@ import AdminUsersPage from './pages/admin/AdminUsersPage'
 // error fallback page
 import ErrorPage from './pages/errors/ErrorPage'
 
+import { requireAppSession } from './router/appSession'
 import { ROUTE_SEGMENTS } from './router/paths'
 import { browserSession } from './services/auth/session'
 
@@ -63,7 +64,8 @@ export const router = createBrowserRouter([
       // APP ROUTES
       {
         path: ROUTE_SEGMENTS.app.root,
-        ...sessionLookup,
+        loader: requireAppSession,
+        shouldRevalidate: () => true,
         element: <AppLayout />,
         children: [
           { path: ROUTE_SEGMENTS.app.dashboard, element: <DashboardPage /> },

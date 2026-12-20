@@ -1,10 +1,14 @@
 import { ROUTES } from './paths'
 
+export function appDestination(target: string) {
+  const { dashboard, profile, settings } = ROUTES.app
+  return [dashboard, profile, settings].find((path) => path === target) ?? dashboard
+}
+
 export function loginDestination(search: URLSearchParams, roles: readonly string[]) {
   const targets = search.getAll('returnTo')
-  const { dashboard, profile, settings } = ROUTES.app
-  if (targets.length !== 1) return dashboard
+  if (targets.length !== 1) return ROUTES.app.dashboard
   const [target] = targets
   if (target === ROUTES.admin.users && roles.includes('admin')) return ROUTES.admin.users
-  return [dashboard, profile, settings].find((path) => path === target) ?? dashboard
+  return appDestination(target)
 }
