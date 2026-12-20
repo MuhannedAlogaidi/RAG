@@ -9,7 +9,11 @@ import PublicLayout from '../../layouts/PublicLayout'
 import { router } from '../../router'
 
 // Literal URLs keep the public contract independent of the route constants.
-const destinations: [string, string, typeof PublicLayout | null][] = [
+const destinations: [
+  string,
+  string,
+  typeof PublicLayout | typeof AppLayout | typeof AdminLayout | null,
+][] = [
   ['/', 'Home', PublicLayout],
   ['/about', 'About', PublicLayout],
   ['/applicant', 'Applicant', PublicLayout],
@@ -21,6 +25,15 @@ const destinations: [string, string, typeof PublicLayout | null][] = [
   ['/admin/users', 'Admin Users', AdminLayout],
   ['/error', 'Error', null],
 ]
+
+function signInAdmin() {
+  browserSession.beginCheck()({
+    status: 'authenticated',
+    user: { id: '1', name: 'Alex' },
+    roles: ['admin'],
+    expiresAt: null,
+  })
+}
 
 function openAt(path: string) {
   const memoryRouter = createMemoryRouter(router.routes, { initialEntries: [path] })
@@ -35,6 +48,7 @@ describe('production route contract', () => {
   })
   it.each(destinations)('renders %s without redirecting', async (path, heading, layout) => {
     if (layout === AppLayout) browserSession.login('Alex')
+    if (layout === AdminLayout) signInAdmin()
     const current = openAt(path)
     expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument()
     expect(current.state.location.pathname).toBe(path)
@@ -55,7 +69,7 @@ describe('production route contract', () => {
   })
 
   it('keeps the root navigation mounted across groups and Back', async () => {
-    browserSession.login('Alex')
+    signInAdmin()
     const current = openAt('/auth/login')
     const navigation = screen.getByRole('navigation')
     fireEvent.click(screen.getByRole('link', { name: 'Profile' }))

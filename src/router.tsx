@@ -27,16 +27,6 @@ import ErrorPage from './pages/errors/ErrorPage'
 
 import { requireAppSession } from './router/appSession'
 import { ROUTE_SEGMENTS } from './router/paths'
-import { browserSession } from './services/auth/session'
-
-// Await resolution without caching account data in router.loaderData.
-const sessionLookup = {
-  async loader() {
-    await browserSession.resolve()
-    return null
-  },
-  shouldRevalidate: () => true,
-}
 
 export const router = createBrowserRouter([
   {
@@ -76,7 +66,8 @@ export const router = createBrowserRouter([
 
       {
         path: ROUTE_SEGMENTS.admin.root,
-        ...sessionLookup,
+        loader: requireAppSession,
+        shouldRevalidate: () => true,
         element: <AdminLayout />,
         children: [{ path: ROUTE_SEGMENTS.admin.users, element: <AdminUsersPage /> }],
       },

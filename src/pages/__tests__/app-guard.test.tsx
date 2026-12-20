@@ -23,6 +23,7 @@ function open(path: string, lookup: ReturnType<typeof vi.fn>) {
 
 afterEach(() => {
   cleanup()
+  adminRender.mockClear()
   browserSession.logout()
   vi.unstubAllGlobals()
 })
@@ -109,4 +110,65 @@ it('removes the mounted page when its session expires', async () => {
   }
   expect(await screen.findByRole('heading', { name: 'Login' })).toBeInTheDocument()
   expect(current.state.location.search).toBe('?returnTo=%2Fapp%2Fprofile')
+})
+
+const adminRender = vi.hoisted(() => vi.fn())
+vi.mock('../../pages/admin/AdminUsersPage', async (importOriginal) => {
+  const { default: Page } = await importOriginal<typeof import('../admin/AdminUsersPage')>()
+  return {
+    default: function AdminProbe() {
+      adminRender()
+      return <Page />
+    },
+  }
+})
+
+it('redirects an admin bookmark for a guest without forwarding arbitrary parameters', async () => {
+  const current = open(
+    '/admin/users?role=admin&returnTo=//example.org#data',
+    vi.fn().mockResolvedValue(new Response(null, { status: 401 }))
+  )
+  expect(await screen.findByRole('heading', { name: 'Login' })).toBeInTheDocument()
+  expect(current.state.location.search).toBe('?returnTo=%2Fadmin%2Fusers')
+  expect(screen.queryByRole('link', { name: 'Admin Users' })).not.toBeInTheDocument()
+  expect(adminRender).not.toHaveBeenCalled()
+})
+
+it.each([{ roles: ['user'] }, { roles: [] }, { roles: ['Admin'] }, { roles: ['superadmin'] }])(
+  'never mounts user management for $roles',
+  async ({ roles }) => {
+    const current = open(
+      '/admin/users?role=admin',
+      vi.fn().mockImplementation(() => Promise.resolve(Response.json({ ...active, roles })))
+    )
+    expect(await screen.findByRole('heading', { name: 'Access denied' })).toBeInTheDocument()
+    expect(current.state.location.pathname).toBe('/admin/users')
+    expect(screen.queryByRole('link', { name: 'Admin Users' })).not.toBeInTheDocument()
+    expect(adminRender).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('link', { name: 'Return to dashboard' }))
+    expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
+  }
+)
+
+it('withholds the admin page during an outage and removes it when privileges change', async () => {
+  const lookup = vi
+    .fn()
+    .mockResolvedValueOnce(new Response(null, { status: 503 }))
+    .mockResolvedValueOnce(Response.json({ ...active, roles: ['user', 'admin'] }))
+  open('/admin/users', lookup)
+  expect(await screen.findByRole('alert')).toHaveTextContent('session')
+  expect(adminRender).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
+  expect(await screen.findByRole('heading', { name: 'Admin Users' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Admin Users' })).toBeInTheDocument()
+  let finish!: ReturnType<typeof browserSession.beginCheck>
+  act(() => {
+    finish = browserSession.beginCheck()
+  })
+  expect(screen.queryByTestId('page-admin-users')).not.toBeInTheDocument()
+  adminRender.mockClear()
+  act(() => finish({ ...active, status: 'authenticated' }))
+  expect(screen.getByRole('heading', { name: 'Access denied' })).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: 'Admin Users' })).not.toBeInTheDocument()
+  expect(adminRender).not.toHaveBeenCalled()
 })
