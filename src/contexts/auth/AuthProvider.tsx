@@ -1,33 +1,21 @@
-// Auth provider
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useSyncExternalStore } from 'react'
+import { browserSession } from '../../services/auth/session'
 import { AuthContext } from './AuthContext'
-import type { AuthUser } from './AuthContext'
 
 type Props = {
   children: React.ReactNode
 }
 
 export function AuthProvider({ children }: Readonly<Props>) {
-  const [user, setUser] = useState<AuthUser>(null)
-
-  function login(name: string) {
-    setUser({
-      id: crypto.randomUUID(),
-      name,
-    })
-  }
-
-  function logout() {
-    setUser(null)
-  }
-
+  const session = useSyncExternalStore(browserSession.subscribe, browserSession.getSnapshot)
   const value = useMemo(
     () => ({
-      user,
-      login,
-      logout,
+      session,
+      user: session.user,
+      login: browserSession.login,
+      logout: browserSession.logout,
     }),
-    [user]
+    [session]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
