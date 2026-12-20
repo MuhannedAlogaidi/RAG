@@ -22,9 +22,11 @@ export default function LoginPage() {
     request.current = controller
     setPending(true)
     setError(null)
+    const username = fields.get('username')
+    const passwordValue = fields.get('password')
     const message = await signIn(
-      String(fields.get('username') ?? '').trim(),
-      String(fields.get('password') ?? ''),
+      typeof username === 'string' ? username.trim() : '',
+      typeof passwordValue === 'string' ? passwordValue : '',
       controller.signal
     )
     if (controller.signal.aborted) return

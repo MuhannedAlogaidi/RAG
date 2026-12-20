@@ -91,3 +91,25 @@ it('cancels the pending check on leaving login', () => {
   expect(fetcher.mock.calls[0][1].signal.aborted).toBe(true)
   expect(browserSession.getSnapshot().status).toBe('guest')
 })
+
+it.each(['username', 'password'])(
+  'rejects a file in the %s field before sending credentials',
+  async (field) => {
+    const fetcher = vi.fn()
+    const get = FormData.prototype.get
+    const spy = vi.spyOn(FormData.prototype, 'get').mockImplementation(function (
+      this: FormData,
+      key
+    ) {
+      return key === field ? new File([], 'unexpected.txt') : get.call(this, key)
+    })
+    try {
+      start(fetcher)
+      expect(await screen.findByRole('alert')).toHaveTextContent('required')
+      expect(fetcher).not.toHaveBeenCalled()
+      expect(browserSession.getSnapshot().status).toBe('guest')
+    } finally {
+      spy.mockRestore()
+    }
+  }
+)
