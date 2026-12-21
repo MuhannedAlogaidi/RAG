@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './ApplicantForm.css'
 
 type FormState = {
   firstName: string
@@ -25,8 +24,13 @@ const initialState: FormState = {
   about: '',
 }
 
-export function ApplicantForm() {
-  const [form, setForm] = useState<FormState>(initialState)
+type Props = {
+  initial?: Partial<FormState>
+  pending?: boolean
+  onSave?: (values: FormState) => void
+}
+export function ApplicantForm({ initial, pending, onSave }: Readonly<Props> = {}) {
+  const [form, setForm] = useState<FormState>({ ...initialState, ...initial })
 
   function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -43,7 +47,7 @@ export function ApplicantForm() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    console.log('Submitted form:', form)
+    onSave?.(form)
   }
 
   return (
@@ -55,6 +59,7 @@ export function ApplicantForm() {
           <span>First Name</span>
           <input
             type="text"
+            required
             value={form.firstName}
             onChange={(e) => updateField('firstName', e.target.value)}
           />
@@ -73,6 +78,7 @@ export function ApplicantForm() {
           <span>Last Name</span>
           <input
             type="text"
+            required
             value={form.lastName}
             onChange={(e) => updateField('lastName', e.target.value)}
           />
@@ -80,59 +86,66 @@ export function ApplicantForm() {
       </div>
 
       <div className="row">
-        <label>
-          <span>Date of Birth</span>
-          <input
-            type="date"
-            value={form.dob}
-            onChange={(e) => updateField('dob', e.target.value)}
-          />
-        </label>
+        {!initial && (
+          <label>
+            <span>Date of Birth</span>
+            <input
+              type="date"
+              value={form.dob}
+              onChange={(e) => updateField('dob', e.target.value)}
+            />
+          </label>
+        )}
 
         <label>
           <span>Email</span>
           <input
             type="email"
+            required
             value={form.email}
             onChange={(e) => updateField('email', e.target.value)}
           />
         </label>
       </div>
 
-      <label>
-        <span>Country</span>
-        <select value={form.country} onChange={(e) => updateField('country', e.target.value)}>
-          <option value="">Select country</option>
-          <option value="us">United States</option>
-          <option value="uk">United Kingdom</option>
-          <option value="ca">Canada</option>
-        </select>
-      </label>
-
-      <fieldset>
-        <legend>Gender</legend>
+      {!initial && (
         <label>
-          <input
-            type="radio"
-            name="gender"
-            value="male"
-            checked={form.gender === 'male'}
-            onChange={(e) => updateField('gender', e.target.value)}
-          />
-          <span>Male</span>
+          <span>Country</span>
+          <select value={form.country} onChange={(e) => updateField('country', e.target.value)}>
+            <option value="">Select country</option>
+            <option value="us">United States</option>
+            <option value="uk">United Kingdom</option>
+            <option value="ca">Canada</option>
+          </select>
         </label>
+      )}
 
-        <label>
-          <input
-            type="radio"
-            name="gender"
-            value="female"
-            checked={form.gender === 'female'}
-            onChange={(e) => updateField('gender', e.target.value)}
-          />
-          <span>Female</span>
-        </label>
-      </fieldset>
+      {!initial && (
+        <fieldset>
+          <legend>Gender</legend>
+          <label>
+            <input
+              type="radio"
+              name="gender"
+              value="male"
+              checked={form.gender === 'male'}
+              onChange={(e) => updateField('gender', e.target.value)}
+            />
+            <span>Male</span>
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="gender"
+              value="female"
+              checked={form.gender === 'female'}
+              onChange={(e) => updateField('gender', e.target.value)}
+            />
+            <span>Female</span>
+          </label>
+        </fieldset>
+      )}
 
       <fieldset>
         <legend>Skills</legend>
@@ -157,7 +170,9 @@ export function ApplicantForm() {
         />
       </label>
 
-      <button type="submit">Submit Application</button>
+      <button disabled={pending} type="submit">
+        Submit Application
+      </button>
     </form>
   )
 }

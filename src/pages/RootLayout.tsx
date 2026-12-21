@@ -1,12 +1,16 @@
+import { simulated, useWorkspace } from '../demo/store'
+import { NavLink, useLocation } from 'react-router-dom'
 import { signOut, logoutState, subscribeLogout } from '../services/auth/signOut'
 import { useSyncExternalStore } from 'react'
 import { ROUTES } from '../router/paths'
 import { browserSession } from '../services/auth/session'
 import { hasAdminRole } from '../services/auth/roles'
-import { Link, Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
 
 export default function RootLayout() {
   const session = useSyncExternalStore(browserSession.subscribe, browserSession.getSnapshot)
+  const { me } = useWorkspace()
+  const location = useLocation()
   const logout = useSyncExternalStore(subscribeLogout, logoutState)
   if (logout === 'pending')
     return (
@@ -28,43 +32,67 @@ export default function RootLayout() {
     )
   }
   return (
-    <div>
+    <div className={['shell', me?.dark ? 'dark' : '', me?.compact ? 'compact' : ''].join(' ')}>
+      <a
+        href="#content"
+        className="skip"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('content')?.focus()
+        }}
+      >
+        Skip to content
+      </a>
       <header>
         <nav>
-          <ul>
-            <li>
-              {session.status === 'authenticated' ? (
-                <button type="button" onClick={() => void signOut()}>
+          <NavLink to="/" className="brand">
+            <span aria-hidden="true" />
+            Orbit
+          </NavLink>
+          <div className="links">
+            <NavLink to="/">Open roles</NavLink>
+            <NavLink to="/about">About</NavLink>
+            <NavLink to={ROUTES.app.dashboard}>Dashboard</NavLink>
+            <NavLink to={ROUTES.app.profile}>Profile</NavLink>
+            <NavLink to={ROUTES.app.settings}>Settings</NavLink>
+            {session.status === 'authenticated' && hasAdminRole(session.roles) && (
+              <NavLink to={ROUTES.admin.users}>Admin Users</NavLink>
+            )}
+          </div>
+          <div className="accountLinks">
+            {session.status === 'authenticated' ? (
+              <>
+                <span className="avatar" title={session.user.name}>
+                  {session.user.name.slice(0, 1)}
+                </span>
+                <button className="secondary" onClick={() => void signOut()}>
                   Sign out
                 </button>
-              ) : (
-                <Link to={ROUTES.auth.login}>Login</Link>
-              )}
-            </li>
-            <li>
-              <Link to="/auth/register">Register</Link>
-            </li>
-            <li>
-              <Link to="/app/dashboard">Dashboard</Link>
-            </li>
-            <li>
-              <Link to="/app/profile">Profile</Link>
-            </li>
-            <li>
-              <Link to="/app/settings">Settings</Link>
-            </li>
-            {session.status === 'authenticated' && hasAdminRole(session.roles) && (
-              <li>
-                <Link to={ROUTES.admin.users}>Admin Users</Link>
-              </li>
+              </>
+            ) : (
+              <>
+                <NavLink to={ROUTES.auth.login}>Login</NavLink>
+                <NavLink className="primary" to={ROUTES.auth.register}>
+                  Register
+                </NavLink>
+              </>
             )}
-          </ul>
+          </div>
         </nav>
       </header>
-
-      <main>
-        <Outlet />
+      <main tabIndex={-1} id="content">
+        {simulated && (
+          <div className="demo">
+            <i /> Demo workspace · {me?.name ?? 'Guest'} · Resets on reload
+          </div>
+        )}
+        <div key={location.pathname}>
+          <Outlet />
+        </div>
       </main>
+      <footer>
+        Orbit Careers <span>Sample workspace · Use fictional data only</span>
+      </footer>
     </div>
   )
 }

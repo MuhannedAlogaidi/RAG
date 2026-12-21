@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, createHashRouter } from 'react-router-dom'
 
 import PublicLayout from './layouts/PublicLayout'
 import AppLayout from './layouts/AppLayout'
@@ -28,7 +28,8 @@ import ErrorPage from './pages/errors/ErrorPage'
 import { requireAppSession } from './router/appSession'
 import { ROUTE_SEGMENTS } from './router/paths'
 
-export const router = createBrowserRouter([
+const createRouter = location.protocol === 'file:' ? createHashRouter : createBrowserRouter
+export const router = createRouter([
   {
     path: '/',
     element: <RootLayout />,

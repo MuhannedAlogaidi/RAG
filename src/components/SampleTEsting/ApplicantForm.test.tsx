@@ -23,7 +23,8 @@ describe('ApplicantForm', () => {
   })
 
   it('submits the latest field values and prevents page navigation', () => {
-    render(<ApplicantForm />)
+    const save = vi.fn()
+    render(<ApplicantForm onSave={save} />)
     const change = (label: string, value: string) =>
       fireEvent.change(screen.getByLabelText(label), { target: { value } })
 
@@ -41,23 +42,18 @@ describe('ApplicantForm', () => {
     expect(male).not.toBeChecked()
     fireEvent.click(screen.getByRole('checkbox', { name: 'React' }))
 
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {})
-    try {
-      const submit = screen.getByRole<HTMLButtonElement>('button', { name: /submit/i })
-      expect(fireEvent.submit(submit.form!)).toBe(false)
-      expect(log).toHaveBeenCalledWith('Submitted form:', {
-        firstName: 'Alex',
-        middleName: 'J',
-        lastName: 'Lee',
-        dob: '1990-01-15',
-        email: 'alex@example.com',
-        country: 'ca',
-        gender: 'female',
-        skills: ['React'],
-        about: 'I build websites.',
-      })
-    } finally {
-      log.mockRestore()
-    }
+    const submit = screen.getByRole<HTMLButtonElement>('button', { name: /submit/i })
+    expect(fireEvent.submit(submit.form!)).toBe(false)
+    expect(save).toHaveBeenCalledWith({
+      firstName: 'Alex',
+      middleName: 'J',
+      lastName: 'Lee',
+      dob: '1990-01-15',
+      email: 'alex@example.com',
+      country: 'ca',
+      gender: 'female',
+      skills: ['React'],
+      about: 'I build websites.',
+    })
   })
 })

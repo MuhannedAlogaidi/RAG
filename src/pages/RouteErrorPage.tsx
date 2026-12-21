@@ -9,6 +9,7 @@ export default function RouteErrorPage() {
       <main data-testid="page-not-found">
         <h1>Not Found</h1>
         <p>The page you requested does not exist.</p>
+        <a href={location.protocol === 'file:' ? '#/' : '/'}>Return home</a>
       </main>
     )
   }
@@ -19,6 +20,7 @@ export default function RouteErrorPage() {
     <main data-testid="page-route-error">
       <h1>Something went wrong</h1>
       <pre>{String(details?.statusText ?? details?.message ?? error)}</pre>
+      <a href={location.protocol === 'file:' ? '#/' : '/'}>Return home</a>
     </main>
   )
 }
