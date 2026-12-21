@@ -1,3 +1,4 @@
+import { Screen, Select } from '../ui'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import ApplicantForm from '../components/SampleTEsting/ApplicantForm'
@@ -23,14 +24,13 @@ function Application() {
     )
   return (
     <>
-      <label>
-        Position
-        <select value={title} disabled={request.pending} onChange={(e) => select(e.target.value)}>
-          {jobs.map((j) => (
-            <option key={j.title}>{j.title}</option>
-          ))}
-        </select>
-      </label>
+      <Select
+        label="Position"
+        value={title}
+        disabled={request.pending}
+        options={jobs.map((j) => j.title)}
+        onChange={(e) => select(e.target.value)}
+      />
       <p>{jobs.find((j) => j.title === title)?.description}</p>
       {me ? (
         <>
@@ -91,9 +91,8 @@ function PublicRole() {
 }
 export default function ApplicantPage() {
   return (
-    <section className="panel wide" data-testid="page-applicant">
-      <h1>Applicant</h1>
+    <Screen panel className="wide" data-testid="page-applicant" title="Applicant">
       {simulated ? <Application /> : <PublicRole />}
-    </section>
+    </Screen>
   )
 }

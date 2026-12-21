@@ -1,3 +1,4 @@
+import { ChoiceGroup, Choice, Button, Input, Select, TextArea } from '../../ui'
 import { useState } from 'react'
 
 type FormState = {
@@ -55,124 +56,100 @@ export function ApplicantForm({ initial, pending, onSave }: Readonly<Props> = {}
       <h2>Applicant Information</h2>
 
       <div className="row">
-        <label>
-          <span>First Name</span>
-          <input
-            type="text"
-            required
-            value={form.firstName}
-            onChange={(e) => updateField('firstName', e.target.value)}
-          />
-        </label>
+        <Input
+          label="First Name"
+          type="text"
+          required
+          value={form.firstName}
+          onChange={(e) => updateField('firstName', e.target.value)}
+        />
 
-        <label>
-          <span>Middle Name</span>
-          <input
-            type="text"
-            value={form.middleName}
-            onChange={(e) => updateField('middleName', e.target.value)}
-          />
-        </label>
+        <Input
+          label="Middle Name"
+          type="text"
+          value={form.middleName}
+          onChange={(e) => updateField('middleName', e.target.value)}
+        />
 
-        <label>
-          <span>Last Name</span>
-          <input
-            type="text"
-            required
-            value={form.lastName}
-            onChange={(e) => updateField('lastName', e.target.value)}
-          />
-        </label>
+        <Input
+          label="Last Name"
+          type="text"
+          required
+          value={form.lastName}
+          onChange={(e) => updateField('lastName', e.target.value)}
+        />
       </div>
 
       <div className="row">
         {!initial && (
-          <label>
-            <span>Date of Birth</span>
-            <input
-              type="date"
-              value={form.dob}
-              onChange={(e) => updateField('dob', e.target.value)}
-            />
-          </label>
+          <Input
+            label="Date of Birth"
+            type="date"
+            value={form.dob}
+            onChange={(e) => updateField('dob', e.target.value)}
+          />
         )}
 
-        <label>
-          <span>Email</span>
-          <input
-            type="email"
-            required
-            value={form.email}
-            onChange={(e) => updateField('email', e.target.value)}
-          />
-        </label>
+        <Input
+          label="Email"
+          type="email"
+          required
+          value={form.email}
+          onChange={(e) => updateField('email', e.target.value)}
+        />
       </div>
 
       {!initial && (
-        <label>
-          <span>Country</span>
-          <select value={form.country} onChange={(e) => updateField('country', e.target.value)}>
-            <option value="">Select country</option>
-            <option value="us">United States</option>
-            <option value="uk">United Kingdom</option>
-            <option value="ca">Canada</option>
-          </select>
-        </label>
+        <Select
+          label="Country"
+          value={form.country}
+          options={[
+            { value: '', label: 'Select country' },
+            { value: 'us', label: 'United States' },
+            { value: 'uk', label: 'United Kingdom' },
+            { value: 'ca', label: 'Canada' },
+          ]}
+          onChange={(e) => updateField('country', e.target.value)}
+        />
       )}
 
       {!initial && (
-        <fieldset>
-          <legend>Gender</legend>
-          <label>
-            <input
-              type="radio"
+        <ChoiceGroup legend="Gender">
+          {['Male', 'Female'].map((label) => (
+            <Choice
+              key={label}
+              kind="radio"
               name="gender"
-              value="male"
-              checked={form.gender === 'male'}
+              label={label}
+              value={label.toLowerCase()}
+              checked={form.gender === label.toLowerCase()}
               onChange={(e) => updateField('gender', e.target.value)}
             />
-            <span>Male</span>
-          </label>
-
-          <label>
-            <input
-              type="radio"
-              name="gender"
-              value="female"
-              checked={form.gender === 'female'}
-              onChange={(e) => updateField('gender', e.target.value)}
-            />
-            <span>Female</span>
-          </label>
-        </fieldset>
+          ))}
+        </ChoiceGroup>
       )}
 
-      <fieldset>
-        <legend>Skills</legend>
+      <ChoiceGroup legend="Skills">
         {['JavaScript', 'React', 'Node.js'].map((skill) => (
-          <label key={skill}>
-            <input
-              type="checkbox"
-              checked={form.skills.includes(skill)}
-              onChange={() => toggleSkill(skill)}
-            />
-            {skill}
-          </label>
+          <Choice
+            key={skill}
+            label={skill}
+            checked={form.skills.includes(skill)}
+            onChange={() => toggleSkill(skill)}
+          />
         ))}
-      </fieldset>
+      </ChoiceGroup>
 
-      <label>
-        <span>About You</span>
-        <textarea
-          rows={4}
-          value={form.about}
-          onChange={(e) => updateField('about', e.target.value)}
-        />
-      </label>
+      <TextArea
+        label="About You"
+        rows={4}
+        value={form.about}
+        onChange={(e) => updateField('about', e.target.value)}
+      />
 
-      <button disabled={pending} type="submit">
+      <Button busy={pending} type="submit">
         Submit Application
-      </button>
+      </Button>
     </form>
   )
 }

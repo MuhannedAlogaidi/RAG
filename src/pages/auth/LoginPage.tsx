@@ -1,3 +1,4 @@
+import { Notice, Button, Screen, Input } from '../../ui'
 import { accounts, enter, jobs, simulated } from '../../demo/store'
 import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
@@ -47,11 +48,10 @@ export default function LoginPage() {
   if (simulated) {
     const job = jobs.find((j) => j.title === search.get('apply'))
     return (
-      <section className="panel" data-testid="page-login">
-        <h1>Login</h1>
+      <Screen panel data-testid="page-login" title="Login">
         <p>Choose a fictional account. Changes reset when you reload.</p>
         {accounts().map((p) => (
-          <button
+          <Button
             key={p.id}
             className="account"
             onClick={() => {
@@ -65,52 +65,47 @@ export default function LoginPage() {
           >
             <span>{p.name}</span>
             <span>{p.admin ? 'Administrator' : 'Candidate'} →</span>
-          </button>
+          </Button>
         ))}
         <p>
           <Link to="/auth/register">Create a demo account</Link>
         </p>
-      </section>
+      </Screen>
     )
   }
   return (
-    <section className="panel" data-testid="page-login">
-      <h1>Login</h1>
+    <Screen panel data-testid="page-login" title="Login">
       <p>
         {demoMode
           ? 'Demo only. Use a display name to try the app until you reload.'
           : 'Sign in to access your account.'}
       </p>
       <form method="post" onSubmit={submit} aria-busy={pending} noValidate>
-        <p>
-          <label htmlFor="username">{demoMode ? 'Display name' : 'Username'}</label>{' '}
-          <input
-            id="username"
-            name="username"
-            autoComplete={demoMode ? 'off' : 'username'}
+        <Input
+          label={demoMode ? 'Display name' : 'Username'}
+          id="username"
+          name="username"
+          autoComplete={demoMode ? 'off' : 'username'}
+          required
+          disabled={pending}
+        />
+        {!demoMode && (
+          <Input
+            label="Password"
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
             required
             disabled={pending}
           />
-        </p>
-        {!demoMode && (
-          <p>
-            <label htmlFor="password">Password</label>{' '}
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              disabled={pending}
-            />
-          </p>
         )}
-        <button type="submit" disabled={pending}>
+        <Button type="submit" busy={pending}>
           {demoMode ? 'Start demo' : 'Sign in'}
-        </button>
+        </Button>
       </form>
       <output>{pending && 'Signing in…'}</output>
-      {error && <p role="alert">{error}</p>}
-    </section>
+      {error && <Notice tone="error">{error}</Notice>}
+    </Screen>
   )
 }

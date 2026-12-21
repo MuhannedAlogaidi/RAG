@@ -1,12 +1,12 @@
+import { Grid, Card, Screen } from '../ui'
 export default function AboutPage() {
   return (
-    <section data-testid="page-about">
-      <h1>About</h1>
+    <Screen data-testid="page-about" title="About">
       <p className="lead">
         Orbit is a sample careers portal. Explore both sides of the hiring process with fictional
         data.
       </p>
-      <div className="grid">
+      <Grid>
         {[
           [
             '01',
@@ -24,14 +24,14 @@ export default function AboutPage() {
             'Sign out and choose Sam to review applications and manage roles. Switch back to see the updated status.',
           ],
         ].map(([n, title, text]) => (
-          <article key={n}>
+          <Card key={n}>
             <strong className="eyebrow">{n}</strong>
             <h2>{title}</h2>
             <p>{text}</p>
-          </article>
+          </Card>
         ))}
-      </div>
+      </Grid>
       <p>Demo changes live in this tab until reload. Use sample details only.</p>
-    </section>
+    </Screen>
   )
 }

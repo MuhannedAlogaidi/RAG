@@ -1,3 +1,4 @@
+import { Button, Notice, Screen } from '../ui'
 import { useSyncExternalStore } from 'react'
 import {
   Link,
@@ -21,11 +22,10 @@ export default function AppLayout({ adminOnly = false }: Readonly<{ adminOnly?: 
   if (session.status === 'authenticated') {
     if (adminOnly && !hasAdminRole(session.roles)) {
       return (
-        <section>
-          <h1>Access denied</h1>
+        <Screen title="Access denied">
           <p>You need administrator access to manage users.</p>
           <Link to={ROUTES.app.dashboard}>Return to dashboard</Link>
-        </section>
+        </Screen>
       )
     }
     return <Outlet />
@@ -41,10 +41,10 @@ export default function AppLayout({ adminOnly = false }: Readonly<{ adminOnly?: 
   if (session.status === 'guest') return <Navigate replace to={loginForApp(pathname)} />
   return (
     <section>
-      <p role="alert">We could not check your session. Please try again.</p>
-      <button type="button" onClick={() => void revalidator.revalidate()}>
+      <Notice tone="error">We could not check your session. Please try again.</Notice>
+      <Button type="button" onClick={() => void revalidator.revalidate()}>
         Retry
-      </button>
+      </Button>
     </section>
   )
 }

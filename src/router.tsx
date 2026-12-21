@@ -1,3 +1,5 @@
+import LibraryPage from './pages/LibraryPage'
+import { simulated } from './demo/store'
 import { createBrowserRouter, createHashRouter } from 'react-router-dom'
 
 import PublicLayout from './layouts/PublicLayout'
@@ -40,6 +42,7 @@ export const router = createRouter([
         element: <PublicLayout />,
         children: [
           { index: true, element: <HomePage /> },
+          ...(simulated ? [{ path: 'ui', element: <LibraryPage /> }] : []),
           { path: ROUTE_SEGMENTS.about, element: <AboutPage /> },
           { path: ROUTE_SEGMENTS.applicant, element: <ApplicantPage /> },
           {

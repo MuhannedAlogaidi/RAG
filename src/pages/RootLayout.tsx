@@ -1,8 +1,9 @@
+import { Notice, Button } from '../ui'
 import { simulated, useWorkspace } from '../demo/store'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { signOut, logoutState, subscribeLogout } from '../services/auth/signOut'
 import { useSyncExternalStore } from 'react'
-import { ROUTES } from '../router/paths'
+import { SiteHeader, SiteFooter } from '../sections/Navigation'
 import { browserSession } from '../services/auth/session'
 import { hasAdminRole } from '../services/auth/roles'
 import { Outlet } from 'react-router-dom'
@@ -21,13 +22,13 @@ export default function RootLayout() {
   if (logout === 'failed') {
     return (
       <main>
-        <p role="alert">
+        <Notice tone="error">
           Your local session was cleared. Server sign-out is unconfirmed. Keep this device private
           and retry before leaving.
-        </p>
-        <button type="button" onClick={() => void signOut()}>
+        </Notice>
+        <Button type="button" onClick={() => void signOut()}>
           Retry sign out
-        </button>
+        </Button>
       </main>
     )
   }
@@ -43,43 +44,14 @@ export default function RootLayout() {
       >
         Skip to content
       </a>
-      <header>
-        <nav>
-          <NavLink to="/" className="brand">
-            <span aria-hidden="true" />
-            Orbit
-          </NavLink>
-          <div className="links">
-            <NavLink to="/">Open roles</NavLink>
-            <NavLink to="/about">About</NavLink>
-            <NavLink to={ROUTES.app.dashboard}>Dashboard</NavLink>
-            <NavLink to={ROUTES.app.profile}>Profile</NavLink>
-            <NavLink to={ROUTES.app.settings}>Settings</NavLink>
-            {session.status === 'authenticated' && hasAdminRole(session.roles) && (
-              <NavLink to={ROUTES.admin.users}>Admin Users</NavLink>
-            )}
-          </div>
-          <div className="accountLinks">
-            {session.status === 'authenticated' ? (
-              <>
-                <span className="avatar" title={session.user.name}>
-                  {session.user.name.slice(0, 1)}
-                </span>
-                <button className="secondary" onClick={() => void signOut()}>
-                  Sign out
-                </button>
-              </>
-            ) : (
-              <>
-                <NavLink to={ROUTES.auth.login}>Login</NavLink>
-                <NavLink className="primary" to={ROUTES.auth.register}>
-                  Register
-                </NavLink>
-              </>
-            )}
-          </div>
-        </nav>
-      </header>
+      <SiteHeader
+        account={
+          session.status === 'authenticated'
+            ? { name: session.user.name, admin: hasAdminRole(session.roles) }
+            : undefined
+        }
+        onSignOut={() => void signOut()}
+      />
       <main tabIndex={-1} id="content">
         {simulated && (
           <div className="demo">
@@ -90,9 +62,7 @@ export default function RootLayout() {
           <Outlet />
         </div>
       </main>
-      <footer>
-        Orbit Careers <span>Sample workspace · Use fictional data only</span>
-      </footer>
+      <SiteFooter showLibrary={simulated} />
     </div>
   )
 }

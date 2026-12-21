@@ -1,40 +1,33 @@
+import { FormSection, Screen, Input, TextArea } from '../../ui'
 import { profile, useRequest, useWorkspace } from '../../demo/store'
 import { Feedback, PreviewNote } from '../../demo/Feedback'
 export default function ProfilePage() {
   const { me } = useWorkspace()
   const request = useRequest()
   return (
-    <section className="panel" data-testid="page-profile">
-      <h1>Profile</h1>
+    <Screen panel data-testid="page-profile" title="Profile">
       {me ? (
-        <form
+        <FormSection
           key={me.id}
-          onSubmit={(e) => {
-            e.preventDefault()
-            const fields = new FormData(e.currentTarget)
+          submitLabel="Save profile"
+          busy={request.pending}
+          feedback={<Feedback request={request} />}
+          onSave={(fields) =>
             request.run(
               () => profile(String(fields.get('name')), String(fields.get('bio'))),
               'Profile saved.'
             )
-          }}
+          }
         >
           <p>
             {me.admin ? 'Administrator' : 'Candidate'} · {me.email}
           </p>
-          <label>
-            Display name
-            <input name="name" required maxLength={60} defaultValue={me.name} />
-          </label>
-          <label>
-            Short bio
-            <textarea name="bio" rows={5} maxLength={500} defaultValue={me.bio} />
-          </label>
-          <button disabled={request.pending}>Save profile</button>
-          <Feedback request={request} />
-        </form>
+          <Input label="Display name" name="name" required maxLength={60} defaultValue={me.name} />
+          <TextArea label="Short bio" name="bio" rows={5} maxLength={500} defaultValue={me.bio} />
+        </FormSection>
       ) : (
         <PreviewNote />
       )}
-    </section>
+    </Screen>
   )
 }
