@@ -16,7 +16,8 @@
     "daily-check": "npm run format && npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run build",
     "regression": "npm run format && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run build && npm run preview",
     "full-check": "npm run format && npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run build && npm run preview",
-    "prepare": "husky"
+    "prepare": "husky",
+    "demo": "vite --mode demo"
   },
   "dependencies": {
     "react": "^19.0.0",

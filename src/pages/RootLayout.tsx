@@ -1,12 +1,17 @@
+import { Notice, Button } from '../ui'
+import { simulated, useWorkspace } from '../demo/store'
+import { useLocation } from 'react-router-dom'
 import { signOut, logoutState, subscribeLogout } from '../services/auth/signOut'
 import { useSyncExternalStore } from 'react'
-import { ROUTES } from '../router/paths'
+import { SiteHeader, SiteFooter } from '../sections/Navigation'
 import { browserSession } from '../services/auth/session'
 import { hasAdminRole } from '../services/auth/roles'
-import { Link, Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
 
 export default function RootLayout() {
   const session = useSyncExternalStore(browserSession.subscribe, browserSession.getSnapshot)
+  const { me } = useWorkspace()
+  const location = useLocation()
   const logout = useSyncExternalStore(subscribeLogout, logoutState)
   if (logout === 'pending')
     return (
@@ -17,54 +22,48 @@ export default function RootLayout() {
   if (logout === 'failed') {
     return (
       <main>
-        <p role="alert">
+        <Notice tone="error">
           Your local session was cleared. Server sign-out is unconfirmed. Keep this device private
           and retry before leaving.
-        </p>
-        <button type="button" onClick={() => void signOut()}>
+        </Notice>
+        <Button type="button" onClick={() => void signOut()}>
           Retry sign out
-        </button>
+        </Button>
       </main>
     )
   }
   return (
-    <div>
-      <header>
-        <nav>
-          <ul>
-            <li>
-              {session.status === 'authenticated' ? (
-                <button type="button" onClick={() => void signOut()}>
-                  Sign out
-                </button>
-              ) : (
-                <Link to={ROUTES.auth.login}>Login</Link>
-              )}
-            </li>
-            <li>
-              <Link to="/auth/register">Register</Link>
-            </li>
-            <li>
-              <Link to="/app/dashboard">Dashboard</Link>
-            </li>
-            <li>
-              <Link to="/app/profile">Profile</Link>
-            </li>
-            <li>
-              <Link to="/app/settings">Settings</Link>
-            </li>
-            {session.status === 'authenticated' && hasAdminRole(session.roles) && (
-              <li>
-                <Link to={ROUTES.admin.users}>Admin Users</Link>
-              </li>
-            )}
-          </ul>
-        </nav>
-      </header>
-
-      <main>
-        <Outlet />
+    <div className={['shell', me?.dark ? 'dark' : '', me?.compact ? 'compact' : ''].join(' ')}>
+      <a
+        href="#content"
+        className="skip"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('content')?.focus()
+        }}
+      >
+        Skip to content
+      </a>
+      <SiteHeader
+        showLibrary={simulated}
+        account={
+          session.status === 'authenticated'
+            ? { name: session.user.name, admin: hasAdminRole(session.roles) }
+            : undefined
+        }
+        onSignOut={() => void signOut()}
+      />
+      <main tabIndex={-1} id="content">
+        {simulated && (
+          <div className="demo">
+            <i /> Demo workspace · {me?.name ?? 'Guest'} · Resets on reload
+          </div>
+        )}
+        <div key={location.pathname}>
+          <Outlet />
+        </div>
       </main>
+      <SiteFooter showLibrary={simulated} />
     </div>
   )
 }
