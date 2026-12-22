@@ -8,18 +8,18 @@ describe('ApplicantForm', () => {
     expect(screen.getByRole('button', { name: /submit/i })).toBeInTheDocument()
   })
 
-  it('keeps the other selected skills when a skill is removed', () => {
+  it('keeps the other selected interests when a interest is removed', () => {
     render(<ApplicantForm />)
-    const react = screen.getByRole('checkbox', { name: 'React' })
-    const js = screen.getByRole('checkbox', { name: 'JavaScript' })
-    fireEvent.click(react)
-    fireEvent.click(js)
-    expect(react).toBeChecked()
-    expect(js).toBeChecked()
+    const events = screen.getByRole('checkbox', { name: 'Events' })
+    const updates = screen.getByRole('checkbox', { name: 'Updates' })
+    fireEvent.click(events)
+    fireEvent.click(updates)
+    expect(events).toBeChecked()
+    expect(updates).toBeChecked()
 
-    fireEvent.click(react)
-    expect(react).not.toBeChecked()
-    expect(js).toBeChecked()
+    fireEvent.click(events)
+    expect(events).not.toBeChecked()
+    expect(updates).toBeChecked()
   })
 
   it('submits the latest field values and prevents page navigation', () => {
@@ -40,7 +40,7 @@ describe('ApplicantForm', () => {
     expect(male).toBeChecked()
     fireEvent.click(screen.getByRole('radio', { name: 'Female' }))
     expect(male).not.toBeChecked()
-    fireEvent.click(screen.getByRole('checkbox', { name: 'React' }))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Events' }))
 
     const submit = screen.getByRole<HTMLButtonElement>('button', { name: /submit/i })
     expect(fireEvent.submit(submit.form!)).toBe(false)
@@ -52,7 +52,7 @@ describe('ApplicantForm', () => {
       email: 'alex@example.com',
       country: 'ca',
       gender: 'female',
-      skills: ['React'],
+      interests: ['Events'],
       about: 'I build websites.',
     })
   })

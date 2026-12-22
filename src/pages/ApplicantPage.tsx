@@ -2,14 +2,16 @@ import { Screen, Select } from '../ui'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import ApplicantForm from '../components/SampleTEsting/ApplicantForm'
-import { apply, jobs, simulated, useRequest, useWorkspace } from '../demo/store'
+import { opportunities } from '../demo/opportunities'
+import { apply, simulated, useRequest, useWorkspace } from '../demo/store'
 import { Feedback, PreviewNote } from '../demo/Feedback'
 
 function Application() {
   const [params] = useSearchParams()
   const { me } = useWorkspace()
   const [title, select] = useState(
-    jobs.find((j) => j.title === params.get('job'))?.title ?? jobs[0].title
+    opportunities.find((j) => j.title === params.get('opportunity'))?.title ??
+      opportunities[0].title
   )
   const request = useRequest()
   if (request.message)
@@ -25,13 +27,13 @@ function Application() {
   return (
     <>
       <Select
-        label="Position"
+        label="Opportunity"
         value={title}
         disabled={request.pending}
-        options={jobs.map((j) => j.title)}
+        options={opportunities.map((j) => j.title)}
         onChange={(e) => select(e.target.value)}
       />
-      <p>{jobs.find((j) => j.title === title)?.description}</p>
+      <p>{opportunities.find((j) => j.title === title)?.description}</p>
       {me ? (
         <>
           <p>Use fictional details only. This application stays in the demo.</p>
@@ -50,7 +52,7 @@ function Application() {
                   apply(
                     title,
                     form.about,
-                    form.skills,
+                    form.interests,
                     form.email,
                     [form.firstName, form.middleName, form.lastName].filter(Boolean).join(' ')
                   ),
@@ -71,18 +73,18 @@ function Application() {
     </>
   )
 }
-function PublicRole() {
+function OpportunityDetails() {
   const [params] = useSearchParams()
-  const role = jobs.find((job) => job.title === params.get('job'))
+  const item = opportunities.find((opportunity) => opportunity.title === params.get('opportunity'))
   return (
     <>
-      {role && (
+      {item && (
         <>
-          <h2>{role.title}</h2>
+          <h2>{item.title}</h2>
           <p>
-            {role.team} · {role.location} · {role.type}
+            {item.category} · {item.location} · {item.type}
           </p>
-          <p>{role.description}</p>
+          <p>{item.description}</p>
         </>
       )}
       <PreviewNote />
@@ -92,7 +94,7 @@ function PublicRole() {
 export default function ApplicantPage() {
   return (
     <Screen panel className="wide" data-testid="page-applicant" title="Applicant">
-      {simulated ? <Application /> : <PublicRole />}
+      {simulated ? <Application /> : <OpportunityDetails />}
     </Screen>
   )
 }

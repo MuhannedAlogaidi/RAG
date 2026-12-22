@@ -1,3 +1,4 @@
+import { opportunities } from './opportunities'
 import { useState, useSyncExternalStore } from 'react'
 import { browserSession } from '../services/auth/session'
 
@@ -6,55 +7,11 @@ export const simulated =
   !import.meta.env.VITE_SESSION_PATH &&
   !import.meta.env.VITE_LOGIN_PATH &&
   !import.meta.env.VITE_LOGOUT_PATH
-export const jobs = [
-  {
-    title: 'Product Designer',
-    team: 'Design',
-    location: 'Remote · US',
-    type: 'Full-time',
-    description: 'Design accessible workflows from the first sketch through usability testing.',
-  },
-  {
-    title: 'Frontend Engineer',
-    team: 'Engineering',
-    location: 'New York, NY',
-    type: 'Hybrid',
-    description: 'Build reusable React components and help keep our product fast and accessible.',
-  },
-  {
-    title: 'Product Manager',
-    team: 'Product',
-    location: 'Remote · US',
-    type: 'Full-time',
-    description: 'Turn customer feedback into a roadmap and guide releases across teams.',
-  },
-  {
-    title: 'Brand Designer',
-    team: 'Design',
-    location: 'Chicago, IL',
-    type: 'Hybrid',
-    description: 'Develop a visual language for campaigns, events and digital products.',
-  },
-  {
-    title: 'Platform Engineer',
-    team: 'Engineering',
-    location: 'Remote · US',
-    type: 'Full-time',
-    description: 'Improve observability and developer tooling for our cloud services.',
-  },
-  {
-    title: 'User Researcher',
-    team: 'Design',
-    location: 'Boston, MA',
-    type: 'Hybrid',
-    description: 'Lead product studies and share insights with design and engineering.',
-  },
-]
 export const stages = [
   'Submitted',
   'In review',
-  'Interview',
-  'Offer',
+  'Action required',
+  'Approved',
   'Declined',
   'Withdrawn',
 ] as const
@@ -71,11 +28,11 @@ type Person = {
 export type Submission = {
   id: string
   owner: string
-  job: string
+  opportunity: string
   stage: Stage
   date: string
   note: string
-  skills: string[]
+  interests: string[]
   contact: string
   applicant?: string
 }
@@ -85,39 +42,39 @@ function person(id: string, name: string, email: string, admin = false): Person 
 }
 const initial: Data = {
   people: [
-    person('candidate', 'Maya Chen', 'maya@example.test'),
+    person('applicant', 'Maya Chen', 'maya@example.test'),
     person('reviewer', 'Sam Rivera', 'sam@example.test', true),
     person('lee', 'Jordan Lee', 'lee@example.test'),
   ],
   applications: [
     {
       id: 'A-103',
-      owner: 'candidate',
-      job: 'Product Designer',
+      owner: 'applicant',
+      opportunity: 'Community Workshop',
       stage: 'In review',
       date: 'Dec 12',
-      note: 'I build inclusive design systems.',
-      skills: ['React'],
+      note: 'I would like to join the next workshop.',
+      interests: ['Updates'],
       contact: 'maya@example.test',
     },
     {
       id: 'A-102',
-      owner: 'candidate',
-      job: 'Brand Designer',
-      stage: 'Interview',
+      owner: 'applicant',
+      opportunity: 'Learning Circle',
+      stage: 'Action required',
       date: 'Dec 08',
-      note: 'My work spans print and digital identity.',
-      skills: [],
+      note: 'I can attend the afternoon sessions.',
+      interests: [],
       contact: 'maya@example.test',
     },
     {
       id: 'A-101',
       owner: 'lee',
-      job: 'Platform Engineer',
+      opportunity: 'Resource Request',
       stage: 'Submitted',
       date: 'Dec 04',
-      note: 'I work on developer tools.',
-      skills: ['Node.js'],
+      note: 'I need a shared workspace.',
+      interests: ['Support'],
       contact: 'lee@example.test',
     },
   ],
@@ -197,21 +154,25 @@ export function changeRole(id: string) {
   update({ ...target, admin: !target.admin })
 }
 export function apply(
-  job: string,
+  opportunity: string,
   note: string,
-  skills: string[],
+  interests: string[],
   contact: string,
   applicant: string
 ) {
   const owner = current().id
-  if (!jobs.some((j) => j.title === job)) throw new Error('Choose an open position.')
-  if (data.applications.some((a) => a.owner === owner && a.job === job && a.stage !== 'Withdrawn'))
-    throw new Error('You already applied for this role. Check your dashboard.')
+  if (!opportunities.some((j) => j.title === opportunity)) throw new Error('Choose an opportunity.')
+  if (
+    data.applications.some(
+      (a) => a.owner === owner && a.opportunity === opportunity && a.stage !== 'Withdrawn'
+    )
+  )
+    throw new Error('You already applied for this opportunity. Check your dashboard.')
   const entry: Submission = {
     owner,
-    job,
+    opportunity,
     note,
-    skills,
+    interests,
     contact,
     applicant,
     id: 'A-' + (101 + data.applications.length),

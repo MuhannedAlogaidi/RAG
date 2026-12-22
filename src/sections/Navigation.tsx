@@ -3,9 +3,11 @@ import { Avatar, Button } from '../ui'
 import { ROUTES } from '../router/paths'
 export function SiteHeader({
   account,
+  showLibrary = false,
   onSignOut,
 }: {
   account?: { name: string; admin: boolean }
+  showLibrary?: boolean
   onSignOut: () => void
 }) {
   return (
@@ -16,8 +18,9 @@ export function SiteHeader({
           Orbit
         </NavLink>
         <div className="links">
-          <NavLink to="/">Open roles</NavLink>
+          <NavLink to="/">Opportunities</NavLink>
           <NavLink to="/about">About</NavLink>
+          {showLibrary && <NavLink to="/ui">UI library</NavLink>}
           <NavLink to={ROUTES.app.dashboard}>Dashboard</NavLink>
           <NavLink to={ROUTES.app.profile}>Profile</NavLink>
           <NavLink to={ROUTES.app.settings}>Settings</NavLink>
@@ -47,7 +50,7 @@ export function SiteHeader({
 export function SiteFooter({ showLibrary = false }: { showLibrary?: boolean }) {
   return (
     <footer>
-      Orbit Careers {showLibrary && <NavLink to="/ui">UI library</NavLink>}{' '}
+      Orbit Application Portal {showLibrary && <NavLink to="/ui">UI library</NavLink>}{' '}
       <span>Sample workspace · Use fictional data only</span>
     </footer>
   )

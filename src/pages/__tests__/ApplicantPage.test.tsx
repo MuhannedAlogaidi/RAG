@@ -6,11 +6,11 @@ import ApplicantPage from '../ApplicantPage'
 describe('ApplicantPage', () => {
   it('renders applicant page content', () => {
     render(
-      <MemoryRouter initialEntries={['/applicant?job=Frontend%20Engineer']}>
+      <MemoryRouter initialEntries={['/applicant?opportunity=Project%20Access']}>
         <ApplicantPage />
       </MemoryRouter>
     )
-    expect(screen.getByRole('heading', { name: 'Frontend Engineer' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Project Access' })).toBeInTheDocument()
 
     expect(screen.getByTestId('page-applicant')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Applicant' })).toBeInTheDocument()

@@ -4,16 +4,16 @@ Run `npm run demo` with the session, login and logout endpoints unset. Open **UI
 
 ## Where to make a change
 
-| Layer    | Source                                                                           | Responsibility                                                                                                                       |
-| -------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Theme    | [Globals](../../src/styles/globals.css) and [UI styles](../../src/styles/ui.css) | Color roles, spacing, radius, shadow, focus, responsive layout and dark mode                                                         |
-| Controls | [Controls](../../src/ui/Controls.tsx)                                            | Button, IconButton, Input, TextArea, SearchInput, Select, Choice and ChoiceGroup                                                     |
-| Layout   | [Layout](../../src/ui/Layout.tsx)                                                | Screen, SectionHeader, FormSection, Grid, Card, Metric, Badge, Avatar, Disclosure, Notice, EmptyState, ErrorScreen and ConfirmAction |
-| Data     | [DataTable](../../src/ui/DataTable.tsx)                                          | Typed columns, stable row keys, client-side sort and Pagination                                                                      |
-| Overlays | [Overlays](../../src/ui/Overlays.tsx)                                            | Dialog, slide-out drawer and Dropdown actions                                                                                        |
-| Patterns | [Patterns](../../src/ui/Patterns.tsx)                                            | ButtonGroup, Stepper, Progress, Skeleton, Chip and Toast                                                                             |
-| Careers  | [Sections](../../src/sections)                                                   | SiteHeader, SiteFooter, JobSearchHero, JobFilters, JobCard, ApplicationStats, StageBadge, ApplicationDetails and PeopleTable         |
-| Routes   | [Pages](../../src/pages)                                                         | Session and role checks, request state, persistence callbacks and section composition                                                |
+| Layer    | Source                                                                           | Responsibility                                                                                                                            |
+| -------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Theme    | [Globals](../../src/styles/globals.css) and [UI styles](../../src/styles/ui.css) | Color roles, spacing, radius, shadow, focus, responsive layout and dark mode                                                              |
+| Controls | [Controls](../../src/ui/Controls.tsx)                                            | Button, IconButton, Input, TextArea, SearchInput, Select, Choice and ChoiceGroup                                                          |
+| Layout   | [Layout](../../src/ui/Layout.tsx)                                                | Screen, SectionHeader, FormSection, Grid, Card, Metric, Badge, Avatar, Disclosure, Notice, EmptyState, ErrorScreen and ConfirmAction      |
+| Data     | [DataTable](../../src/ui/DataTable.tsx)                                          | Typed columns, stable row keys, client-side sort and Pagination                                                                           |
+| Overlays | [Overlays](../../src/ui/Overlays.tsx)                                            | Dialog, slide-out drawer and Dropdown actions                                                                                             |
+| Patterns | [Patterns](../../src/ui/Patterns.tsx)                                            | ButtonGroup, Stepper, Progress, Skeleton, Chip and Toast                                                                                  |
+| Portal   | [Sections](../../src/sections)                                                   | SiteHeader, SiteFooter, SearchHero, OpportunityFilters, OpportunityCard, ApplicationStats, StageBadge, ApplicationDetails and PeopleTable |
+| Routes   | [Pages](../../src/pages)                                                         | Session and role checks, request state, persistence callbacks and section composition                                                     |
 
 ## Compose a screen
 
@@ -22,12 +22,12 @@ Import the shared exports from [ui](../../src/ui/index.ts). Pass business operat
 ```tsx
 import { FormSection, Input, Screen, Select } from '../ui'
 
-export function JobEditor({ save }: { save: (fields: FormData) => void }) {
+export function OpportunityEditor({ save }: { save: (fields: FormData) => void }) {
   return (
-    <Screen title="Edit position" panel>
-      <FormSection submitLabel="Save position" onSave={save}>
+    <Screen title="Edit opportunity" panel>
+      <FormSection submitLabel="Save opportunity" onSave={save}>
         <Input label="Title" name="title" required />
-        <Select label="Team" name="team" options={['Design', 'Engineering']} />
+        <Select label="Category" name="category" options={['Events', 'Resources']} />
       </FormSection>
     </Screen>
   )

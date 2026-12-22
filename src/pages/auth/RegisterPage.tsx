@@ -16,7 +16,7 @@ function Registration() {
         }, '')
       }}
     >
-      <p>Create a candidate in this demo. Use fictional details only.</p>
+      <p>Create a user in this demo. Use fictional details only.</p>
       <Input label="Full name" name="name" required maxLength={60} autoComplete="off" />
       <Input
         label="Email"

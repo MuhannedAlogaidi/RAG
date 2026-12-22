@@ -340,3 +340,15 @@ progress,
   height: 12px;
   border-radius: 2px;
 }
+
+.practice {
+  max-width: none;
+  background: var(--wash);
+  border-radius: var(--radius);
+  padding: var(--space-16);
+  margin: 0;
+}
+.practice strong {
+  color: var(--accent);
+  margin-right: var(--space-8);
+}

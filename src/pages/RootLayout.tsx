@@ -45,6 +45,7 @@ export default function RootLayout() {
         Skip to content
       </a>
       <SiteHeader
+        showLibrary={simulated}
         account={
           session.status === 'authenticated'
             ? { name: session.user.name, admin: hasAdminRole(session.roles) }

@@ -9,7 +9,7 @@ type FormState = {
   email: string
   country: string
   gender: string
-  skills: string[]
+  interests: string[]
   about: string
 }
 
@@ -21,7 +21,7 @@ const initialState: FormState = {
   email: '',
   country: '',
   gender: '',
-  skills: [],
+  interests: [],
   about: '',
 }
 
@@ -37,12 +37,12 @@ export function ApplicantForm({ initial, pending, onSave }: Readonly<Props> = {}
     setForm((prev) => ({ ...prev, [key]: value }))
   }
 
-  function toggleSkill(skill: string) {
+  function toggleInterest(interest: string) {
     setForm((prev) => ({
       ...prev,
-      skills: prev.skills.includes(skill)
-        ? prev.skills.filter((s) => s !== skill)
-        : [...prev.skills, skill],
+      interests: prev.interests.includes(interest)
+        ? prev.interests.filter((s) => s !== interest)
+        : [...prev.interests, interest],
     }))
   }
 
@@ -129,13 +129,13 @@ export function ApplicantForm({ initial, pending, onSave }: Readonly<Props> = {}
         </ChoiceGroup>
       )}
 
-      <ChoiceGroup legend="Skills">
-        {['JavaScript', 'React', 'Node.js'].map((skill) => (
+      <ChoiceGroup legend="Interests">
+        {['Updates', 'Events', 'Support'].map((interest) => (
           <Choice
-            key={skill}
-            label={skill}
-            checked={form.skills.includes(skill)}
-            onChange={() => toggleSkill(skill)}
+            key={interest}
+            label={interest}
+            checked={form.interests.includes(interest)}
+            onChange={() => toggleInterest(interest)}
           />
         ))}
       </ChoiceGroup>

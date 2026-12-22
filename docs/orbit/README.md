@@ -2,9 +2,7 @@
 
 [Landing page HTML](Orbit_Landing.html) · [Earlier standalone demo](Orbit_Demo.html) · [React demo walkthrough](../ui-demo.md)
 
-Download either HTML file and open it locally. Both are frozen previews. Use `npm run demo` from the repository root for the current React flows. Use fictional details only. Reloading resets the workspace.
-
-The landing page uses the [mountain panorama](../../src/styles/mountains.png). The React version uses the existing sample roles and account chooser. The boards also illustrate future screens and provider options.
+The HTML previews and boards preserve the original recruitment concept. The current React demo uses a generic application portal. Run `npm run demo` and open **UI library** to practice the building blocks. See the [component guide](components.md).
 
 ## Original concepts
 

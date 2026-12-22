@@ -1,5 +1,6 @@
 import { Notice, Button, Screen, Input } from '../../ui'
-import { accounts, enter, jobs, simulated } from '../../demo/store'
+import { opportunities } from '../../demo/opportunities'
+import { accounts, enter, simulated } from '../../demo/store'
 import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -46,7 +47,7 @@ export default function LoginPage() {
   }
 
   if (simulated) {
-    const job = jobs.find((j) => j.title === search.get('apply'))
+    const opportunity = opportunities.find((j) => j.title === search.get('apply'))
     return (
       <Screen panel data-testid="page-login" title="Login">
         <p>Choose a fictional account. Changes reset when you reload.</p>
@@ -58,13 +59,18 @@ export default function LoginPage() {
               enter(p.id)
               const destination = loginDestination(search, p.admin ? ['admin'] : [])
               const target = p.admin && !search.has('returnTo') ? '/admin/users' : destination
-              void navigate(job ? '/applicant?job=' + encodeURIComponent(job.title) : target, {
-                replace: true,
-              })
+              void navigate(
+                opportunity
+                  ? '/applicant?opportunity=' + encodeURIComponent(opportunity.title)
+                  : target,
+                {
+                  replace: true,
+                }
+              )
             }}
           >
             <span>{p.name}</span>
-            <span>{p.admin ? 'Administrator' : 'Candidate'} →</span>
+            <span>{p.admin ? 'Admin' : 'User'} →</span>
           </Button>
         ))}
         <p>

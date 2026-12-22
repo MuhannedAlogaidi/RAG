@@ -50,7 +50,7 @@ export function PeopleTable({
             key: 'role',
             header: 'Role',
             sortValue: (p) => Number(!p.admin),
-            render: (p) => <Badge>{p.admin ? 'Admin' : 'Candidate'}</Badge>,
+            render: (p) => <Badge>{p.admin ? 'Admin' : 'User'}</Badge>,
           },
           {
             key: 'action',

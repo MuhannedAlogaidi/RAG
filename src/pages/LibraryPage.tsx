@@ -26,8 +26,9 @@ import {
   TextArea,
   Toast,
 } from '../ui'
-import { jobs, stages } from '../demo/store'
-import { JobCard } from '../sections/Jobs'
+import { opportunities } from '../demo/opportunities'
+import { stages } from '../demo/store'
+import { OpportunityCard } from '../sections/Opportunities'
 import { ApplicationDetails, StageBadge } from '../sections/Applications'
 
 const groups = ['Foundations', 'Controls', 'Tables', 'Feedback', 'Sections'] as const
@@ -48,8 +49,8 @@ function Foundations() {
       <div className="samples">
         <Card>
           <h3>Typography</h3>
-          <div className="type-sample">Find your next role.</div>
-          <p>Body · Explore open positions and track your applications.</p>
+          <div className="type-sample">Explore and apply.</div>
+          <p>Body · Explore open opportunities and track your applications.</p>
           <span className="meta">Caption · Updated today</span>
         </Card>
         <Card>
@@ -76,7 +77,7 @@ function Foundations() {
 }
 function Controls() {
   const [email, setEmail] = useState('maya@')
-  const [skills, setSkills] = useState(['React', 'TypeScript'])
+  const [interests, setInterests] = useState(['Events', 'Support'])
   const [message, notify] = useState('')
   return (
     <>
@@ -115,28 +116,34 @@ function Controls() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <Select label="Team" options={['Engineering', 'Design', 'Product']} />
-          <TextArea label="Cover note" rows={3} hint="Use fictional details only." />
-          <Input type="date" label="Available from" />
+          <Select
+            label="Category"
+            options={[...new Set(opportunities.map((item) => item.category))]}
+          />
+          <TextArea label="Notes" rows={3} hint="Use fictional details only." />
+          <Input type="date" label="Start date" />
         </Card>
         <Card>
           <h3>Choices</h3>
-          <Choice label="Job alerts" kind="switch" defaultChecked />
-          <Choice label="Remote only" />
+          <Choice label="Email updates" kind="switch" defaultChecked />
+          <Choice label="Saved only" />
           <ChoiceGroup legend="Schedule">
-            <Choice label="Full-time" name="schedule" kind="radio" defaultChecked />
-            <Choice label="Part-time" name="schedule" kind="radio" />
+            <Choice label="Daily" name="schedule" kind="radio" defaultChecked />
+            <Choice label="Weekly" name="schedule" kind="radio" />
           </ChoiceGroup>
-          <Input label="Experience in years" type="range" min={0} max={10} />
-          <Input label="Resume" type="file" accept=".pdf,.docx" hint="Local selection only" />
+          <Input label="Priority" type="range" min={0} max={10} />
+          <Input label="Attachment" type="file" accept=".pdf,.docx" hint="Local selection only" />
           <div className="actions">
-            {skills.map((skill) => (
-              <Chip key={skill} onRemove={() => setSkills(skills.filter((s) => s !== skill))}>
-                {skill}
+            {interests.map((interest) => (
+              <Chip
+                key={interest}
+                onRemove={() => setInterests(interests.filter((s) => s !== interest))}
+              >
+                {interest}
               </Chip>
             ))}
-            {skills.length < 2 && (
-              <Button variant="quiet" onClick={() => setSkills(['React', 'TypeScript'])}>
+            {interests.length < 2 && (
+              <Button variant="quiet" onClick={() => setInterests(['Events', 'Support'])}>
                 Restore
               </Button>
             )}
@@ -152,30 +159,30 @@ function Tables() {
   return (
     <>
       <SearchInput
-        label="Search positions"
+        label="Search opportunities"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
       <DataTable
         key={query}
-        caption="Open positions"
+        caption="Open opportunities"
         pageSize={3}
-        rowKey={(job) => job.title}
-        rows={jobs.filter((j) => j.title.toLowerCase().includes(query.toLowerCase()))}
+        rowKey={(opportunity) => opportunity.title}
+        rows={opportunities.filter((j) => j.title.toLowerCase().includes(query.toLowerCase()))}
         columns={[
           {
             key: 'title',
-            header: 'Position',
+            header: 'Opportunity',
             sortValue: (j) => j.title,
             render: (j) => (
-              <Link to={'/applicant?job=' + encodeURIComponent(j.title)}>{j.title}</Link>
+              <Link to={'/applicant?opportunity=' + encodeURIComponent(j.title)}>{j.title}</Link>
             ),
           },
           {
-            key: 'team',
-            header: 'Team',
-            sortValue: (j) => j.team,
-            render: (j) => <Badge>{j.team}</Badge>,
+            key: 'category',
+            header: 'Category',
+            sortValue: (j) => j.category,
+            render: (j) => <Badge>{j.category}</Badge>,
           },
           {
             key: 'city',
@@ -198,7 +205,7 @@ function FeedbackSamples() {
             <p>Your application is ready for review.</p>
           </Dialog>
           <Dialog drawer trigger="Open drawer" title="Notifications">
-            <Notice>Interview scheduled</Notice>
+            <Notice>Application updated</Notice>
           </Dialog>
         </div>
       </Card>
@@ -212,11 +219,11 @@ function FeedbackSamples() {
         <Card>
           <h3>Loading</h3>
           <Progress label="Uploading · 65%" value={65} />
-          <Skeleton label="Loading roles" />
+          <Skeleton label="Loading items" />
         </Card>
       </div>
-      <EmptyState title="No saved roles">
-        <Link to="/">Browse roles</Link>
+      <EmptyState title="No saved items">
+        <Link to="/">Browse opportunities</Link>
       </EmptyState>
     </>
   )
@@ -226,23 +233,23 @@ function Sections() {
     <>
       <Stepper
         label="Application stages"
-        steps={['Apply', 'Review', 'Interview', 'Decision']}
+        steps={['Apply', 'Review', 'Follow-up', 'Decision']}
         current={2}
       />
       <Grid>
-        {jobs.slice(0, 3).map((job) => (
-          <JobCard key={job.title} job={job} />
+        {opportunities.slice(0, 3).map((opportunity) => (
+          <OpportunityCard key={opportunity.title} opportunity={opportunity} />
         ))}
       </Grid>
       <ApplicationDetails
         application={{
           id: 'A-108',
           owner: 'demo',
-          job: 'Frontend Engineer',
-          stage: 'Interview',
+          opportunity: 'Project Access',
+          stage: 'Action required',
           date: 'Dec 21',
-          note: 'Video interview scheduled.',
-          skills: ['React'],
+          note: 'Please confirm your preferred date.',
+          interests: ['Events'],
           contact: 'maya@example.test',
         }}
       />
@@ -268,6 +275,18 @@ function Sections() {
     </>
   )
 }
+const exercises = {
+  Foundations:
+    'Compare the text, spacing and status colors. Try dark mode in Settings with a demo account.',
+  Controls:
+    'Correct the email, change the schedule and try the dropdown. Notice how disabled and busy buttons behave.',
+  Tables:
+    'Sort by category, go to the next page, then search for Project. Clear the search to restore the list.',
+  Feedback:
+    'Open a dialog or drawer and press Escape to close it. Compare success, warning and error messages.',
+  Sections:
+    'Open an opportunity card, then try the application form. Expand Explore screens to practice navigation.',
+}
 const panels = { Foundations, Controls, Tables, Feedback: FeedbackSamples, Sections }
 export default function LibraryPage() {
   const [group, setGroup] = useState<(typeof groups)[number]>('Foundations')
@@ -276,6 +295,10 @@ export default function LibraryPage() {
     <Screen title="UI library" className="library">
       <ButtonGroup label="Component category" options={groups} value={group} onChange={setGroup} />
       <section aria-label={group}>
+        <p className="practice" aria-live="polite">
+          <strong>Try it </strong>
+          {exercises[group]}
+        </p>
         <Panel />
       </section>
     </Screen>

@@ -16,13 +16,13 @@ export default function DashboardPage() {
           <ApplicationStats applications={applications} />
           <SectionHeader title="My applications">
             <Link className="more" to="/">
-              Browse positions ↗
+              Browse opportunities ↗
             </Link>
           </SectionHeader>
           <Feedback request={request} />
           {!applications.length && (
             <EmptyState title="No applications yet">
-              Choose an open position to get started.
+              Choose an opportunity to get started.
             </EmptyState>
           )}
           {applications.map((a) => (

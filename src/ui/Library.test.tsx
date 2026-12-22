@@ -75,19 +75,19 @@ it('sorts numeric rows before slicing and preserves the input array', () => {
   expect(screen.getByRole('columnheader')).toHaveAttribute('aria-sort', 'descending')
   expect(screen.getAllByRole('cell').map((c) => c.textContent)).toEqual(['12', '3'])
 })
-it('shows the real job components and filters the table independently', () => {
+it('shows the real opportunity components and filters the table independently', () => {
   gallery()
   click('Tables')
   click('Next')
-  click('Position')
+  click('Opportunity')
   expect(screen.getByText('Page 1 of 2')).toBeVisible()
   const input = screen.getByRole('searchbox')
   fireEvent.change(input, { target: { value: 'nothing' } })
   expect(screen.getByText('No results')).toBeVisible()
-  fireEvent.change(input, { target: { value: 'frontend' } })
+  fireEvent.change(input, { target: { value: 'project' } })
   expect(within(screen.getByRole('table')).getByRole('link')).toHaveAttribute(
     'href',
-    '/applicant?job=Frontend%20Engineer'
+    '/applicant?opportunity=Project%20Access'
   )
   click('Sections')
   expect(screen.getByText('Explore screens')).toBeInTheDocument()
@@ -100,7 +100,7 @@ it('demonstrates feedback, chip removal and field validation', () => {
   click('Dismiss')
   click('Edit')
   click('Delete')
-  click('Remove React')
+  click('Remove Events')
   click('Restore')
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'alex@example.test' } })
   expect(screen.queryByText('Enter a complete email address.')).not.toBeInTheDocument()

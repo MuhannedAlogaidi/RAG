@@ -4,8 +4,8 @@ import { Grid, Metric, Disclosure, Badge } from '../ui'
 const tones = {
   Submitted: 'neutral',
   'In review': 'info',
-  Interview: 'warning',
-  Offer: 'positive',
+  'Action required': 'warning',
+  Approved: 'positive',
   Declined: 'negative',
   Withdrawn: 'neutral',
 } as const
@@ -16,7 +16,7 @@ export function ApplicationStats({ applications }: { applications: readonly Subm
   return (
     <Grid className="stats">
       <Metric label="All applications" value={applications.length} />
-      {['Interview', 'Offer'].map((stage) => (
+      {['Action required', 'Approved'].map((stage) => (
         <Metric
           key={stage}
           label={stage}
@@ -39,7 +39,7 @@ export function ApplicationDetails({
     <Disclosure
       summary={
         <>
-          {a.job}
+          {a.opportunity}
           {applicant && ' · ' + applicant} <StageBadge stage={a.stage} />
         </>
       }
@@ -48,7 +48,7 @@ export function ApplicationDetails({
         {a.id} · {a.date} · {a.contact}
       </p>
       <p>{a.note}</p>
-      {a.skills.length > 0 && <p>{a.skills.join(' · ')}</p>}
+      {a.interests.length > 0 && <p>{a.interests.join(' · ')}</p>}
       {children}
     </Disclosure>
   )

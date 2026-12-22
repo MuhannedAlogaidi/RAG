@@ -24,13 +24,13 @@ function link(name: string) {
   fireEvent.click(screen.getByRole('link', { name }))
 }
 
-it('filters jobs, applies as a candidate and lets an administrator review the submission', async () => {
+it('filters opportunities, applies as an applicant and lets an admin review the submission', async () => {
   open('/')
-  fill('Search roles', 'nothing')
+  fill('Search opportunities', 'nothing')
   await click(/Clear filters/)
-  fill('Filter by team', 'Engineering')
-  fill('Search roles', 'Frontend')
-  link('View role')
+  fill('Filter by category', 'Resources')
+  fill('Search opportunities', 'Project')
+  link('View details')
   link('Choose account →')
   await click(/Maya Chen/)
   fill('About You', 'Sample application')
@@ -45,7 +45,7 @@ it('filters jobs, applies as a candidate and lets an administrator review the su
   const details = screen.getByText('Sample application').closest('details')!
   fireEvent.click(details.querySelector('summary')!)
   fireEvent.change(within(details).getByLabelText('Application status'), {
-    target: { value: 'Interview' },
+    target: { value: 'Action required' },
   })
   await screen.findByText('Status updated.')
   fill('Search people', 'Jordan')
@@ -57,7 +57,7 @@ it('filters jobs, applies as a candidate and lets an administrator review the su
   await click(/Maya Chen/)
   link('Dashboard')
   const item = (await screen.findByText('Sample application')).closest('details')!
-  expect(item).toHaveTextContent('Interview')
+  expect(item).toHaveTextContent('Action required')
   fireEvent.click(item.querySelector('summary')!)
   fireEvent.click(within(item).getByText('Withdraw application'))
   await click(/Confirm withdrawal/)
@@ -92,10 +92,10 @@ it('registers an isolated account and saves profile and appearance changes', asy
 it('rejects invalid demo writes and cross-account actions', () => {
   expect(() => enter('missing')).toThrow()
   expect(() => register(' ', 'bad')).toThrow()
-  enter('candidate')
-  expect(() => changeRole('candidate')).toThrow()
+  enter('applicant')
+  expect(() => changeRole('applicant')).toThrow()
   expect(() => apply('Missing', '', [], '', '')).toThrow()
-  expect(() => apply('Product Designer', '', [], '', '')).toThrow()
+  expect(() => apply('Community Workshop', '', [], '', '')).toThrow()
   expect(() => setStage('A-101', 'Withdrawn')).toThrow()
   enter('reviewer')
   expect(() => changeRole('reviewer')).toThrow()

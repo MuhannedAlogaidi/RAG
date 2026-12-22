@@ -3,15 +3,15 @@ export default function AboutPage() {
   return (
     <Screen data-testid="page-about" title="About">
       <p className="lead">
-        Orbit is a sample careers portal. Explore both sides of the hiring process with fictional
-        data.
+        Orbit is a practice app for learning web UI patterns. Use sample accounts to explore forms,
+        tables, filters and permission-based navigation.
       </p>
       <Grid>
         {[
           [
             '01',
             'Explore',
-            'Search six open positions by team or location. Choose a role to see the application form.',
+            'Search six open opportunities by category or location. Choose an opportunity to see the application form.',
           ],
           [
             '02',

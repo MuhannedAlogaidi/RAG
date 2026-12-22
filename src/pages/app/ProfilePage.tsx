@@ -20,7 +20,7 @@ export default function ProfilePage() {
           }
         >
           <p>
-            {me.admin ? 'Administrator' : 'Candidate'} · {me.email}
+            {me.admin ? 'Admin' : 'User'} · {me.email}
           </p>
           <Input label="Display name" name="name" required maxLength={60} defaultValue={me.name} />
           <TextArea label="Short bio" name="bio" rows={5} maxLength={500} defaultValue={me.bio} />
