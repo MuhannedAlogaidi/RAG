@@ -1,5 +1,11 @@
 # Orbit design gallery
 
+[Milestone summary and page-by-page index](Orbit_Milestone_Summary.pdf) · [Interactive UI practice](Orbit_UI_Practice.html)
+
+Download the practice HTML and open it in a browser. Use fictional data only. Reloading resets the demo.
+
+## Earlier previews
+
 [Landing page HTML](Orbit_Landing.html) · [Earlier standalone demo](Orbit_Demo.html) · [React demo walkthrough](../ui-demo.md)
 
 The HTML previews and boards preserve the original recruitment concept. The current React demo uses a generic application portal. Run `npm run demo` and open **UI library** to practice the building blocks. See the [component guide](components.md).
