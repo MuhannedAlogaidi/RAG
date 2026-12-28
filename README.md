@@ -2,6 +2,8 @@
 
 Build and test common web app patterns in a generic application portal. Start with a single input, follow it into an application form, then review the same submission as an admin. The sample data lives in memory.
 
+[Orbit project catalog](docs/orbit/Orbit_Project_Catalog.pdf) · Browse the screen guides, diagrams and learning roadmap. Page 3 lists changes since the original snapshot.
+
 ## Start here
 
 Use Node.js 22.12+ or a compatible release and npm. The checked-in Vite version also supports Node 20.19+. The following commands reproduce the demo from [PR #16](https://github.com/MuhannedAlogaidi/RAG/pull/16) in a new folder.
@@ -9,11 +11,11 @@ Use Node.js 22.12+ or a compatible release and npm. The checked-in Vite version 
 ```sh
 git clone --branch feat/orbit-careers-ui https://github.com/MuhannedAlogaidi/RAG.git orbit-practice
 cd orbit-practice
-npm ci --legacy-peer-deps
+npm ci
 npm run demo
 ```
 
-The install flag matches [CI](.github/workflows/ci.yml) for this lockfile. Run the install in a fresh checkout because it replaces the existing dependency directory. Keep `VITE_SESSION_PATH`, `VITE_LOGIN_PATH` and `VITE_LOGOUT_PATH` unset for the simulation. Open the address Vite prints.
+This install matches [CI](.github/workflows/ci.yml) for this lockfile. Run the install in a fresh checkout because it replaces the existing dependency directory. Keep `VITE_SESSION_PATH`, `VITE_LOGIN_PATH` and `VITE_LOGOUT_PATH` unset for the simulation. Open the address Vite prints.
 
 **Try it without installing.** Download [Orbit_UI_Practice.html](docs/orbit/Orbit_UI_Practice.html) and open the file locally. It uses hash routes and includes the UI library. The older HTML previews and artwork document an earlier design.
 
