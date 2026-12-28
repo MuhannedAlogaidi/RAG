@@ -47,14 +47,16 @@ it('shares state from first render through navigation and Back', async () => {
     fireEvent.click(screen.getByRole('button', { name: 'Change state' }))
     fireEvent.click(screen.getByRole('link', { name: 'Profile' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/app/profile'))
-    expect(screen.getByRole('status')).toHaveTextContent('ready / dark / Alex')
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('ready / dark / Alex'))
 
     fireEvent.click(screen.getByRole('button', { name: 'Log out' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/auth/login'))
     expect(router.state.location.search).toBe('?returnTo=%2Fapp%2Fprofile')
     window.history.back()
     await waitFor(() => expect(router.state.location.pathname).toBe('/'))
-    expect(screen.getByRole('status')).toHaveTextContent('ready / dark / signed out')
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent('ready / dark / signed out')
+    )
     expect(screen.getByRole('navigation')).toBe(navigation)
   } finally {
     act(() => root.unmount())

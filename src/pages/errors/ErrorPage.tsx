@@ -1,8 +1,8 @@
+import { ErrorScreen } from '../../ui'
 export default function ErrorPage() {
   return (
-    <section data-testid="page-error">
-      <h1>Error</h1>
+    <ErrorScreen title="Error" testId="page-error">
       <p>An unexpected error has occurred.</p>
-    </section>
+    </ErrorScreen>
   )
 }

@@ -16,7 +16,8 @@
     "daily-check": "npm run format && npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run build",
     "regression": "npm run format && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run build && npm run preview",
     "full-check": "npm run format && npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run build && npm run preview",
-    "prepare": "husky"
+    "prepare": "husky",
+    "demo": "vite --mode demo"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -25,8 +26,10 @@
     "react-router-dom": "7.12.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.0.0",
-    "@testing-library/react": "^14.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitest/coverage-v8": "^4.0.16",

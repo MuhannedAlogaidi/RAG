@@ -1,4 +1,6 @@
-import { createBrowserRouter } from 'react-router-dom'
+import LibraryPage from './pages/LibraryPage'
+import { simulated } from './demo/store'
+import { createBrowserRouter, createHashRouter } from 'react-router-dom'
 
 import PublicLayout from './layouts/PublicLayout'
 import AppLayout from './layouts/AppLayout'
@@ -28,7 +30,8 @@ import ErrorPage from './pages/errors/ErrorPage'
 import { requireAppSession } from './router/appSession'
 import { ROUTE_SEGMENTS } from './router/paths'
 
-export const router = createBrowserRouter([
+const createRouter = location.protocol === 'file:' ? createHashRouter : createBrowserRouter
+export const router = createRouter([
   {
     path: '/',
     element: <RootLayout />,
@@ -39,6 +42,7 @@ export const router = createBrowserRouter([
         element: <PublicLayout />,
         children: [
           { index: true, element: <HomePage /> },
+          ...(simulated ? [{ path: 'ui', element: <LibraryPage /> }] : []),
           { path: ROUTE_SEGMENTS.about, element: <AboutPage /> },
           { path: ROUTE_SEGMENTS.applicant, element: <ApplicantPage /> },
           {
