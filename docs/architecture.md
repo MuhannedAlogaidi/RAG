@@ -1,6 +1,6 @@
 # Technical report · Orbit application portal
 
-Reviewed against [45d64f9](https://github.com/MuhannedAlogaidi/RAG/tree/45d64f9a55ab5f2dc427008f62055e32b6c0b956) on 21 December 2026 for [RPA-87](https://nextai.atlassian.net/browse/RPA-87). The goal is to practice reusable UI, navigation, state and testing with a replaceable set of opportunities.
+Reviewed against [fb779ed](https://github.com/MuhannedAlogaidi/RAG/tree/fb779edd93f3f53a80ad635a6ef9e8f4c12248e5) on 28 December 2026. The goal is to practice reusable UI, navigation, state and testing with a replaceable set of opportunities.
 
 ## Entry and state
 
@@ -53,9 +53,9 @@ See the [session contract](session-contract.md) and [return destination rules](.
 
 ## Runtime and verification
 
-The [lockfile](../package-lock.json) pins React 19.2.3, React Router DOM 7.12.0, TypeScript 5.9.3, Vite 7.3.1, Vitest 4.0.16 and React Testing Library 14.3.1. The [workflow](../.github/workflows/ci.yml) installs on Node 20 with the legacy peer dependency flag. It checks formatting, lint, types, coverage and build, then uploads to Codecov and runs SonarCloud. A successful scan does not establish that every finding is resolved.
+The [lockfile](../package-lock.json) pins React 19.2.3, React Router DOM 7.12.0, TypeScript 5.9.3, Vite 7.3.1, Vitest 4.0.16 and React Testing Library 16.3.3. The [workflow](../.github/workflows/ci.yml) installs on Node 20 using `npm ci`. It checks formatting, lint, types, coverage and build, then uploads to Codecov and runs SonarCloud. A successful scan does not establish that every finding is resolved.
 
-The local run for application commit 47793cb passed 113 tests with 96.94% line coverage. [CI run 63](https://github.com/MuhannedAlogaidi/RAG/actions/runs/50936091055) passed for the snapshot that added the report and standalone demo. These are historical measurements. Use the [recovery checklist](recovery.md) to verify your checkout.
+The local run for fb779ed passed 114 tests across 33 files with 97.30% line coverage. [CI run 65](https://github.com/MuhannedAlogaidi/RAG/actions/runs/52382867622) succeeded. The [separate SonarCloud report](https://github.com/MuhannedAlogaidi/RAG/pull/16#issuecomment-7932075101) reported C for reliability on new code against a required A. Check the latest analysis before release.
 
 ## Corrections to the earlier README
 

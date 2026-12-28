@@ -16,7 +16,7 @@ The repository is [MuhannedAlogaidi/RAG](https://github.com/MuhannedAlogaidi/RAG
 
 ## 2. Reproduce the UI
 
-Check `node --version` and `npm --version`. In a fresh checkout run `npm ci --legacy-peer-deps`, then `npm run demo`. Open the printed URL. The gallery requires demo mode and no configured session, login or logout paths. Follow the [demo walkthrough](ui-demo.md).
+Check `node --version` and `npm --version`. In a fresh checkout run `npm ci`, then `npm run demo`. Open the printed URL. The gallery requires demo mode and no configured session, login or logout paths. Follow the [demo walkthrough](ui-demo.md).
 
 | Symptom                              | First check                                                                                                      |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
@@ -48,13 +48,6 @@ Inspect `coverage/index.html`, `coverage/lcov.info` and `test-report.xml`. The b
 | Open a protected deep link as a guest          | Login appears. A non-admin cannot view user management.  | [Guard tests](../src/pages/__tests__/app-guard.test.tsx) |
 | Sign out when the server cannot confirm logout | Protected content disappears and retry is available.     | [Logout tests](../src/pages/__tests__/logout.test.tsx)   |
 
-## 5. Resume the review
+## 5. Verify your checkout
 
-Jira snapshot on 21 December 2026. The statuses below are recorded for reference.
-
-- [RPA-61](https://nextai.atlassian.net/browse/RPA-61) · Done. Route groups and layout outlets are already in place.
-- [RPA-87](https://nextai.atlassian.net/browse/RPA-87) · To Do. Compare the corrections in the [technical report](architecture.md) with the application entry point and scripts.
-- [RPA-67](https://nextai.atlassian.net/browse/RPA-67) · In Progress. Record the final commit, access matrix, failures and unresolved blockers before requesting closure.
-- [RPA-75](https://nextai.atlassian.net/browse/RPA-75) · To Do. Test keyboard navigation across layouts, dialogs, tables and error recovery.
-
-Next, capture evidence for the final PR head. Record the SHA, browser width, account, expected result, observed result and test output. Keep missing backend services separate from UI regressions.
+Record the commit SHA, browser width, account, expected result, observed result and test output. Check the [technical report](architecture.md) against your checkout. Include the [keyboard navigation test](../src/pages/__tests__/skip-navigation.test.tsx) when reviewing accessibility. Keep missing backend services separate from UI regressions.

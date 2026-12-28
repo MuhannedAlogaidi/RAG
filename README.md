@@ -9,7 +9,7 @@ Build and test common web app patterns in a generic application portal. Start wi
 Use Node.js 22.12+ or a compatible release and npm. The checked-in Vite version also supports Node 20.19+. The following commands reproduce the demo from [PR #16](https://github.com/MuhannedAlogaidi/RAG/pull/16) in a new folder.
 
 ```sh
-git clone --branch feat/orbit-careers-ui https://github.com/MuhannedAlogaidi/RAG.git orbit-practice
+git clone https://github.com/MuhannedAlogaidi/RAG.git orbit-practice
 cd orbit-practice
 npm ci
 npm run demo
