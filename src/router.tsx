@@ -15,6 +15,7 @@ import ApplicantPage from './pages/ApplicantPage'
 
 // auth pages
 import LoginPage from './pages/auth/LoginPage'
+import { RequestReset, ResetPassword } from './demo/auth/Recovery'
 import RegisterPage from './pages/auth/RegisterPage'
 
 // app pages
@@ -52,6 +53,12 @@ export const router = createRouter([
             children: [
               { path: ROUTE_SEGMENTS.auth.login, element: <LoginPage /> },
               { path: ROUTE_SEGMENTS.auth.register, element: <RegisterPage /> },
+              ...(simulated
+                ? [
+                    { path: 'recover', element: <RequestReset /> },
+                    { path: 'reset/:ticket?', element: <ResetPassword /> },
+                  ]
+                : []),
             ],
           },
         ],

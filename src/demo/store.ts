@@ -131,9 +131,10 @@ export function register(name: string, email: string) {
   const p = person(crypto.randomUUID(), name.trim(), email)
   save({ ...data, people: [...data.people, p] })
   enter(p.id)
+  return p.id
 }
 export function accounts() {
-  return data.people.map(({ id, name, admin }) => ({ id, name, admin }))
+  return data.people.map(({ id, name, admin, email }) => ({ id, name, admin, email }))
 }
 function update(p: Person) {
   save({ ...data, people: data.people.map((item) => (item.id === p.id ? p : item)) })

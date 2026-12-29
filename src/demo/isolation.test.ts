@@ -5,3 +5,11 @@ it('keeps simulated accounts out of the default runtime', () => {
   expect(() => enter('reviewer')).toThrow()
   expect(() => register('Test', 'test@example.test')).toThrow()
 })
+
+import { matchRoutes } from 'react-router-dom'
+import { router } from '../router'
+it('exposes password recovery routes only in the simulator', () => {
+  for (const path of ['/auth/recover', '/auth/reset', '/auth/reset/invalid']) {
+    expect(matchRoutes(router.routes, path)).toBeNull()
+  }
+})

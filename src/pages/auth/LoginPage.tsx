@@ -1,7 +1,6 @@
 import { Notice, Button, Screen, Input } from '../../ui'
-import { opportunities } from '../../demo/opportunities'
-import { accounts, enter, simulated } from '../../demo/store'
-import { Link } from 'react-router-dom'
+import { DemoLogin } from '../../demo/auth/Login'
+import { simulated } from '../../demo/store'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { loginDestination } from '../../router/loginDestination'
@@ -46,39 +45,7 @@ export default function LoginPage() {
     if (password instanceof HTMLInputElement) password.value = ''
   }
 
-  if (simulated) {
-    const opportunity = opportunities.find((j) => j.title === search.get('apply'))
-    return (
-      <Screen panel data-testid="page-login" title="Login">
-        <p>Choose a fictional account. Changes reset when you reload.</p>
-        {accounts().map((p) => (
-          <Button
-            key={p.id}
-            className="account"
-            onClick={() => {
-              enter(p.id)
-              const destination = loginDestination(search, p.admin ? ['admin'] : [])
-              const target = p.admin && !search.has('returnTo') ? '/admin/users' : destination
-              void navigate(
-                opportunity
-                  ? '/applicant?opportunity=' + encodeURIComponent(opportunity.title)
-                  : target,
-                {
-                  replace: true,
-                }
-              )
-            }}
-          >
-            <span>{p.name}</span>
-            <span>{p.admin ? 'Admin' : 'User'} →</span>
-          </Button>
-        ))}
-        <p>
-          <Link to="/auth/register">Create a demo account</Link>
-        </p>
-      </Screen>
-    )
-  }
+  if (simulated) return <DemoLogin />
   return (
     <Screen panel data-testid="page-login" title="Login">
       <p>

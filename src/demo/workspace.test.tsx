@@ -20,6 +20,17 @@ function fill(label: string, value: string) {
 async function click(name: RegExp) {
   fireEvent.click(await screen.findByRole('button', { name }))
 }
+async function verifyCode() {
+  const code = await screen.findByTestId('demo-code')
+  fill('Verification code', code.textContent!)
+  await click(/^Verify$/)
+}
+async function signIn(id: string) {
+  await screen.findByLabelText('Sample account')
+  fill('Sample account', id)
+  await click(/^Continue$/)
+  await verifyCode()
+}
 function link(name: string) {
   fireEvent.click(screen.getByRole('link', { name }))
 }
@@ -32,14 +43,14 @@ it('filters opportunities, applies as an applicant and lets an admin review the 
   fill('Search opportunities', 'Project')
   link('View details')
   link('Choose account →')
-  await click(/Maya Chen/)
+  await signIn('applicant')
   fill('About You', 'Sample application')
   await click(/Submit Application/)
   await screen.findByText('Application submitted')
   link('Track application →')
   await screen.findByText('Sample application')
   await click(/Sign out/)
-  await click(/Sam Rivera/)
+  await signIn('reviewer')
   link('Admin Users')
   await screen.findByRole('heading', { name: 'Admin Users' })
   const details = screen.getByText('Sample application').closest('details')!
@@ -54,7 +65,7 @@ it('filters opportunities, applies as an applicant and lets an admin review the 
   await click(/Remove admin/)
   await screen.findByRole('button', { name: 'Make admin' })
   await click(/Sign out/)
-  await click(/Maya Chen/)
+  await signIn('applicant')
   link('Dashboard')
   const item = (await screen.findByText('Sample application')).closest('details')!
   expect(item).toHaveTextContent('Action required')
@@ -68,10 +79,14 @@ it('registers an isolated account and saves profile and appearance changes', asy
   open('/auth/register')
   fill('Full name', 'Rae Moss')
   fill('Email', 'maya@example.test')
+  fill('Demo password', 'demo-new-user')
+  fireEvent.click(screen.getByLabelText(/I agree/))
   await click(/Create demo account/)
   await screen.findByRole('alert')
   fill('Email', 'rae@example.test')
   await click(/Create demo account/)
+  await verifyCode()
+  link('Continue to workspace')
   await screen.findByText(/No applications yet/)
   link('Profile')
   await screen.findByLabelText('Display name')

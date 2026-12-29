@@ -1,0 +1,339 @@
+/* Demo authentication surfaces inherit portal tokens. */
+.shell:has(.auth-play) {
+  background: var(--auth-backdrop, #f6f8fc);
+}
+.shell.dark:has(.auth-play) {
+  --auth-backdrop: #0e1b30;
+}
+.shell:has(.auth-play) main {
+  padding-bottom: 28px;
+}
+.shell:has(.auth-play) header {
+  background: var(--paper);
+}
+.shell:has(.auth-play) .demo {
+  margin: 14px 0;
+}
+.shell:has(.auth-play) nav {
+  min-height: 62px;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.shell:has(.auth-play) .links {
+  font-size: 14px;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+}
+.shell:has(.auth-play) .accountLinks {
+  font-size: 14px;
+}
+.shell:has(.auth-play) .accountLinks .primary {
+  min-height: 36px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.auth-play {
+  --auth-radius: 9px;
+  --auth-font: 14px;
+  font:
+    var(--auth-font)/1.45 'Segoe UI',
+    Arial,
+    sans-serif;
+  max-width: 448px;
+  margin: clamp(20px, 4vh, 46px) auto 0;
+  color: var(--ink);
+}
+.auth-card {
+  padding: 30px 36px 26px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 18px;
+  box-shadow:
+    0 6px 22px #142a4d0a,
+    0 1px 2px #142a4d08;
+}
+.auth-brand,
+.auth-foot,
+.auth-step,
+.auth-between,
+.auth-people button,
+.auth-inbox,
+.auth-inbox span,
+.auth-separator,
+.auth-options,
+.auth-providers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.auth-brand {
+  color: var(--accent);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  margin-bottom: 17px;
+}
+.auth-play h1 {
+  text-align: center;
+  letter-spacing: -0.035em;
+  font-weight: 680;
+  font-size: 25px;
+  outline: 0;
+  margin: 0;
+}
+.auth-step {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.auth-intro {
+  text-align: center;
+  margin: 7px auto 22px;
+  line-height: 1.5;
+}
+.auth-play button,
+.auth-play .primary {
+  font-size: 14px;
+  border-radius: var(--auth-radius);
+  min-height: 42px;
+  padding: 9px 12px;
+  gap: 7px;
+}
+.auth-play button[type='submit'],
+.auth-play .auth-cta {
+  width: 100%;
+  display: flex;
+}
+.auth-play label {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+.auth-play .ui-field {
+  margin: 14px 0;
+}
+.auth-play :is(select, input:not([type='checkbox'])) {
+  font-size: 15px;
+  padding: 10px 12px;
+  height: 42px;
+  border-radius: var(--auth-radius);
+  margin: 5px 0 0;
+}
+.auth-play :is(input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.auth-play .auth-sample select {
+  background: var(--wash);
+  border-color: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+}
+.auth-play .meta,
+.auth-help {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0;
+  color: var(--muted);
+}
+.auth-play [role='alert'] {
+  padding: 7px 10px;
+  margin: 6px 0 10px;
+  border-radius: 6px;
+  background: #fff0ec;
+  color: #932e22;
+  font-size: 13px;
+}
+.auth-play [role='status']:not(:empty) {
+  font-size: 13px;
+  margin: 12px 0;
+  color: var(--accent);
+}
+.auth-secret {
+  position: relative;
+}
+.auth-play .auth-secret input {
+  padding-right: 42px;
+}
+.auth-play .auth-eye {
+  position: absolute;
+  right: 4px;
+  top: 27px;
+  color: var(--muted);
+  background: transparent;
+  padding: 0;
+  width: 35px;
+  min-height: 35px;
+}
+.auth-play .auth-eye:hover {
+  background: var(--wash);
+}
+.auth-play .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  margin: 16px 0;
+}
+.auth-play input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+  flex: none;
+}
+.auth-between {
+  justify-content: space-between;
+  margin: 15px 0 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.auth-between .check {
+  margin: 0;
+}
+.auth-separator {
+  font-size: 12px;
+  gap: 12px;
+  color: var(--muted);
+  margin: 20px 0 14px;
+}
+.auth-separator:before,
+.auth-separator:after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.auth-providers button {
+  flex: 1;
+}
+.auth-providers span {
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #e7f1ff;
+  color: #1555b1;
+}
+.auth-providers .auth-Microsoft {
+  background: #e1f6f2;
+  color: #096d61;
+}
+.auth-final {
+  margin: 19px 0 0;
+  text-align: center;
+  font-size: 13px;
+}
+.auth-play .quiet {
+  font-size: 13px;
+  padding: 7px;
+  min-height: 36px;
+}
+.auth-play .auth-back {
+  display: flex;
+  margin: 8px auto 0;
+}
+.auth-foot {
+  font-size: 12px;
+  margin: 16px 0 0;
+}
+.auth-people {
+  display: grid;
+  gap: 10px;
+}
+.auth-people button {
+  justify-content: flex-start;
+  gap: 13px;
+  text-align: left;
+  padding: 12px;
+}
+.auth-people button span span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.auth-people button svg:last-child {
+  margin-left: auto;
+}
+.auth-inbox {
+  background: var(--wash);
+  padding: 13px 15px;
+  border-radius: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.auth-inbox code {
+  font-size: 18px;
+  letter-spacing: 0.14em;
+}
+.auth-inbox div code {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  margin-right: 10px;
+}
+.auth-play #auth-code {
+  text-align: center;
+  height: 52px;
+  letter-spacing: 0.28em;
+  font-weight: 600;
+  font-size: 21px;
+}
+.auth-play .auth-help {
+  margin-bottom: 17px;
+}
+.auth-options {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.auth-tick {
+  text-align: center;
+  color: #159470;
+  margin: 18px 0;
+}
+@media (max-width: 640px) {
+  .shell:has(.auth-play) .links {
+    display: none;
+  }
+  .shell:has(.auth-play) .demo {
+    font-size: 11px;
+    margin: 12px 0;
+  }
+  .auth-play {
+    margin: 12px auto 0;
+  }
+  .auth-card {
+    padding: 24px 18px;
+  }
+  .auth-play :is(input:not([type='checkbox']), select) {
+    font-size: 16px;
+  }
+  .auth-play .auth-sample select {
+    font-size: 13px;
+  }
+  .auth-brand {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .auth-play h1 {
+    font-size: 23px;
+  }
+  .auth-options {
+    gap: 3px;
+  }
+  .auth-play .quiet {
+    padding-inline: 3px;
+  }
+}
