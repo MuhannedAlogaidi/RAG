@@ -1,0 +1,22 @@
+"""Bundle the Vite demo output into a standalone HTML file."""
+import base64
+from pathlib import Path
+import re
+import sys
+
+root = Path(sys.argv[1])
+html = (root / 'index.html').read_text(encoding='utf8')
+js = (root / re.search(r'src="(.*?)"', html)[1]).read_text(encoding='utf8')
+style = root / re.search(r'href="(.*?)"', html)[1]
+css = style.read_text(encoding='utf8')
+for asset in re.findall(r'url\((\./[^)]+\.png)\)', css):
+    data = base64.b64encode((style.parent / asset).read_bytes()).decode()
+    css = css.replace(asset, 'data:image/png;base64,' + data)
+js = js.replace('</script', r'<\/script')
+init = "if(!location.hash) location.hash='/records';"
+html = html.replace('Orbit Application Portal', 'Orbit · Records preview')
+html = re.sub(r'<link rel="stylesheet".*?>', lambda _: '<style>'+css+'</style>', html)
+html = re.sub(r'<script type="module".*?</script>', lambda _: '<script>'+init+'</script><script type="module">'+js+'</script>', html)
+notices = Path("THIRD-PARTY-NOTICES.txt").read_text(encoding="utf8")
+html += "\n<!--\n" + notices.replace("--", "- -") + "\n-->\n"
+Path(sys.argv[2]).write_text(html, encoding='utf8')

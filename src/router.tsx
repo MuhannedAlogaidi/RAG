@@ -1,3 +1,4 @@
+import Workspace from './records/Workspace'
 import LibraryPage from './pages/LibraryPage'
 import { simulated } from './demo/store'
 import { createBrowserRouter, createHashRouter } from 'react-router-dom'
@@ -32,6 +33,7 @@ import { ROUTE_SEGMENTS } from './router/paths'
 
 const createRouter = location.protocol === 'file:' ? createHashRouter : createBrowserRouter
 export const router = createRouter([
+  ...(simulated ? [{ path: '/records/:id?/:action?', element: <Workspace /> }] : []),
   {
     path: '/',
     element: <RootLayout />,

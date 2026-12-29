@@ -20,6 +20,7 @@ export function SiteHeader({
         <div className="links">
           <NavLink to="/">Opportunities</NavLink>
           <NavLink to="/about">About</NavLink>
+          {showLibrary && <NavLink to="/records">Records</NavLink>}
           {showLibrary && <NavLink to="/ui">UI library</NavLink>}
           <NavLink to={ROUTES.app.dashboard}>Dashboard</NavLink>
           <NavLink to={ROUTES.app.profile}>Profile</NavLink>
