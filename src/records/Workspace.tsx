@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   Layers3,
+  ChartColumn,
+  Compass,
   Star,
   Trash2,
   LayoutGrid,
@@ -37,11 +39,13 @@ import {
   groups,
   applyChange,
   readRecords,
-  storageKey,
+  writeRecords,
   project,
   problems,
 } from './model'
 import { SplitButton, Banner, Popover, Divider, Stack, Tabs, Dialog } from './Controls'
+import { Home, Dashboard } from '../demo/hub/Overview'
+import { GlobalSearch } from '../demo/hub/GlobalSearch'
 import { Editor } from './Editor'
 import './workspace.css'
 const folders: Folder[] = ['All records', 'Starred', 'Trash', ...groups]
@@ -60,7 +64,7 @@ function Status({ row }: { row: Entry }) {
 }
 const views = ['Table', 'Grid', 'List']
 const pageSize = 7
-export default function Workspace() {
+export default function Workspace({ section }: { section?: 'Home' | 'Dashboard' }) {
   const [rows, setRows] = useState(readRecords)
   const [params, setParams] = useSearchParams()
   const { id, action } = useParams()
@@ -121,7 +125,8 @@ export default function Workspace() {
       say('')
       setUndo([])
     }
-    document.getElementById('workspace')?.focus()
+    document.documentElement.scrollTop = 0
+    document.getElementById('workspace')?.focus({ preventScroll: true })
   }, [pathname])
   useEffect(() => {
     select([])
@@ -170,11 +175,7 @@ export default function Workspace() {
       }
       const next = applyChange(rows, change)
       setRows(next)
-      try {
-        sessionStorage.setItem(storageKey, JSON.stringify(next))
-      } catch {
-        setUnavailable(true)
-      }
+      setUnavailable(!writeRecords(next))
       if (change.type === 'trash') {
         setUndo(change.ids)
         say('Moved to Trash.')
@@ -252,7 +253,7 @@ export default function Workspace() {
         key={name}
         title={name}
         aria-label={name}
-        aria-current={folder === name ? 'page' : undefined}
+        aria-current={!section && folder === name ? 'page' : undefined}
         to={name === folders[0] ? '/records' : '/records?folder=' + encodeURIComponent(name)}
         onClick={() => {
           drawer(false)
@@ -271,6 +272,32 @@ export default function Workspace() {
         <Orbit /> <b>Orbit</b>
       </div>
       <div className="rec-menu">
+        <Link
+          to="/home"
+          title="Home"
+          aria-label="Home"
+          aria-current={section === 'Home' ? 'page' : undefined}
+          onClick={() => {
+            drawer(false)
+            setProblem('')
+          }}
+        >
+          <House />
+          <span>Home</span>
+        </Link>
+        <Link
+          to="/dashboard"
+          title="Dashboard"
+          aria-label="Dashboard"
+          aria-current={section === 'Dashboard' ? 'page' : undefined}
+          onClick={() => {
+            drawer(false)
+            setProblem('')
+          }}
+        >
+          <ChartColumn />
+          <span>Dashboard</span>
+        </Link>
         {folders.slice(0, 3).map(folderLink)}
         <Divider />
         <button
@@ -287,9 +314,13 @@ export default function Workspace() {
           <Library />
           <span>UI library</span>
         </Link>
-        <Link title="Portal home" to="/">
-          <House />
-          <span>Portal home</span>
+        <Link title="Opportunities" to="/opportunities">
+          <Compass />
+          <span>Opportunities</span>
+        </Link>
+        <Link title="Orbit landing page" to="/">
+          <Orbit />
+          <span>Orbit overview</span>
         </Link>
         <Divider />
         <button
@@ -359,15 +390,16 @@ export default function Workspace() {
           <button className="icon narrow" aria-label="Open navigation" onClick={() => drawer(true)}>
             <Menu />
           </button>
-          <Link to="/records">Workspace</Link>
+          <Link to="/home">Workspace</Link>
           <ChevronRight />
-          <Link to={back}>{folder}</Link>
+          {section ? <span>{section}</span> : <Link to={back}>{folder}</Link>}
           {id && (
             <>
               <ChevronRight />
               <span>{creating ? 'New' : editing ? 'Edit' : 'Details'}</span>
             </>
           )}
+          <GlobalSearch rows={rows} />
           <div className="rec-demo">Demo</div>
         </div>
         <div role="main" className="rec-main" id="workspace" tabIndex={-1}>
@@ -410,7 +442,11 @@ export default function Workspace() {
             </div>
           )}
           <div hidden={!!active}>
-            {creating || editing ? (
+            {section === 'Home' ? (
+              <Home rows={rows} />
+            ) : section === 'Dashboard' ? (
+              <Dashboard rows={rows} />
+            ) : creating || editing ? (
               <Editor
                 key={id}
                 initial={

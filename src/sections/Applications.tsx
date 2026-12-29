@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
 import type { Submission, Stage } from '../demo/store'
-import { Grid, Metric, Disclosure, Badge } from '../ui'
+import { Summary } from '../demo/hub/Summary'
+import { counts } from '../demo/hub/data'
+import { stages } from '../demo/store'
+import { Disclosure, Badge } from '../ui'
 const tones = {
   Submitted: 'neutral',
   'In review': 'info',
@@ -14,29 +17,32 @@ export function StageBadge({ stage }: { stage: Stage }) {
 }
 export function ApplicationStats({ applications }: { applications: readonly Submission[] }) {
   return (
-    <Grid className="stats">
-      <Metric label="All applications" value={applications.length} />
-      {['Action required', 'Approved'].map((stage) => (
-        <Metric
-          key={stage}
-          label={stage}
-          value={applications.filter((item) => item.stage === stage).length}
-        />
-      ))}
-    </Grid>
+    <Summary
+      title="Application overview"
+      storageName="applications"
+      totalLabel="All applications"
+      defaults={['All applications', 'Action required', 'Approved']}
+      stats={counts(
+        stages,
+        applications.map((a) => a.stage)
+      )}
+    />
   )
 }
 export function ApplicationDetails({
   application: a,
+  expanded,
   applicant,
   children,
 }: {
   application: Submission
+  expanded?: boolean
   applicant?: string
   children?: ReactNode
 }) {
   return (
     <Disclosure
+      open={expanded}
       summary={
         <>
           {a.opportunity}

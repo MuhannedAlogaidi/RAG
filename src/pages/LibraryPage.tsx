@@ -223,7 +223,7 @@ function FeedbackSamples() {
         </Card>
       </div>
       <EmptyState title="No saved items">
-        <Link to="/">Browse opportunities</Link>
+        <Link to="/opportunities">Browse opportunities</Link>
       </EmptyState>
     </>
   )

@@ -91,10 +91,14 @@ function OpportunityDetails() {
     </>
   )
 }
+function SelectedApplication() {
+  const [params] = useSearchParams()
+  return <Application key={params.get('opportunity')} />
+}
 export default function ApplicantPage() {
   return (
     <Screen panel className="wide" data-testid="page-applicant" title="Applicant">
-      {simulated ? <Application /> : <OpportunityDetails />}
+      {simulated ? <SelectedApplication /> : <OpportunityDetails />}
     </Screen>
   )
 }

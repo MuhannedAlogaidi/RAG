@@ -13,10 +13,17 @@ for asset in re.findall(r'url\((\./[^)]+\.png)\)', css):
     data = base64.b64encode((style.parent / asset).read_bytes()).decode()
     css = css.replace(asset, 'data:image/png;base64,' + data)
 js = js.replace('</script', r'<\/script')
-authentication = sys.argv[3:] == ['auth']
-start = '/auth/login' if authentication else '/records'
+screens = {
+    'records': ('/records', 'Records preview'),
+    'auth': ('/auth/login', 'Login preview'),
+    'workspace': ('/', 'Workspace'),
+}
+mode = sys.argv[3] if len(sys.argv) > 3 else 'records'
+if mode not in screens:
+    raise SystemExit('Choose records, auth or workspace')
+start, title = screens[mode]
 init = f"if(!location.hash) location.hash='{start}';"
-html = html.replace('Orbit Application Portal', 'Orbit · Login preview' if authentication else 'Orbit · Records preview')
+html = html.replace('Orbit Application Portal', f'Orbit · {title}')
 html = re.sub(r'<link rel="stylesheet".*?>', lambda _: '<style>'+css+'</style>', html)
 html = re.sub(r'<script type="module".*?</script>', lambda _: '<script>'+init+'</script><script type="module">'+js+'</script>', html)
 notices = Path("THIRD-PARTY-NOTICES.txt").read_text(encoding="utf8")

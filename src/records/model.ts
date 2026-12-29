@@ -110,7 +110,19 @@ export const seed: Entry[] = examples.map(([title, group, phase, notes, star = f
   tags: [labels[index % labels.length]],
   history: ['Created as a sample record'],
 }))
+let fallback: Entry[] | undefined
+export function writeRecords(rows: Entry[]) {
+  try {
+    sessionStorage.setItem(storageKey, JSON.stringify(rows))
+    fallback = undefined
+    return true
+  } catch {
+    fallback = rows
+    return false
+  }
+}
 export function readRecords(): Entry[] {
+  if (fallback) return fallback
   try {
     const raw = sessionStorage.getItem(storageKey)
     if (raw) {

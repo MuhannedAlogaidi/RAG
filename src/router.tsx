@@ -1,3 +1,4 @@
+import { Landing } from './demo/hub/Landing'
 import Workspace from './records/Workspace'
 import LibraryPage from './pages/LibraryPage'
 import { simulated } from './demo/store'
@@ -34,7 +35,13 @@ import { ROUTE_SEGMENTS } from './router/paths'
 
 const createRouter = location.protocol === 'file:' ? createHashRouter : createBrowserRouter
 export const router = createRouter([
-  ...(simulated ? [{ path: '/records/:id?/:action?', element: <Workspace /> }] : []),
+  ...(simulated
+    ? [
+        { path: '/records/:id?/:action?', element: <Workspace /> },
+        { path: '/home', element: <Workspace section="Home" /> },
+        { path: '/dashboard', element: <Workspace section="Dashboard" /> },
+      ]
+    : []),
   {
     path: '/',
     element: <RootLayout />,
@@ -44,7 +51,8 @@ export const router = createRouter([
       {
         element: <PublicLayout />,
         children: [
-          { index: true, element: <HomePage /> },
+          { index: true, element: simulated ? <Landing /> : <HomePage /> },
+          ...(simulated ? [{ path: 'opportunities', element: <HomePage /> }] : []),
           ...(simulated ? [{ path: 'ui', element: <LibraryPage /> }] : []),
           { path: ROUTE_SEGMENTS.about, element: <AboutPage /> },
           { path: ROUTE_SEGMENTS.applicant, element: <ApplicantPage /> },

@@ -32,6 +32,7 @@ export default function RootLayout() {
       </main>
     )
   }
+  if (simulated && location.pathname === '/') return <Outlet />
   return (
     <div className={['shell', me?.dark ? 'dark' : '', me?.compact ? 'compact' : ''].join(' ')}>
       <a

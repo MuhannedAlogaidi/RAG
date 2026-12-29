@@ -36,7 +36,7 @@ function link(name: string) {
 }
 
 it('filters opportunities, applies as an applicant and lets an admin review the submission', async () => {
-  open('/')
+  open('/opportunities')
   fill('Search opportunities', 'nothing')
   await click(/Clear filters/)
   fill('Filter by category', 'Resources')

@@ -1,3 +1,4 @@
+import { GlobalSearch } from '../demo/hub/GlobalSearch'
 import { NavLink } from 'react-router-dom'
 import { Avatar, Button } from '../ui'
 import { ROUTES } from '../router/paths'
@@ -18,9 +19,9 @@ export function SiteHeader({
           Orbit
         </NavLink>
         <div className="links">
-          <NavLink to="/">Opportunities</NavLink>
-          <NavLink to="/about">About</NavLink>
-          {showLibrary && <NavLink to="/records">Records</NavLink>}
+          <NavLink to={showLibrary ? '/opportunities' : '/'}>Opportunities</NavLink>
+          {!showLibrary && <NavLink to="/about">About</NavLink>}
+          {showLibrary && <NavLink to="/home">Workspace</NavLink>}
           {showLibrary && <NavLink to="/ui">UI library</NavLink>}
           <NavLink to={ROUTES.app.dashboard}>Dashboard</NavLink>
           <NavLink to={ROUTES.app.profile}>Profile</NavLink>
@@ -28,6 +29,7 @@ export function SiteHeader({
           {account?.admin && <NavLink to={ROUTES.admin.users}>Admin Users</NavLink>}
         </div>
         <div className="accountLinks">
+          {showLibrary && <GlobalSearch className="portal-search" />}
           {account ? (
             <>
               <Avatar name={account.name} />

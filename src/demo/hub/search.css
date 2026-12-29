@@ -1,0 +1,251 @@
+button.hub-trigger,
+.records .rec-top .hub-trigger {
+  display: inline-flex;
+  margin-left: auto;
+  background: #f8f9fc;
+  border: 1px solid #e2e4ee;
+  color: #545b72;
+  border-radius: 9px;
+  font-weight: 500;
+  font-size: 13px;
+  gap: 9px;
+  min-height: 36px;
+  padding: 6px 10px;
+}
+.hub-trigger kbd {
+  background: white;
+  border: 1px solid #e4e6ef;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font:
+    11px 'Segoe UI',
+    sans-serif;
+}
+button.hub-trigger:hover,
+.records .rec-top .hub-trigger:hover {
+  color: #5242ca;
+  background: #f1f0ff;
+}
+.records .rec-top .rec-demo {
+  margin-left: 0;
+}
+button.hub-trigger.portal-search {
+  min-height: 32px;
+  width: 32px;
+  background: none;
+  border: none;
+  color: var(--muted);
+}
+.portal-search :is(span, kbd) {
+  display: none;
+}
+.shell:has(.portal-search) nav {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.shell:has(.portal-search) .links {
+  gap: 14px;
+}
+.orbit-finder {
+  margin: clamp(22px, 10vh, 100px) auto auto;
+  background: white;
+  color: #1d2237;
+  width: min(620px, 94vw);
+  max-width: 94vw;
+  border-radius: 18px;
+  border: 1px solid #dddfea;
+  box-shadow: 0 24px 96px #10173338;
+  padding: 0;
+  max-height: 86dvh;
+  font:
+    14px/1.45 'Segoe UI',
+    Arial,
+    sans-serif;
+}
+.orbit-finder::backdrop {
+  background: #171d3959;
+  backdrop-filter: blur(3px);
+}
+.orbit-finder button {
+  background: transparent;
+  padding: 6px 9px;
+  border-radius: 7px;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+  color: #50596f;
+}
+.orbit-finder button:hover,
+.orbit-finder button[aria-pressed='true'],
+.orbit-finder button[aria-selected='true'] {
+  background: #f0edff;
+  color: #4839b4;
+}
+.orbit-finder :focus-visible {
+  outline: 2px solid #6351df;
+  outline-offset: 1px;
+}
+.find-input,
+.find-types,
+.find-caption,
+.find-recent > div,
+.find-keys {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+}
+.find-input {
+  padding: 14px 20px;
+  border-bottom: 1px solid #e4e6ed;
+  color: #69718a;
+}
+.find-input:focus-within {
+  box-shadow: inset 0 -2px #a99bf2;
+}
+.find-input svg {
+  flex: none;
+}
+.find-input input {
+  border: none;
+  margin: 0;
+  background: transparent;
+  font-size: 17px;
+  padding: 6px;
+  color: #212845;
+}
+.find-input input:focus-visible {
+  outline: none;
+}
+.orbit-finder .find-esc {
+  background: #f7f8fc;
+  border: 1px solid #e0e2ee;
+  font-size: 12px;
+  min-height: 26px;
+}
+.find-types,
+.find-recent > div {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.find-types select {
+  max-width: 48%;
+  font-size: 13px;
+  background: white;
+  color: #313d58;
+  border: 1px solid #d7daeb;
+  margin: 0;
+  padding: 8px;
+}
+.find-recent button {
+  background: #f8f9fc;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.find-caption {
+  justify-content: space-between;
+  color: #67728c;
+  font-weight: 550;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.find-caption button {
+  color: #5443cb;
+  background: none;
+}
+.find-scroll {
+  max-height: 45dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 10px 4px;
+}
+.find-scroll button {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 11px;
+  gap: 12px;
+  display: flex;
+}
+.find-scroll button svg {
+  flex: none;
+}
+.find-scroll button > span {
+  display: block;
+  color: #1f2741;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.find-scroll button span span {
+  display: block;
+  color: #68728a;
+  font-size: 12px;
+  margin-top: 3px;
+  font-weight: 400;
+}
+.find-scroll em {
+  font-size: 11px;
+  font-style: normal;
+  margin-left: auto;
+}
+.find-keys {
+  border-top: 1px solid #e4e6ee;
+  color: #616d86;
+  padding: 13px 20px;
+  gap: 15px;
+  font-size: 12px;
+}
+.find-none {
+  text-align: center;
+  padding: 30px 8px 46px;
+}
+.find-none button {
+  color: #5443cb;
+  text-decoration: underline;
+}
+@media (max-width: 690px) {
+  .hub-trigger :is(kbd, span),
+  .records .rec-top .rec-demo {
+    display: none;
+  }
+  .records .rec-top .hub-trigger,
+  button.hub-trigger {
+    padding: 6px;
+    width: 34px;
+    min-height: 34px;
+  }
+  .shell:has(.portal-search) nav .accountLinks {
+    gap: 7px;
+  }
+  .shell:has(.portal-search) nav .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .find-types,
+  .find-caption,
+  .find-recent > div {
+    padding-inline: 10px;
+  }
+  .find-scroll em {
+    display: none;
+  }
+  .find-scroll button svg:last-child {
+    margin-left: auto;
+  }
+  .find-input {
+    padding-inline: 12px;
+  }
+  .find-input input {
+    font-size: 16px;
+  }
+  .orbit-finder {
+    margin: 10px auto;
+    max-height: 94dvh;
+  }
+  .orbit-finder button {
+    padding-inline: 7px;
+  }
+}
