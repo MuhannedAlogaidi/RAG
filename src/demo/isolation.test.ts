@@ -13,6 +13,7 @@ it('exposes recovery, forms and file routes only in the simulator', () => {
     '/auth/recover',
     '/auth/reset',
     '/auth/reset/invalid',
+    '/transfer',
     '/forms',
     '/files',
     '/workflow',

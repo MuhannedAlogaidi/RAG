@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
+  ArrowRightLeft,
   Workflow as WorkflowIcon,
   Layers3,
   ClipboardList,
@@ -53,6 +54,7 @@ import { InboxLink } from '../demo/workflow/Notifications'
 import { FilesPage } from '../demo/forms/Files'
 import { RequestPage } from '../demo/forms/Wizard'
 import { GlobalSearch } from '../demo/hub/GlobalSearch'
+import { Transfer } from './transfer/Transfer'
 import { Editor } from './Editor'
 import './workspace.css'
 const folders: Folder[] = ['All records', 'Starred', 'Trash', ...groups]
@@ -74,7 +76,14 @@ const pageSize = 7
 export default function Workspace({
   section,
 }: {
-  section?: 'Home' | 'Dashboard' | 'Forms' | 'Files' | 'Workflow' | 'Notifications'
+  section?:
+    | 'Home'
+    | 'Dashboard'
+    | 'Forms'
+    | 'Files'
+    | 'Workflow'
+    | 'Notifications'
+    | 'Import & export'
 }) {
   const [rows, setRows] = useState(readRecords)
   const [params, setParams] = useSearchParams()
@@ -325,6 +334,19 @@ export default function Workspace({
             <span>{name}</span>
           </Link>
         ))}
+        <Link
+          to="/transfer"
+          title="Import & export"
+          aria-label="Import & export"
+          aria-current={section === 'Import & export' ? 'page' : undefined}
+          onClick={() => {
+            drawer(false)
+            setProblem('')
+          }}
+        >
+          <ArrowRightLeft />
+          <span>Import &amp; export</span>
+        </Link>
         {folders.slice(0, 3).map(folderLink)}
         <Divider />
         <button
@@ -443,7 +465,10 @@ export default function Workspace({
               {undo.length > 0 && (
                 <button onClick={() => run({ type: 'restore', ids: undo })}>Undo</button>
               )}
-              {retry && retry.type !== 'save' && <button onClick={() => run(retry)}>Retry</button>}
+              {retry && retry.type !== 'save' && retry.type !== 'import' && (
+                <button onClick={() => run(retry)}>Retry</button>
+              )}
+              {retry?.type === 'import' && ' Confirm the import again to retry.'}
               {retry?.type === 'save' && ' Submit the form again to retry.'}
             </Banner>
           )}
@@ -474,6 +499,12 @@ export default function Workspace({
               <Home rows={rows} />
             ) : section === 'Dashboard' ? (
               <Dashboard rows={rows} />
+            ) : section === 'Import & export' ? (
+              <Transfer
+                busy={busy}
+                rows={rows}
+                save={(records) => run({ type: 'import', records })}
+              />
             ) : section === 'Forms' ? (
               <RequestPage busy={busy} save={(fields) => run({ type: 'save', fields })} />
             ) : section === 'Files' ? (
@@ -630,6 +661,11 @@ export default function Workspace({
                     >
                       {folder === 'Trash' ? 'Restore' : 'Move to Trash'}
                     </button>
+                    {folder !== 'Trash' && (
+                      <Link to="/transfer?mode=export" state={{ selected }}>
+                        Export selected
+                      </Link>
+                    )}
                     <button onClick={() => select([])}>Clear selection</button>
                   </div>
                 )}

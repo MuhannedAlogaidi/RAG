@@ -14,6 +14,7 @@ export type Fields = {
 export type Entry = Fields & { id: number; star: boolean; deleted: boolean; history: string[] }
 export type Folder = 'All records' | 'Starred' | 'Trash' | Group
 export type Change =
+  | { type: 'import'; records: Fields[] }
   | { type: 'save'; id?: number; fields: Fields }
   | { type: 'trash' | 'restore' | 'star'; ids: number[] }
 export const storageKey = 'orbit.records.v1'
@@ -149,8 +150,46 @@ export function readRecords(): Entry[] {
   }
   return seed
 }
+export const importLimit = 500
+export function checkImport(fields: Fields, titles: Set<string>) {
+  const issues: string[] = []
+  const key = fields.title.trim().toLowerCase()
+  if (!key || key.length > 90) issues.push('Title must contain 1–90 characters.')
+  else if (titles.has(key)) issues.push('Duplicate title in this batch, Records or Trash.')
+  if (!groups.includes(fields.group)) issues.push('Unknown collection.')
+  if (!phases.includes(fields.phase)) issues.push('Unknown status.')
+  if (!Number.isInteger(fields.estimate) || fields.estimate < 1 || fields.estimate > 100)
+    issues.push('Estimate must be 1–100 whole hours.')
+  if (fields.notes.length > 2000) issues.push('Description exceeds 2,000 characters.')
+  if (fields.reference && !/^\d{3}-\d{3}$/.test(fields.reference))
+    issues.push('Use a six-digit reference.')
+  if (fields.tags.some((tag) => !labels.includes(tag))) issues.push('Unknown label.')
+  return issues
+}
+function importRows(rows: Entry[], records: Fields[], time: string) {
+  if (!records.length || records.length > importLimit)
+    throw Error('Import 1–' + importLimit + ' records at once.')
+  const titles = new Set(rows.map((row) => row.title.trim().toLowerCase()))
+  let id = rows.reduce((max, row) => Math.max(max, row.id), 1000) + records.length
+  const additions = records.map((fields) => {
+    const issues = checkImport(fields, titles)
+    if (issues.length) throw Error(issues.join(' '))
+    const title = fields.title.trim()
+    titles.add(title.toLowerCase())
+    return {
+      ...fields,
+      title,
+      id: id--,
+      deleted: false,
+      star: false,
+      history: ['Imported from CSV · ' + time],
+    }
+  })
+  return [...additions, ...rows]
+}
 export function applyChange(rows: Entry[], change: Change): Entry[] {
   const time = new Date().toLocaleString()
+  if (change.type === 'import') return importRows(rows, change.records, time)
   if (change.type === 'save') {
     const { id, fields } = change
     const title = fields.title.trim()
