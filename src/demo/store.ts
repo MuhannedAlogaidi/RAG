@@ -1,3 +1,16 @@
+import {
+  accountEvent,
+  applicationEvent,
+  settingsEvent,
+  event,
+  initialEvents,
+  recordEvent,
+  selectEvents,
+  auditCsv,
+  type AuditEvent,
+  type AuditFilters,
+} from './admin/audit'
+import type { Change, Entry } from '../records/model'
 import { allows, defaults, features, type Action, type Settings, type Status } from './admin/policy'
 import { demoEmail, validEmail } from './auth/email'
 import { accountDefaults, languages, zones, validateProfile, type Details } from './account/model'
@@ -48,6 +61,7 @@ export type Submission = {
   preferences?: string[]
 }
 type Data = {
+  audit: readonly AuditEvent[]
   settings: Settings
   people: Person[]
   applications: Submission[]
@@ -71,6 +85,7 @@ function submitted(id: string, day: string, actor = 'applicant', name = 'Maya Ch
 }
 const reviewer = { actor: 'reviewer', name: 'Sam Rivera' }
 const initial: Data = {
+  audit: [],
   settings: defaults,
   receipts: {},
   people: [
@@ -126,8 +141,8 @@ const initial: Data = {
     },
   ],
 }
-const empty: Data = { settings: defaults, people: [], applications: [], receipts: {} }
-let data = simulated ? initial : empty
+const empty: Data = { audit: [], settings: defaults, people: [], applications: [], receipts: {} }
+let data = simulated ? { ...initial, audit: initialEvents(initial.applications) } : empty
 const listeners = new Set<() => void>()
 function subscribe(fn: () => void) {
   listeners.add(fn)
@@ -135,8 +150,8 @@ function subscribe(fn: () => void) {
     listeners.delete(fn)
   }
 }
-function save(next: Data) {
-  data = next
+function save(next: Data, entry?: AuditEvent) {
+  data = entry ? { ...next, audit: [entry, ...next.audit] } : next
   listeners.forEach((fn) => fn())
 }
 function useAccountState() {
@@ -144,6 +159,49 @@ function useAccountState() {
   const state = useSyncExternalStore(subscribe, () => data)
   const me = state.people.find((p) => p.id === session.user?.id && p.status === 'Active')
   return { me, state }
+}
+export function useAudit() {
+  const { me, state } = useAccountState()
+  return me && allows(me, 'audit', state.settings) ? state.audit : []
+}
+export function exportAudit(filters: AuditFilters) {
+  authorize('audit')
+  return auditCsv(selectEvents(data.audit, filters))
+}
+export function recordActor() {
+  const id = browserSession.getSnapshot().user?.id
+  const p = data.people.find((item) => item.id === id && item.status === 'Active')
+  return p ? { id: p.id, name: p.name } : { id: 'guest', name: 'Guest' }
+}
+export function logRecordChange(
+  actor: ReturnType<typeof recordActor>,
+  change: Change,
+  rows: Entry[],
+  next: Entry[]
+) {
+  if (simulated) save(data, recordEvent(actor, change, rows, next))
+}
+export function logDownload(
+  actor: ReturnType<typeof recordActor>,
+  format: 'CSV' | 'PDF',
+  ids: number[]
+) {
+  if (simulated)
+    save(
+      data,
+      event(
+        actor,
+        'Records',
+        format + ' download requested',
+        ids.length + ' record' + (ids.length === 1 ? '' : 's'),
+        ids.map((id) => 'REC-' + id).join(', '),
+        []
+      )
+    )
+}
+export function logPasswordReset(id: string) {
+  const owner = data.people.find((p) => p.id === id)
+  if (simulated && owner) save(data, accountEvent(owner, owner, owner, 'Password reset'))
 }
 export function useSettings() {
   return useSyncExternalStore(subscribe, () => data.settings)
@@ -174,7 +232,7 @@ export function enter(id: string) {
   requireDemo()
   const p = data.people.find((item) => item.id === id)
   if (p?.status !== 'Active') throw new Error('Account unavailable.')
-  update({ ...p, signedIn: new Date().toISOString() }, 'Signed in')
+  update({ ...p, signedIn: new Date().toISOString() }, 'Signed in', p)
   publish(p)
 }
 function publish(p: Person) {
@@ -191,7 +249,7 @@ export function register(name: string, email: string) {
   if (data.people.some((p) => p.email.toLowerCase() === email.toLowerCase()))
     throw new Error('That email already has a demo account.')
   const p = person(crypto.randomUUID(), name.trim(), email)
-  save({ ...data, people: [...data.people, p] })
+  save({ ...data, people: [...data.people, p] }, accountEvent(p, undefined, p, 'Account created'))
   enter(p.id)
   return p.id
 }
@@ -205,11 +263,20 @@ export function accounts() {
     status,
   }))
 }
-function update(p: Person, action?: string) {
-  const next = action
-    ? { ...p, activity: [{ action, at: new Date().toISOString() }, ...p.activity].slice(0, 20) }
-    : p
-  save({ ...data, people: data.people.map((item) => (item.id === p.id ? next : item)) })
+function update(p: Person, action: string, actor = current()) {
+  const next = {
+    ...p,
+    activity: [{ action, at: new Date().toISOString() }, ...p.activity].slice(0, 20),
+  }
+  save(
+    { ...data, people: data.people.map((item) => (item.id === p.id ? next : item)) },
+    accountEvent(
+      actor,
+      data.people.find((item) => item.id === p.id),
+      p,
+      action
+    )
+  )
 }
 export function profile(name: string, bio: string, details?: Details) {
   const p = current()
@@ -277,7 +344,7 @@ export function changeRole(id: string) {
   update({ ...target, admin: !target.admin }, 'Role updated')
 }
 export function invite(name: string, address: string, admin: boolean) {
-  authorize('invitations')
+  const actor = authorize('invitations')
   const email = demoEmail(address)
   if (!name.trim() || name.trim().length > 60 || !validEmail(email) || email.length > 120)
     throw Error('Use a name and an email ending in @example.test.')
@@ -285,7 +352,10 @@ export function invite(name: string, address: string, admin: boolean) {
     throw Error('That address is already registered or invited.')
   const entry = person(crypto.randomUUID(), name.trim(), email, admin)
   entry.status = 'Invited'
-  save({ ...data, people: [...data.people, entry] })
+  save(
+    { ...data, people: [...data.people, entry] },
+    accountEvent(actor, undefined, entry, 'Invitation created')
+  )
 }
 export function setAccess(id: string, status: 'Active' | 'Suspended') {
   const target = otherPerson(id, 'access')
@@ -297,7 +367,7 @@ export function setAccess(id: string, status: 'Active' | 'Suspended') {
   )
 }
 export function configure(settings: Settings) {
-  authorize('system')
+  const actor = authorize('system')
   const name = settings.name.trim()
   if (
     !name ||
@@ -308,7 +378,8 @@ export function configure(settings: Settings) {
     )
   )
     throw Error('Check the workspace settings.')
-  save({ ...data, settings: { ...settings, name, enabled: { ...settings.enabled } } })
+  const next = { ...settings, name, enabled: { ...settings.enabled } }
+  save({ ...data, settings: next }, settingsEvent(actor, data.settings, next))
 }
 export function reportRows() {
   authorize('reports')
@@ -344,7 +415,7 @@ export function apply(
     timeline: [eventFor(author, 'Submitted')],
     date: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit' }),
   }
-  save({ ...data, applications: [entry, ...data.applications] })
+  save({ ...data, applications: [entry, ...data.applications] }, applicationEvent(entry, 0))
 }
 export function setStage(id: string, stage: Stage, reason = '') {
   const p = current()
@@ -356,10 +427,11 @@ export function setStage(id: string, stage: Stage, reason = '') {
   if (messages[stage] && !note) throw new Error('Add a message before continuing.')
   if (note.length > 400) throw new Error('Use 400 characters or fewer.')
   const timeline = [...(row.timeline ?? []), eventFor(p, stage, note)]
-  save({
-    ...data,
-    applications: data.applications.map((a) => (a.id === id ? { ...a, stage, timeline } : a)),
-  })
+  const next = { ...row, stage, timeline }
+  save(
+    { ...data, applications: data.applications.map((a) => (a.id === id ? next : a)) },
+    applicationEvent(next, timeline.length - 1)
+  )
 }
 export function updateInbox(action: 'read' | 'unread' | 'archived' | 'readAll', id?: string) {
   const p = current()

@@ -1,3 +1,4 @@
+import { recordActor, logDownload } from '../../demo/store'
 import { useState } from 'react'
 import { FileText, FileSpreadsheet, Download } from 'lucide-react'
 import { groups, phases, project, type Entry } from '../model'
@@ -16,6 +17,7 @@ export function ExportPanel({ rows, selection }: { rows: Entry[]; selection: num
     (r) => (!selected || ids.has(r.id)) && (!group || r.group === group)
   )
   async function save(pdf: boolean) {
+    const actor = recordActor()
     working(true)
     warn('')
     try {
@@ -23,6 +25,11 @@ export function ExportPanel({ rows, selection }: { rows: Entry[]; selection: num
         ? await (await import('./recordsPdf')).recordsPdf(list)
         : new Blob([recordsCsv(list)], { type: 'text/csv;charset=utf-8' })
       download(file, 'Orbit_Records.' + (pdf ? 'pdf' : 'csv'))
+      logDownload(
+        actor,
+        pdf ? 'PDF' : 'CSV',
+        list.map((row) => row.id)
+      )
     } catch {
       warn('Download failed. Try again or choose another format.')
     } finally {

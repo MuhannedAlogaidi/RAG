@@ -48,6 +48,7 @@ import {
   problems,
 } from './model'
 import { SplitButton, Banner, Popover, Divider, Stack, Tabs, Dialog } from './Controls'
+import { recordActor, logRecordChange } from '../demo/store'
 import { Home, Dashboard } from '../demo/hub/Overview'
 import { Workflow } from '../demo/workflow/Workflow'
 import { InboxLink } from '../demo/workflow/Notifications'
@@ -177,6 +178,7 @@ export default function Workspace({
   async function run(change: Change) {
     if (pending.current) return null
     const controller = new AbortController()
+    const actor = recordActor()
     pending.current = controller
     noticePath.current = pathname
     working(true)
@@ -194,6 +196,7 @@ export default function Workspace({
         return null
       }
       const next = applyChange(rows, change)
+      logRecordChange(actor, change, rows, next)
       setRows(next)
       setUnavailable(!writeRecords(next))
       if (change.type === 'trash') {

@@ -1,4 +1,4 @@
-export const pages = ['permissions', 'system', 'reports', 'analytics'] as const
+export const pages = ['permissions', 'system', 'reports', 'analytics', 'audit'] as const
 export type AdminPage = 'users' | (typeof pages)[number]
 export const pageTitles: Record<AdminPage, string> = {
   users: 'Admin Users',
@@ -6,6 +6,7 @@ export const pageTitles: Record<AdminPage, string> = {
   system: 'System settings',
   reports: 'Reports',
   analytics: 'Analytics',
+  audit: 'Audit logs',
 }
 export const features = {
   invitations: 'Invite users',
@@ -16,6 +17,7 @@ export const features = {
 export const actions = {
   ...features,
   users: 'View the user directory',
+  audit: 'View and export audit logs',
   access: 'Activate or suspend other accounts',
   roles: 'Grant or remove admin access for others',
   review: 'Review other applications',

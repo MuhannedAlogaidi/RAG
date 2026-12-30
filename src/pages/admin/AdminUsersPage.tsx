@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
-import { Users, ShieldCheck, Settings2, ChartColumn, FileText } from 'lucide-react'
+import { AuditLog } from '../../demo/admin/AuditLog'
+import { History, Users, ShieldCheck, Settings2, ChartColumn, FileText } from 'lucide-react'
 import { Screen } from '../../ui'
 import { PeopleTable } from '../../sections/PeopleTable'
 import { ApplicationDetails } from '../../sections/Applications'
@@ -17,6 +18,7 @@ const icons = {
   system: Settings2,
   reports: FileText,
   analytics: ChartColumn,
+  audit: History,
 }
 const labels = { ...pageTitles, users: 'Users', permissions: 'Permissions', system: 'System' }
 export default function AdminUsersPage({ page = 'users' }: { page?: AdminPage }) {
@@ -63,6 +65,7 @@ export default function AdminUsersPage({ page = 'users' }: { page?: AdminPage })
           </div>
         </>
       )}
+      {page === 'audit' && <AuditLog key={me.id} />}
       {page === 'permissions' && <Permissions />}
       {page === 'system' && <System />}
       {paused ? (

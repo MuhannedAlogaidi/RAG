@@ -23,7 +23,7 @@ export default function AppLayout({ adminOnly = false }: Readonly<{ adminOnly?: 
     if (adminOnly && !hasAdminRole(session.roles)) {
       return (
         <Screen title="Access denied">
-          <p>You need administrator access to manage users.</p>
+          <p>You need administrator access to view this page.</p>
           <Link to={ROUTES.app.dashboard}>Return to dashboard</Link>
         </Screen>
       )

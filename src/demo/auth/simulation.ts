@@ -1,5 +1,12 @@
 import { demoEmail, validEmail } from './email'
-import { accounts, register, simulated, current, saveSecurityChange } from '../store'
+import {
+  logPasswordReset,
+  accounts,
+  register,
+  simulated,
+  current,
+  saveSecurityChange,
+} from '../store'
 
 // Fictional credentials only. This simulator never contacts a provider or a mail service.
 export const samplePassword = 'demo-orbit'
@@ -60,6 +67,7 @@ export function resetPassword(ticket: string, password: string, now = Date.now()
   const owner = linkOwner(ticket, now)
   if (!owner || passwordProblem(password) || matches(owner, password)) return false
   passwords.set(owner.id, password)
+  logPasswordReset(owner.id)
   resetLinks.delete(owner.id)
   return true
 }

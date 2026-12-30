@@ -1,0 +1,254 @@
+.au-top,
+.au-tools,
+.au-title,
+.au-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.au-top,
+.au-tools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.au-top p {
+  margin: 4px 0 0;
+}
+.au-filters {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr 1fr 1fr;
+  gap: 12px;
+  margin: 22px 0 8px;
+}
+.au .ui-field,
+.au .ui-field :is(input, select) {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+.au .ui-field label {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.au-tools {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 10px;
+  gap: 4px;
+}
+.au .au-tools button {
+  padding-inline: 6px;
+}
+.au-header,
+.au-row summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 16px;
+  overflow-wrap: anywhere;
+}
+.au-header {
+  background: color-mix(in srgb, var(--wash) 50%, var(--paper));
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 12px;
+  border-radius: 8px;
+  padding-block: 10px;
+}
+.au .au-row {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+.au-row:last-of-type {
+  border: 0;
+}
+.au .au-row summary {
+  font-weight: 400;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.42;
+  border-radius: 7px;
+}
+.au-row summary::-webkit-details-marker {
+  display: none;
+}
+.au-row summary:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.au-row summary:hover,
+.au-row[open] summary {
+  background: color-mix(in srgb, var(--wash) 48%, var(--paper));
+}
+.au-row small {
+  background: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.au-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--wash);
+  border-radius: 10px;
+}
+.au-row svg {
+  width: 17px;
+  height: 17px;
+}
+.au-icon[data-area='Applications'] {
+  color: #17669b;
+  background: #e3f2ff;
+}
+.au-icon[data-area='Records'] {
+  color: #127162;
+  background: #def8ed;
+}
+.au-icon[data-area='System'] {
+  color: #925014;
+  background: #fff0d5;
+}
+.au-icon[data-area='Access'] {
+  color: #a43c61;
+  background: #fce8ef;
+}
+.au-row[open] .au-toggle {
+  transform: rotate(180deg);
+}
+.au-toggle,
+.au-row dt,
+.au-changes b {
+  color: var(--muted);
+}
+.au-detail {
+  padding: 14px 18px 20px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.au-detail h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.au-detail dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  margin: 12px 0;
+}
+.au-detail dd {
+  margin: 3px 0 0;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  max-height: 110px;
+  overflow: auto;
+}
+.au-detail p {
+  font-size: 13px;
+  margin: 15px 0 0;
+}
+.au-changes {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.au-changes > div {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 18px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+}
+.au-changes > div + div {
+  border-top: 1px solid var(--line);
+}
+.au-changes strong {
+  color: var(--accent);
+}
+.au-empty {
+  justify-content: center;
+  color: var(--muted);
+  padding: 36px 10px;
+}
+.au-empty svg {
+  flex: none;
+}
+@media (max-width: 980px) {
+  .au-filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .au-filters .ui-field:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 760px) {
+  .au-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .au-header {
+    display: none;
+  }
+  .au .au-row summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 18px;
+    font-size: 13px;
+    gap: 8px;
+    padding: 12px 4px;
+  }
+  .au-title {
+    grid-column: 1/3;
+    gap: 8px;
+  }
+  .au-toggle {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .au-person:before,
+  .au-target:before {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .au-person:before {
+    content: 'Actor';
+  }
+  .au-target:before {
+    content: 'Target';
+  }
+  .au-row time {
+    grid-column: 1/-1;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .au-row time small {
+    display: inline;
+    margin-left: 6px;
+  }
+  .au-detail {
+    padding: 10px 3px 18px;
+  }
+  .au-detail dl {
+    grid-template-columns: 1fr;
+  }
+  .au-changes > div {
+    gap: 4px;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .au-filters {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
