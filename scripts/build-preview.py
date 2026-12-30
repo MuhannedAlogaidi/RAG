@@ -16,11 +16,12 @@ js = js.replace('</script', r'<\/script')
 screens = {
     'records': ('/records', 'Records preview'),
     'auth': ('/auth/login', 'Login preview'),
+    'forms': ('/forms', 'Forms and files'),
     'workspace': ('/', 'Workspace'),
 }
 mode = sys.argv[3] if len(sys.argv) > 3 else 'records'
 if mode not in screens:
-    raise SystemExit('Choose records, auth or workspace')
+    raise SystemExit('Choose records, auth, forms or workspace')
 start, title = screens[mode]
 init = f"if(!location.hash) location.hash='{start}';"
 html = html.replace('Orbit Application Portal', f'Orbit · {title}')

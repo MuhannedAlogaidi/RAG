@@ -1,7 +1,7 @@
 import { Screen, Select } from '../ui'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import ApplicantForm from '../components/SampleTEsting/ApplicantForm'
+import { Wizard } from '../demo/forms/Wizard'
 import { opportunities } from '../demo/opportunities'
 import { apply, simulated, useRequest, useWorkspace } from '../demo/store'
 import { Feedback, PreviewNote } from '../demo/Feedback'
@@ -36,28 +36,29 @@ function Application() {
       <p>{opportunities.find((j) => j.title === title)?.description}</p>
       {me ? (
         <>
-          <p>Use fictional details only. This application stays in the demo.</p>
-          <ApplicantForm
-            key={me.id}
+          <Wizard
+            key={me.id + ':' + title}
+            scope={me.id}
+            opportunity={title}
             initial={{
               firstName: me.name.split(' ')[0],
               lastName: me.name.split(' ').slice(1).join(' '),
               email: me.email,
               about: me.bio,
             }}
-            pending={request.pending}
-            onSave={(form) =>
-              request.run(
-                () =>
-                  apply(
-                    title,
-                    form.about,
-                    form.interests,
-                    form.email,
-                    [form.firstName, form.middleName, form.lastName].filter(Boolean).join(' ')
-                  ),
-                'Submitted'
-              )
+            busy={request.pending}
+            onSubmit={(form, summary, clear) =>
+              request.run(() => {
+                apply(
+                  title,
+                  form.about,
+                  form.interests,
+                  form.email,
+                  [form.firstName, form.middleName, form.lastName].filter(Boolean).join(' '),
+                  summary.filter((line) => !line.startsWith('Interests ·'))
+                )
+                clear()
+              }, 'Submitted')
             }
           />
           <Feedback request={request} />

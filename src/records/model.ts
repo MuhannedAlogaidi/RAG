@@ -26,7 +26,8 @@ export const defaults: Fields = {
   estimate: 1,
   reference: '',
 }
-export const labels = ['Priority', 'Internal', 'External', 'Review', 'Planning', 'Research']
+const sampleLabels = ['Priority', 'Internal', 'External', 'Review', 'Planning', 'Research']
+export const labels = [...sampleLabels, 'Updates', 'Events', 'Support']
 const examples: [string, Group, Phase, string, boolean?][] = [
   [
     'Design system refresh',
@@ -107,7 +108,7 @@ export const seed: Entry[] = examples.map(([title, group, phase, notes, star = f
   deleted: false,
   estimate: (index % 5) + 1,
   reference: '',
-  tags: [labels[index % labels.length]],
+  tags: [sampleLabels[index % sampleLabels.length]],
   history: ['Created as a sample record'],
 }))
 let fallback: Entry[] | undefined

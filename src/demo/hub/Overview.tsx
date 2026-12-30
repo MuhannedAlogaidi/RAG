@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   ArrowRight,
+  ClipboardList,
   ArrowUpRight,
   Plus,
   Star,
@@ -65,6 +66,11 @@ export function Home({ rows }: { rows: Entry[] }) {
         <Link to="/dashboard">
           <ChartColumn />
           Check progress
+          <ArrowRight />
+        </Link>
+        <Link to="/forms">
+          <ClipboardList />
+          New request
           <ArrowRight />
         </Link>
         <Link to="/opportunities">

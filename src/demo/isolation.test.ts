@@ -8,8 +8,8 @@ it('keeps simulated accounts out of the default runtime', () => {
 
 import { matchRoutes } from 'react-router-dom'
 import { router } from '../router'
-it('exposes password recovery routes only in the simulator', () => {
-  for (const path of ['/auth/recover', '/auth/reset', '/auth/reset/invalid']) {
+it('exposes recovery, forms and file routes only in the simulator', () => {
+  for (const path of ['/auth/recover', '/auth/reset', '/auth/reset/invalid', '/forms', '/files']) {
     expect(matchRoutes(router.routes, path)).toBeNull()
   }
 })

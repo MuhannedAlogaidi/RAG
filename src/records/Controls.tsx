@@ -48,7 +48,7 @@ export function Dialog({
     >
       <div className="rec-line">
         <h2 id={id}>{title}</h2>
-        <button className="icon" onClick={close} aria-label="Close">
+        <button type="button" className="icon" onClick={close} aria-label="Close">
           <X />
         </button>
       </div>

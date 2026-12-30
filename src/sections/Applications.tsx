@@ -54,6 +54,9 @@ export function ApplicationDetails({
         {a.id} · {a.date} · {a.contact}
       </p>
       <p>{a.note}</p>
+      {a.preferences?.map((detail) => (
+        <p key={detail}>{detail}</p>
+      ))}
       {a.interests.length > 0 && <p>{a.interests.join(' · ')}</p>}
       {children}
     </Disclosure>

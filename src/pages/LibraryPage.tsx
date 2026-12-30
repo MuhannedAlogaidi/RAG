@@ -132,7 +132,13 @@ function Controls() {
             <Choice label="Weekly" name="schedule" kind="radio" />
           </ChoiceGroup>
           <Input label="Priority" type="range" min={0} max={10} />
-          <Input label="Attachment" type="file" accept=".pdf,.docx" hint="Local selection only" />
+          <Input
+            label="Attachment"
+            type="file"
+            accept=".txt,.png,.jpg,.jpeg"
+            hint="Local selection only"
+          />
+          <Link to="/files">Try file management</Link>
           <div className="actions">
             {interests.map((interest) => (
               <Chip
@@ -236,6 +242,9 @@ function Sections() {
         steps={['Apply', 'Review', 'Follow-up', 'Decision']}
         current={2}
       />
+      <p>
+        <Link to="/forms">Try a multi-step request</Link>
+      </p>
       <Grid>
         {opportunities.slice(0, 3).map((opportunity) => (
           <OpportunityCard key={opportunity.title} opportunity={opportunity} />

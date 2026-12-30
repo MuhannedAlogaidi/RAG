@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   Layers3,
+  ClipboardList,
+  Files,
   ChartColumn,
   Compass,
   Star,
@@ -45,6 +47,8 @@ import {
 } from './model'
 import { SplitButton, Banner, Popover, Divider, Stack, Tabs, Dialog } from './Controls'
 import { Home, Dashboard } from '../demo/hub/Overview'
+import { FilesPage } from '../demo/forms/Files'
+import { RequestPage } from '../demo/forms/Wizard'
 import { GlobalSearch } from '../demo/hub/GlobalSearch'
 import { Editor } from './Editor'
 import './workspace.css'
@@ -64,7 +68,11 @@ function Status({ row }: { row: Entry }) {
 }
 const views = ['Table', 'Grid', 'List']
 const pageSize = 7
-export default function Workspace({ section }: { section?: 'Home' | 'Dashboard' }) {
+export default function Workspace({
+  section,
+}: {
+  section?: 'Home' | 'Dashboard' | 'Forms' | 'Files'
+}) {
   const [rows, setRows] = useState(readRecords)
   const [params, setParams] = useSearchParams()
   const { id, action } = useParams()
@@ -191,7 +199,7 @@ export default function Workspace({ section }: { section?: 'Home' | 'Dashboard' 
       }
       if (change.type === 'save') {
         noticePath.current = '/records/' + (change.id ?? next[0].id)
-        say('Record saved.')
+        if (section !== 'Forms') say('Record saved.')
       }
       return next
     } catch (error) {
@@ -298,6 +306,22 @@ export default function Workspace({ section }: { section?: 'Home' | 'Dashboard' 
           <ChartColumn />
           <span>Dashboard</span>
         </Link>
+        {(['Forms', 'Files'] as const).map((name) => (
+          <Link
+            key={name}
+            to={'/' + name.toLowerCase()}
+            title={name}
+            aria-label={name}
+            aria-current={section === name ? 'page' : undefined}
+            onClick={() => {
+              drawer(false)
+              setProblem('')
+            }}
+          >
+            {name === 'Forms' ? <ClipboardList /> : <Files />}
+            <span>{name}</span>
+          </Link>
+        ))}
         {folders.slice(0, 3).map(folderLink)}
         <Divider />
         <button
@@ -372,7 +396,7 @@ export default function Workspace({ section }: { section?: 'Home' | 'Dashboard' 
           document.getElementById('workspace')?.focus()
         }}
       >
-        Skip to records
+        Skip to {section ?? 'records'}
       </a>
       <aside className="rec-aside" aria-label="Workspace navigation">
         {links}
@@ -446,6 +470,10 @@ export default function Workspace({ section }: { section?: 'Home' | 'Dashboard' 
               <Home rows={rows} />
             ) : section === 'Dashboard' ? (
               <Dashboard rows={rows} />
+            ) : section === 'Forms' ? (
+              <RequestPage busy={busy} save={(fields) => run({ type: 'save', fields })} />
+            ) : section === 'Files' ? (
+              <FilesPage />
             ) : creating || editing ? (
               <Editor
                 key={id}

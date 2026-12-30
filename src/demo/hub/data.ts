@@ -49,6 +49,8 @@ export function searchIndex(rows: Entry[], applications: Submission[], admin = f
     ['Workspace home', '/home', 'Overview and announcements'],
     ['Dashboard', '/dashboard', 'Status charts and summary widgets'],
     ['All records', '/records', 'Table, list and grid'],
+    ['New request', '/forms', 'Dynamic forms, drafts and review'],
+    ['Files', '/files', 'Upload, preview and download attachments'],
     ['New record', '/records/new', 'Create a record'],
     ['Starred', '/records?folder=Starred', 'Saved records'],
     ['Trash', '/records?folder=Trash', 'Restore a deleted record'],

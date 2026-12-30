@@ -35,6 +35,7 @@ export type Submission = {
   interests: string[]
   contact: string
   applicant?: string
+  preferences?: string[]
 }
 type Data = { people: Person[]; applications: Submission[] }
 function person(id: string, name: string, email: string, admin = false): Person {
@@ -159,7 +160,8 @@ export function apply(
   note: string,
   interests: string[],
   contact: string,
-  applicant: string
+  applicant: string,
+  preferences: string[] = []
 ) {
   const owner = current().id
   if (!opportunities.some((j) => j.title === opportunity)) throw new Error('Choose an opportunity.')
@@ -176,6 +178,7 @@ export function apply(
     interests,
     contact,
     applicant,
+    preferences,
     id: 'A-' + (101 + data.applications.length),
     stage: 'Submitted',
     date: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit' }),

@@ -38,6 +38,8 @@ export const router = createRouter([
   ...(simulated
     ? [
         { path: '/records/:id?/:action?', element: <Workspace /> },
+        { path: '/forms', element: <Workspace section="Forms" /> },
+        { path: '/files', element: <Workspace section="Files" /> },
         { path: '/home', element: <Workspace section="Home" /> },
         { path: '/dashboard', element: <Workspace section="Dashboard" /> },
       ]
