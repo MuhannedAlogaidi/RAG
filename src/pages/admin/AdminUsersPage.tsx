@@ -1,7 +1,17 @@
 import { NavLink } from 'react-router-dom'
 import { AuditLog } from '../../demo/admin/AuditLog'
 import { Integrations } from '../../demo/admin/Integrations'
-import { Blocks, History, Users, ShieldCheck, Settings2, ChartColumn, FileText } from 'lucide-react'
+import { Billing } from '../../demo/admin/Billing'
+import {
+  CreditCard,
+  Blocks,
+  History,
+  Users,
+  ShieldCheck,
+  Settings2,
+  ChartColumn,
+  FileText,
+} from 'lucide-react'
 import { Screen } from '../../ui'
 import { PeopleTable } from '../../sections/PeopleTable'
 import { ApplicationDetails } from '../../sections/Applications'
@@ -21,6 +31,7 @@ const icons = {
   analytics: ChartColumn,
   audit: History,
   integrations: Blocks,
+  billing: CreditCard,
 }
 const labels = { ...pageTitles, users: 'Users', permissions: 'Permissions', system: 'System' }
 export default function AdminUsersPage({ page = 'users' }: { page?: AdminPage }) {
@@ -67,6 +78,7 @@ export default function AdminUsersPage({ page = 'users' }: { page?: AdminPage })
           </div>
         </>
       )}
+      {page === 'billing' && <Billing key={me.id} />}
       {page === 'integrations' && <Integrations key={me.id} />}
       {page === 'audit' && <AuditLog key={me.id} />}
       {page === 'permissions' && <Permissions />}

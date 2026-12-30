@@ -19,6 +19,14 @@ import {
   type Connection,
   type Command,
 } from './admin/connections'
+import {
+  billingChanges,
+  billingMessage,
+  sampleSubscription,
+  updateSubscription,
+  type Subscription,
+  type BillingAction,
+} from './admin/subscriptions'
 import type { Change, Entry } from '../records/model'
 import { allows, defaults, features, type Action, type Settings, type Status } from './admin/policy'
 import { demoEmail, validEmail } from './auth/email'
@@ -70,6 +78,7 @@ export type Submission = {
   preferences?: string[]
 }
 type Data = {
+  billing?: Subscription
   connections: readonly Connection[]
   audit: readonly AuditEvent[]
   settings: Settings
@@ -95,6 +104,7 @@ function submitted(id: string, day: string, actor = 'applicant', name = 'Maya Ch
 }
 const reviewer = { actor: 'reviewer', name: 'Sam Rivera' }
 const initial: Data = {
+  billing: sampleSubscription(),
   connections: sampleConnections(),
   audit: [],
   settings: defaults,
@@ -177,6 +187,25 @@ function useAccountState() {
   const state = useSyncExternalStore(subscribe, () => data)
   const me = state.people.find((p) => p.id === session.user?.id && p.status === 'Active')
   return { me, state }
+}
+export function useBilling() {
+  const { me, state } = useAccountState()
+  return me && allows(me, 'billing', state.settings) ? state.billing : undefined
+}
+export function changeBilling(before: Subscription, action: BillingAction) {
+  const actor = authorize('billing')
+  if (data.billing !== before)
+    throw Error('Subscription changed. Check the latest details before continuing.')
+  const next = updateSubscription(before, action)
+  const entry = event(
+    actor,
+    'Billing',
+    billingMessage(before, next, action),
+    'Workspace subscription',
+    'billing',
+    billingChanges(before, next)
+  )
+  save({ ...data, billing: next }, entry)
 }
 export function useConnections() {
   const { me, state } = useAccountState()

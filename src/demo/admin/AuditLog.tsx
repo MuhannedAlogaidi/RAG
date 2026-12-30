@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  CreditCard,
   Blocks,
   ShieldCheck,
   UserRound,
@@ -25,6 +26,7 @@ const icons = {
   Applications: ClipboardList,
   Records: Layers,
   Integrations: Blocks,
+  Billing: CreditCard,
 }
 const dateLabel = new Intl.DateTimeFormat('en-US', {
   month: 'short',

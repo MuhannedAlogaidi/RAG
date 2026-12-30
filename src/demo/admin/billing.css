@@ -1,0 +1,214 @@
+.bl-note,
+.bl h2,
+.bl-head,
+.bl-price,
+.bl-id,
+.bl-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bl h2 svg,
+.bl-note svg,
+.bl-id svg {
+  color: var(--accent);
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.bl-note {
+  margin: 21px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.bl-grid,
+.bl-options {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+}
+.bl-grid .ad-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.bl .bl-plan {
+  background: linear-gradient(
+    115deg,
+    var(--paper) 37%,
+    color-mix(in srgb, var(--wash) 72%, var(--paper))
+  );
+}
+.bl-head {
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.bl-status {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 18px;
+  width: fit-content;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #ebeff7;
+  color: #526078;
+  white-space: nowrap;
+}
+.bl-status:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.bl-status:is([data-value='Paid'], [data-value='Active']) {
+  color: #0c6756;
+  background: #dff7ee;
+}
+.bl-status:is([data-value='Declined'], [data-value='Past due']) {
+  color: #a22b35;
+  background: #ffe5ea;
+}
+.bl-status[data-value='Ending'] {
+  color: #87520c;
+  background: #fff1d3;
+}
+.bl-price {
+  margin-top: 19px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.bl-price strong {
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.bl-price span,
+.bl-options span {
+  color: var(--accent);
+  font-weight: 600;
+}
+.bl .bl-plan p {
+  margin: 8px 0 20px;
+}
+.bl .bl-plan .bl-warning {
+  margin-top: -6px;
+}
+.bl .bl-plan .ad-buttons {
+  margin-top: auto;
+}
+.bl-payment .ui-field {
+  width: 100%;
+  margin: 16px 0;
+}
+.bl-payment .ui-field label {
+  font-size: 13px;
+}
+.bl-payment button {
+  margin-top: auto;
+}
+.bl .bl-payment p {
+  margin: 0;
+  font-size: 13px;
+}
+.bl-feedback:not(:empty) {
+  font-size: 14px;
+  margin: 15px 0 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.bl-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+}
+.bl-options > div {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.bl-options > div[data-current='true'] {
+  border-color: var(--accent);
+  background: var(--wash);
+}
+.bl-options strong {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+.bl-options button {
+  width: 100%;
+}
+.bl-invoices .bl-head {
+  margin-bottom: 14px;
+}
+.bl-invoices .bl-head span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.bl .ui-scroll td:last-child {
+  width: 100px;
+}
+.bl .ui-scroll td:first-child {
+  font-weight: 600;
+}
+.bl .ui-scroll td {
+  white-space: nowrap;
+}
+.bl-confirm .ad-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+@media (max-width: 850px) {
+  .ad .bl .ui-table-box thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .ad .bl .ui-table-box tbody tr:hover td {
+    background: transparent;
+  }
+  .ad .bl .ui-table-box tbody tr {
+    gap: 8px 17px;
+  }
+  .ad .bl .ui-table-box td:is(:first-child, :nth-child(2), :last-child) {
+    width: auto;
+  }
+  .ad .bl .ui-table-box td:last-child {
+    margin-left: auto;
+  }
+  .bl-options {
+    gap: 9px;
+  }
+  .bl-options > div {
+    padding: 14px;
+  }
+}
+@media (max-width: 690px) {
+  .bl-grid,
+  .bl-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .bl-price strong {
+    font-size: 26px;
+  }
+  .bl .bl-head h2,
+  .bl h2 {
+    font-size: 17px;
+  }
+  .ad .bl .ui-table-box td:first-child {
+    width: 100%;
+  }
+  .ad .bl .ui-table-box td:last-child {
+    margin-left: 0;
+  }
+  .bl .bl-plan .ad-buttons button {
+    padding-inline: 10px;
+  }
+}

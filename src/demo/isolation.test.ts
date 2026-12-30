@@ -26,6 +26,7 @@ it('exposes recovery, forms and file routes only in the simulator', () => {
     '/admin/analytics',
     '/admin/audit',
     '/admin/integrations',
+    '/admin/billing',
   ]) {
     expect(matchRoutes(router.routes, path)).toBeNull()
   }

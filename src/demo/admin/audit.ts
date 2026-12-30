@@ -10,6 +10,7 @@ export const areas = [
   'Applications',
   'Records',
   'Integrations',
+  'Billing',
 ] as const
 type Actor = Pick<Person, 'id' | 'name'>
 export type AuditChange = { field: string; before: string; after: string }
