@@ -60,7 +60,9 @@ export function searchIndex(rows: Entry[], applications: Submission[], admin = f
     ['UI library', '/ui', 'Components and controls'],
     ['My applications', '/app/dashboard', 'Personal dashboard'],
     ['Profile', '/app/profile', 'Edit your profile'],
-    ['Settings', '/app/settings', 'Appearance and preferences'],
+    ['Settings', '/app/settings', 'Appearance, language and time zone preferences'],
+    ['Account', '/app/settings/account', 'Sign-in email and password'],
+    ['Security', '/app/settings/security', 'Sessions, devices, activity and two-step verification'],
     ...(admin ? [['Admin Users', '/admin/users', 'People and reviews']] : []),
   ]
   const result: Result[] = []

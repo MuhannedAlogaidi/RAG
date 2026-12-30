@@ -1,14 +1,15 @@
 import { InboxLink } from '../demo/workflow/Notifications'
 import { GlobalSearch } from '../demo/hub/GlobalSearch'
 import { NavLink } from 'react-router-dom'
-import { Avatar, Button } from '../ui'
+import { Portrait } from '../demo/account/AccountLayout'
+import { Button } from '../ui'
 import { ROUTES } from '../router/paths'
 export function SiteHeader({
   account,
   showLibrary = false,
   onSignOut,
 }: {
-  account?: { name: string; admin: boolean }
+  account?: { name: string; admin: boolean; avatar?: string }
   showLibrary?: boolean
   onSignOut: () => void
 }) {
@@ -34,7 +35,7 @@ export function SiteHeader({
           {showLibrary && account && <InboxLink />}
           {account ? (
             <>
-              <Avatar name={account.name} />
+              <Portrait name={account.name} avatar={account.avatar} />
               <Button variant="secondary" onClick={onSignOut}>
                 Sign out
               </Button>

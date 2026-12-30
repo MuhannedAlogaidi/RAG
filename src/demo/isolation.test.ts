@@ -17,6 +17,8 @@ it('exposes recovery, forms and file routes only in the simulator', () => {
     '/files',
     '/workflow',
     '/notifications',
+    '/app/settings/account',
+    '/app/settings/security',
   ]) {
     expect(matchRoutes(router.routes, path)).toBeNull()
   }

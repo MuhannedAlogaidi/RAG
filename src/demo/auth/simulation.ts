@@ -1,4 +1,4 @@
-import { accounts, register, simulated } from '../store'
+import { accounts, register, simulated, current, saveSecurityChange } from '../store'
 
 // Fictional credentials only. This simulator never contacts a provider or a mail service.
 export const samplePassword = 'demo-orbit'
@@ -113,4 +113,43 @@ export function verify(
   retries.delete(key)
   current.used = true
   return ''
+}
+
+function confirmPassword(password: string) {
+  const account = current()
+  if (!matches(account, password)) throw Error('Check your current demo password.')
+  return account
+}
+export function prepareEmail(email: string, password: string) {
+  const account = confirmPassword(password)
+  const address = demoEmail(email)
+  if (!validEmail(address) || address.length > 120)
+    throw Error('Enter a fictional email ending in @example.test.')
+  if (lookup(address)) throw Error('That email is already in use.')
+  return { address, owner: account.id, code: challenge('email:' + account.id) }
+}
+export function changeEmail(pending: ReturnType<typeof prepareEmail>, input: string) {
+  const account = current()
+  if (account.id !== pending.owner || !validEmail(pending.address))
+    throw Error('Start the email change again.')
+  const error = verify(pending.code, input)
+  if (error) throw Error(error)
+  saveSecurityChange({ email: pending.address })
+  resetLinks.delete(account.id)
+  if (lastEmail() === account.email) rememberEmail(pending.address)
+}
+export function changePassword(password: string, next: string, confirmation: string) {
+  const account = confirmPassword(password)
+  const issue = passwordProblem(next)
+  if (issue || next.length > 64) throw Error(issue || 'Use up to 64 characters.')
+  if (next !== confirmation) throw Error('The new passwords do not match.')
+  if (password === next) throw Error('Choose a different password.')
+  passwords.set(account.id, next)
+  resetLinks.delete(account.id)
+  saveSecurityChange('password')
+}
+export function toggleMfa(password: string) {
+  const account = confirmPassword(password)
+  recovery.delete('login:' + account.id)
+  saveSecurityChange({ mfa: !account.mfa })
 }

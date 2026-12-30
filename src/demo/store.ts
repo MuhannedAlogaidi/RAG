@@ -1,3 +1,4 @@
+import { accountDefaults, languages, zones, validateProfile, type Details } from './account/model'
 import {
   available,
   eventFor,
@@ -10,11 +11,8 @@ import { opportunities } from './opportunities'
 import { useState, useSyncExternalStore } from 'react'
 import { browserSession } from '../services/auth/session'
 
-export const simulated =
-  import.meta.env.MODE === 'demo' &&
-  !import.meta.env.VITE_SESSION_PATH &&
-  !import.meta.env.VITE_LOGIN_PATH &&
-  !import.meta.env.VITE_LOGOUT_PATH
+import { simulated } from './simulated'
+export { simulated }
 export const stages = [
   'Submitted',
   'In review',
@@ -24,7 +22,7 @@ export const stages = [
   'Withdrawn',
 ] as const
 export type Stage = (typeof stages)[number]
-type Person = {
+export type Person = ReturnType<typeof accountDefaults> & {
   id: string
   name: string
   email: string
@@ -48,7 +46,16 @@ export type Submission = {
 }
 type Data = { people: Person[]; applications: Submission[]; receipts: Record<string, Receipts> }
 function person(id: string, name: string, email: string, admin = false): Person {
-  return { id, name, email, admin, bio: '', compact: false, dark: false }
+  return {
+    ...accountDefaults(['applicant', 'reviewer', 'lee'].includes(id)),
+    id,
+    name,
+    email,
+    admin,
+    bio: '',
+    compact: false,
+    dark: false,
+  }
 }
 function submitted(id: string, day: string, actor = 'applicant', name = 'Maya Chen'): Activity {
   return { id, stage: 'Submitted', actor, name, at: '2025-12-' + day + 'T14:00:00.000Z', note: '' }
@@ -122,10 +129,17 @@ function save(next: Data) {
   data = next
   listeners.forEach((fn) => fn())
 }
-export function useWorkspace() {
+function useAccountState() {
   const session = useSyncExternalStore(browserSession.subscribe, browserSession.getSnapshot)
   const state = useSyncExternalStore(subscribe, () => data)
   const me = state.people.find((p) => p.id === session.user?.id)
+  return { me, state }
+}
+export function useViewer() {
+  return useAccountState().me
+}
+export function useWorkspace() {
+  const { me, state } = useAccountState()
   return {
     me,
     alerts: me ? inbox(state.applications, me, state.receipts[me.id] ?? {}) : [],
@@ -137,7 +151,7 @@ export function useWorkspace() {
 function requireDemo() {
   if (!simulated) throw new Error('Start the simulation with npm run demo.')
 }
-function current() {
+export function current() {
   requireDemo()
   const p = data.people.find((item) => item.id === browserSession.getSnapshot().user?.id)
   if (!p) throw new Error('Choose a demo account first.')
@@ -147,6 +161,10 @@ export function enter(id: string) {
   requireDemo()
   const p = data.people.find((item) => item.id === id)
   if (!p) throw new Error('Account unavailable.')
+  update({ ...p, signedIn: new Date().toISOString() }, 'Signed in')
+  publish(p)
+}
+function publish(p: Person) {
   browserSession.beginCheck()({
     status: 'authenticated',
     user: { id: p.id, name: p.name },
@@ -165,19 +183,61 @@ export function register(name: string, email: string) {
   return p.id
 }
 export function accounts() {
-  return data.people.map(({ id, name, admin, email }) => ({ id, name, admin, email }))
+  return data.people.map(({ id, name, admin, email, mfa }) => ({ id, name, admin, email, mfa }))
 }
-function update(p: Person) {
-  save({ ...data, people: data.people.map((item) => (item.id === p.id ? p : item)) })
+function update(p: Person, action?: string) {
+  const next = action
+    ? { ...p, activity: [{ action, at: new Date().toISOString() }, ...p.activity].slice(0, 20) }
+    : p
+  save({ ...data, people: data.people.map((item) => (item.id === p.id ? next : item)) })
 }
-export function profile(name: string, bio: string) {
+export function profile(name: string, bio: string, details?: Details) {
   const p = current()
-  if (!name.trim()) throw new Error('Enter a display name.')
-  update({ ...p, name: name.trim(), bio })
-  enter(p.id)
+  const { title, location, avatar } = details ?? p
+  validateProfile(name, bio, { title, location, avatar })
+  const next = {
+    ...p,
+    name: name.trim(),
+    bio: bio.trim(),
+    title: title.trim(),
+    location: location.trim(),
+    avatar,
+  }
+  update(next, 'Profile updated')
+  publish(next)
 }
-export function preferences(dark: boolean, compact: boolean) {
-  update({ ...current(), dark, compact })
+export function preferences(dark: boolean, compact: boolean, language?: string, zone?: string) {
+  const p = current()
+  if (
+    !languages.some((option) => option.value === (language ?? p.language)) ||
+    !zones.includes(zone ?? p.zone)
+  )
+    throw Error('Choose a supported language and time zone.')
+  update(
+    { ...p, dark, compact, language: language ?? p.language, zone: zone ?? p.zone },
+    'Preferences saved'
+  )
+}
+export function revokeDevice(id: string) {
+  const p = current()
+  const device = p.devices.find((d) => d.id === id)
+  if (!device) throw Error('Device unavailable.')
+  update({ ...p, devices: p.devices.filter((d) => d.id !== id) }, 'Revoked ' + device.name)
+}
+export function saveSecurityChange(change: { email: string } | { mfa: boolean } | 'password') {
+  const p = current()
+  if (change === 'password')
+    update({ ...p, devices: [] }, 'Password changed · other sessions revoked')
+  else if ('mfa' in change)
+    update(
+      { ...p, mfa: change.mfa },
+      change.mfa ? 'Two-step verification enabled' : 'Two-step verification disabled'
+    )
+  else {
+    if (data.people.some((item) => item.email.toLowerCase() === change.email))
+      throw Error('That email is already in use.')
+    update({ ...p, email: change.email }, 'Sign-in email changed')
+  }
 }
 export function changeRole(id: string) {
   const admin = current()

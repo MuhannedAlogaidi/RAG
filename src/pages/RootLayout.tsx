@@ -1,5 +1,5 @@
 import { Notice, Button } from '../ui'
-import { simulated, useWorkspace } from '../demo/store'
+import { simulated, useViewer } from '../demo/store'
 import { useLocation } from 'react-router-dom'
 import { signOut, logoutState, subscribeLogout } from '../services/auth/signOut'
 import { useSyncExternalStore } from 'react'
@@ -10,7 +10,7 @@ import { Outlet } from 'react-router-dom'
 
 export default function RootLayout() {
   const session = useSyncExternalStore(browserSession.subscribe, browserSession.getSnapshot)
-  const { me } = useWorkspace()
+  const me = useViewer()
   const location = useLocation()
   const logout = useSyncExternalStore(subscribeLogout, logoutState)
   if (logout === 'pending')
@@ -49,7 +49,7 @@ export default function RootLayout() {
         showLibrary={simulated}
         account={
           session.status === 'authenticated'
-            ? { name: session.user.name, admin: hasAdminRole(session.roles) }
+            ? { name: session.user.name, avatar: me?.avatar, admin: hasAdminRole(session.roles) }
             : undefined
         }
         onSignOut={() => void signOut()}

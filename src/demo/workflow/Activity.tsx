@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, CircleAlert, CircleCheck, CircleX, Clock3, Send, Undo2 } from 'lucide-react'
-import { setStage, useRequest, type Stage, type Submission } from '../store'
+import { setStage, useRequest, useViewer, type Stage, type Submission } from '../store'
 import { Feedback } from '../Feedback'
 import { available, messages, type Activity } from './model'
 import './workflow.css'
@@ -30,9 +30,14 @@ export function EventIcon({ stage }: { stage: Stage }) {
   )
 }
 export function Timestamp({ at }: { at: string }) {
+  const me = useViewer()
   return (
-    <time dateTime={at}>
-      {new Date(at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}
+    <time dateTime={at} lang={me?.language} dir="auto">
+      {new Date(at).toLocaleString(me?.language ?? 'en-US', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+        timeZone: me?.zone,
+      })}
     </time>
   )
 }

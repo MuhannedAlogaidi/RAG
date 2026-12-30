@@ -1,0 +1,406 @@
+.shell:has(.acct) {
+  --brand: #5446ce;
+  --accent: #5144c7;
+  --wash: #efedff;
+  --ink: #19233b;
+  --muted: #586781;
+  --line: #dfe4ef;
+  background: #f7f8fc;
+}
+.shell.dark:has(.acct) {
+  --accent: #b9b2ff;
+  --wash: #26365c;
+  --ink: #f6f8ff;
+  --muted: #c3cde2;
+  --line: #37496a;
+  background: #0b1730;
+}
+.acct {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 60px);
+  max-width: 1070px;
+  margin: 34px auto 60px;
+  align-items: start;
+  font-size: 14px;
+}
+.acct :is(h1, h2, p) {
+  margin: 0;
+}
+.acct h1 {
+  font-size: 32px;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.acct h2 {
+  font-size: 18px;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  letter-spacing: -0.02em;
+}
+.acct :is(h2, .acct-device) > svg {
+  color: var(--accent);
+  width: 21px;
+  flex: none;
+}
+.acct-main > p {
+  margin: 6px 0 24px;
+  font-size: 15px;
+}
+.acct p,
+.acct small {
+  color: var(--muted);
+  line-height: 1.55;
+}
+.acct small {
+  font-size: 13px;
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: none;
+  font-weight: 400;
+}
+.acct .acct-hint {
+  background: var(--wash);
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.acct code {
+  font-size: 1.03em;
+  font-weight: 600;
+  color: var(--accent);
+}
+.acct aside,
+.acct-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 3px 10px #12193904;
+  min-width: 0;
+}
+.acct aside {
+  padding: 15px;
+}
+.acct-links {
+  display: grid;
+  gap: 4px;
+}
+.acct-links a {
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 12px;
+}
+.acct-links a:hover,
+.acct-links a.active {
+  background: var(--wash);
+  color: var(--accent);
+}
+.acct-identity,
+.acct-device,
+.acct-art,
+.acct-sample {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.acct-identity {
+  padding: 8px 3px 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+  gap: 10px;
+}
+.acct-identity strong {
+  font-size: 16px;
+}
+.acct-identity .avatar {
+  width: 42px;
+  height: 42px;
+}
+.avatar {
+  flex: none;
+  object-fit: cover;
+  font-weight: 650;
+}
+.avatar[data-art='Orbit'] {
+  background: #ded9ff;
+  color: #5140ca;
+}
+.avatar[data-art='Bloom'] {
+  background: #ffe4ed;
+  color: #b63b69;
+}
+.avatar[data-art='Mountain'] {
+  background: #d1f4ea;
+  color: #157863;
+}
+.avatar[data-art='Waves'] {
+  background: #dceeff;
+  color: #276fba;
+}
+.avatar[data-art='Sun'] {
+  background: #ffedcd;
+  color: #a95b11;
+}
+.acct-card {
+  padding: var(--pad);
+  margin: 0 0 18px;
+}
+.acct-card h2 + p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.acct-card p + button {
+  margin-top: 16px;
+}
+.acct-card form {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.acct-card button {
+  font-size: 14px;
+  min-height: 40px;
+  padding: 10px 16px;
+  gap: 8px;
+}
+.acct-card button[type='submit']:hover {
+  background: #4135b6;
+}
+.acct-card button.quiet {
+  margin-right: 8px;
+}
+.acct-card :is(input:not([type='checkbox']), select, textarea) {
+  font-size: 14px;
+  padding: 10px 12px;
+  min-height: 42px;
+  border-radius: 8px;
+}
+.acct-card .ui-field .meta {
+  font-size: 12px;
+}
+.acct-card .ui-field {
+  margin: 14px 0 18px;
+}
+.acct-card .acct-divider {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 22px;
+}
+.acct-card .check {
+  margin: 18px 0;
+  gap: 12px;
+}
+.acct-art {
+  margin: 20px 0 12px;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.acct-preview .avatar {
+  width: 86px;
+  height: 86px;
+  font-size: 26px;
+  color: var(--accent);
+}
+.acct-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.acct-options button {
+  background: none;
+  border: 2px solid transparent;
+  padding: 2px;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.acct-options button:is(:hover, [aria-pressed='true']) {
+  border-color: var(--accent);
+  background: none;
+}
+.acct-upload {
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+  color: var(--accent);
+  margin: 0 12px 0 0;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.acct-upload:focus-within {
+  outline: 2px solid var(--accent);
+}
+.acct-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.acct-upload + small {
+  display: inline-block;
+}
+.acct-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+.acct-pair .ui-field {
+  margin-bottom: 3px;
+}
+.acct-pair + button {
+  margin-top: 18px;
+}
+.acct-sample {
+  background: var(--wash);
+  padding: 15px;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+.acct-sample svg {
+  color: var(--accent);
+  flex: none;
+}
+.acct-sample time {
+  font-weight: 600;
+}
+.acct-sample code {
+  letter-spacing: 3px;
+  font-size: 19px;
+}
+.acct-device {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+  margin-top: 12px;
+}
+.acct-device > :last-child {
+  margin-left: auto;
+}
+.acct-card .actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.acct-card :is(.acct-status, .acct-count) {
+  font-size: 12px;
+  border-radius: 20px;
+  background: var(--wash);
+  color: var(--accent);
+  padding: 4px 10px;
+}
+.acct-log {
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.acct-log li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+.acct p[role='alert'] {
+  color: #912f24;
+}
+@media (max-width: 860px) {
+  .acct {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin: 20px auto;
+  }
+  .acct aside {
+    padding: 8px;
+  }
+  .acct .acct-identity {
+    display: none;
+  }
+  .acct-links {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .acct-links a {
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 4px;
+  }
+}
+@media (max-width: 650px) {
+  .acct {
+    --pad: 16px;
+  }
+  .acct-links,
+  .acct-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .acct-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .acct-links a {
+    justify-content: flex-start;
+    padding: 9px;
+    gap: 7px;
+  }
+  .acct h1 {
+    font-size: 26px;
+  }
+  .acct-card :is(input:not([type='checkbox']), select, textarea) {
+    font-size: 16px;
+  }
+  .acct-art {
+    gap: 14px;
+  }
+  .acct-options {
+    gap: 3px;
+  }
+  .acct-options .avatar {
+    width: 31px;
+    height: 31px;
+  }
+  .acct .acct-device {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .acct-device div {
+    flex: 1 1 60%;
+  }
+  .acct-card button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .shell:has(.acct) .links {
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    padding: 4px 0;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .shell:has(.acct) header .avatar {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .acct-links a {
+    font-size: 12px;
+    padding: 8px 3px;
+  }
+  .acct-card button.quiet {
+    margin-right: 0;
+  }
+}
+
+.shell:has(.acct) .skip {
+  background: var(--paper);
+}
+.shell:has(.acct) .skip:not(:focus) {
+  clip-path: inset(50%);
+}

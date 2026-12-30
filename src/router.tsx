@@ -86,6 +86,12 @@ export const router = createRouter([
           { path: ROUTE_SEGMENTS.app.dashboard, element: <DashboardPage /> },
           { path: ROUTE_SEGMENTS.app.profile, element: <ProfilePage /> },
           { path: ROUTE_SEGMENTS.app.settings, element: <SettingsPage /> },
+          ...(simulated
+            ? [
+                { path: 'settings/account', element: <SettingsPage section="account" /> },
+                { path: 'settings/security', element: <SettingsPage section="security" /> },
+              ]
+            : []),
         ],
       },
 
