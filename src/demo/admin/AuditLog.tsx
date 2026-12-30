@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  Blocks,
   ShieldCheck,
   UserRound,
   SlidersHorizontal,
@@ -23,6 +24,7 @@ const icons = {
   System: SlidersHorizontal,
   Applications: ClipboardList,
   Records: Layers,
+  Integrations: Blocks,
 }
 const dateLabel = new Intl.DateTimeFormat('en-US', {
   month: 'short',

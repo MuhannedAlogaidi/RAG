@@ -1,0 +1,261 @@
+.cn-caption,
+.cn-list h2,
+.cn-heading,
+.cn-badge,
+.cn-health,
+.cn-insight,
+.cn-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cn-caption {
+  margin: 22px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.cn-caption svg,
+.cn-list h2 svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--accent);
+}
+.cn-layout {
+  display: grid;
+  grid-template-columns: minmax(255px, 31%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.cn .ad-card {
+  margin: 0;
+  min-width: 0;
+}
+.cn .cn-list {
+  padding: 12px;
+}
+.cn .cn-list h2 {
+  font-size: 16px;
+  margin: 8px 12px 17px;
+}
+.cn .cn-list button {
+  width: 100%;
+  border: 1px solid transparent;
+  text-align: left;
+  justify-content: start;
+  gap: 14px;
+  padding: 14px 12px;
+  min-height: 76px;
+}
+.cn-list button + button {
+  margin-top: 5px;
+}
+.cn-list button > svg {
+  margin-left: auto;
+  color: var(--muted);
+}
+.cn-list button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--wash) 63%, var(--paper));
+}
+.cn-list strong {
+  font-size: 15px;
+}
+.cn-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 5px;
+  gap: 7px;
+}
+.cn-badge:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.cn-badge[data-status='Healthy']:before {
+  background: #0d967c;
+}
+.cn-badge[data-status='Expired']:before {
+  background: #df820c;
+}
+.cn-symbol {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #ece7ff;
+  color: #6444cc;
+}
+.cn-symbol[data-service='storage'] {
+  background: #e0f2ff;
+  color: #1269b7;
+}
+.cn-symbol[data-service='calendar'] {
+  background: #ffe7ed;
+  color: #b8355b;
+}
+.ad .cn .cn-symbol svg {
+  width: 23px;
+  height: 23px;
+}
+.cn-heading {
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.cn .cn-heading h2 {
+  font-size: 21px;
+}
+.cn-heading .cn-symbol {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+}
+.cn .cn-heading p {
+  margin: 4px 0 0;
+}
+.cn-health {
+  background: #e9f9f3;
+  color: #116350;
+  border-radius: 10px;
+  padding: 15px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.cn-health[data-status='Expired'] {
+  background: #fff4da;
+  color: #804614;
+}
+.cn-insight svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.cn-insight span {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.cn-panel h3 {
+  font-size: 16px;
+  margin: 22px 0 0;
+}
+.cn-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 23px 0;
+}
+.cn-settings dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.cn-settings dd {
+  font-weight: 600;
+  margin: 5px 0 0;
+}
+.cn-actions,
+.cn-confirm {
+  border-top: 1px solid var(--line);
+}
+.cn-actions {
+  flex-wrap: wrap;
+  padding-top: 16px;
+}
+.cn .cn-remove {
+  margin-left: auto;
+  color: #ac3636;
+}
+.dark .cn .cn-remove {
+  color: #ffb8b8;
+}
+.cn .cn-message:not(:empty) {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.cn-panel .ui-field {
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .cn-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .cn .cn-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 9px;
+  }
+  .cn .cn-list h2,
+  .cn-list button > svg {
+    display: none;
+  }
+  .cn .cn-list button {
+    margin: 0;
+    gap: 8px;
+    padding: 9px 7px;
+  }
+  .cn-list strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 620px) {
+  .cn .cn-list button {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 1px;
+  }
+  .cn-list .cn-symbol {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  .ad .cn-list .cn-symbol svg {
+    width: 18px;
+    height: 18px;
+  }
+  .cn-badge {
+    font-size: 11px;
+    justify-content: center;
+    gap: 4px;
+  }
+  .cn-badge:before {
+    height: 5px;
+    width: 5px;
+  }
+  .cn .cn-actions button {
+    margin: 0;
+    padding-inline: 9px;
+  }
+  .cn-heading {
+    gap: 11px;
+  }
+  .cn-heading .cn-symbol {
+    display: none;
+  }
+  .cn-health {
+    padding: 12px;
+  }
+  .cn-settings {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 400px) {
+  .cn-list strong {
+    font-size: 12px;
+  }
+  .cn .cn-list {
+    padding: 4px;
+    gap: 1px;
+  }
+  .cn-badge:before {
+    display: none;
+  }
+}

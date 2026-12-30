@@ -10,6 +10,15 @@ import {
   type AuditEvent,
   type AuditFilters,
 } from './admin/audit'
+import {
+  actions as connectionActions,
+  services,
+  transition,
+  describeChange,
+  sampleConnections,
+  type Connection,
+  type Command,
+} from './admin/connections'
 import type { Change, Entry } from '../records/model'
 import { allows, defaults, features, type Action, type Settings, type Status } from './admin/policy'
 import { demoEmail, validEmail } from './auth/email'
@@ -61,6 +70,7 @@ export type Submission = {
   preferences?: string[]
 }
 type Data = {
+  connections: readonly Connection[]
   audit: readonly AuditEvent[]
   settings: Settings
   people: Person[]
@@ -85,6 +95,7 @@ function submitted(id: string, day: string, actor = 'applicant', name = 'Maya Ch
 }
 const reviewer = { actor: 'reviewer', name: 'Sam Rivera' }
 const initial: Data = {
+  connections: sampleConnections(),
   audit: [],
   settings: defaults,
   receipts: {},
@@ -141,7 +152,14 @@ const initial: Data = {
     },
   ],
 }
-const empty: Data = { audit: [], settings: defaults, people: [], applications: [], receipts: {} }
+const empty: Data = {
+  connections: [],
+  audit: [],
+  settings: defaults,
+  people: [],
+  applications: [],
+  receipts: {},
+}
 let data = simulated ? { ...initial, audit: initialEvents(initial.applications) } : empty
 const listeners = new Set<() => void>()
 function subscribe(fn: () => void) {
@@ -159,6 +177,32 @@ function useAccountState() {
   const state = useSyncExternalStore(subscribe, () => data)
   const me = state.people.find((p) => p.id === session.user?.id && p.status === 'Active')
   return { me, state }
+}
+export function useConnections() {
+  const { me, state } = useAccountState()
+  return me && allows(me, 'integrations', state.settings) ? state.connections : []
+}
+export function changeConnection(expected: Connection, command: Command) {
+  const actor = authorize('integrations')
+  if (!data.connections.includes(expected))
+    throw Error('Connection changed. Review the current settings and try again.')
+  const at = new Date().toISOString()
+  const next = transition(expected, command, at)
+  const label =
+    command.type === 'check' ? 'Health check · ' + next.status : connectionActions[command.type]
+  const entry = event(
+    actor,
+    'Integrations',
+    label,
+    services[next.id].name,
+    next.id,
+    describeChange(expected, next),
+    at
+  )
+  save(
+    { ...data, connections: data.connections.map((item) => (item === expected ? next : item)) },
+    entry
+  )
 }
 export function useAudit() {
   const { me, state } = useAccountState()

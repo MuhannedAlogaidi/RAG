@@ -3,7 +3,14 @@ import type { Change, Entry } from '../../records/model'
 import { features, type Settings } from './policy'
 import { encodeCsv } from '../../records/transfer/csv'
 
-export const areas = ['Access', 'Account', 'System', 'Applications', 'Records'] as const
+export const areas = [
+  'Access',
+  'Account',
+  'System',
+  'Applications',
+  'Records',
+  'Integrations',
+] as const
 type Actor = Pick<Person, 'id' | 'name'>
 export type AuditChange = { field: string; before: string; after: string }
 type Area = (typeof areas)[number]
