@@ -23,13 +23,20 @@ export function DemoLogin() {
   const paths = useAuthPaths()
   const [remembered] = useState(lastEmail)
   const [remember, setRemember] = useState(!!remembered)
-  const [email, setEmail] = useState(remembered)
-  const [sample, setSample] = useState('')
-  const [password, setPassword] = useState('')
+  const people = accounts()
+  const requested = search.get('returnTo')
+  const workflow = requested === '/workflow' || requested === '/notifications'
+  const preset = workflow
+    ? people.slice(0, 3).find((p) => p.id === search.get('sample'))
+    : undefined
+  const [email, setEmail] = useState(preset?.email ?? remembered)
+  const [sample, setSample] = useState(preset?.id ?? '')
+  const [password, setPassword] = useState(
+    preset && matches(preset, samplePassword) ? samplePassword : ''
+  )
   const [error, warn] = useState('')
   const [provider, setProvider] = useState('')
   const [selected, choose] = useState<Account>()
-  const people = accounts()
   function identify(person: Account) {
     setPassword('')
     setSample('')
@@ -48,7 +55,9 @@ export function DemoLogin() {
         complete={() => {
           enter(selected.id)
           rememberEmail(remember ? selected.email : '')
-          const destination = loginDestination(search, selected.admin ? ['admin'] : [])
+          const destination = workflow
+            ? requested
+            : loginDestination(search, selected.admin ? ['admin'] : [])
           const opportunity = opportunities.find((j) => j.title === search.get('apply'))
           const target = selected.admin && !search.has('returnTo') ? '/admin/users' : destination
           void go(

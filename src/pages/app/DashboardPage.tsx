@@ -1,3 +1,5 @@
+import { StageControls } from '../../demo/workflow/Activity'
+import { available } from '../../demo/workflow/model'
 import { Button, Screen, EmptyState, SectionHeader, ConfirmAction } from '../../ui'
 import { ApplicationStats, ApplicationDetails } from '../../sections/Applications'
 import { useState, useEffect, useRef } from 'react'
@@ -9,7 +11,7 @@ export default function DashboardPage() {
   return (
     <Screen data-testid="page-dashboard" title="Dashboard">
       {me ? (
-        <PersonalDashboard key={me.id} name={me.name} applications={applications} />
+        <PersonalDashboard key={me.id} viewer={me} applications={applications} />
       ) : (
         <PreviewNote />
       )}
@@ -17,10 +19,10 @@ export default function DashboardPage() {
   )
 }
 function PersonalDashboard({
-  name,
+  viewer,
   applications,
 }: {
-  name: string
+  viewer: NonNullable<ReturnType<typeof useWorkspace>['me']>
   applications: ReturnType<typeof useWorkspace>['applications']
 }) {
   const [params] = useSearchParams()
@@ -33,7 +35,7 @@ function PersonalDashboard({
   const [confirm, setConfirm] = useState('')
   return (
     <>
-      <p className="lead">Welcome back, {name}. Here’s where your applications stand.</p>
+      <p className="lead">Welcome back, {viewer.name}. Here’s where your applications stand.</p>
       <ApplicationStats applications={applications} />
       <SectionHeader title="My applications">
         <Link className="more" to="/opportunities">
@@ -47,7 +49,8 @@ function PersonalDashboard({
       {applications.map((a) => (
         <div key={a.id} ref={id === a.id ? chosen : null}>
           <ApplicationDetails application={a} expanded={id === a.id || undefined}>
-            {!['Withdrawn', 'Declined'].includes(a.stage) &&
+            <StageControls viewer={viewer} application={a} allowWithdrawal={false} />
+            {available(a, viewer).includes('Withdrawn') &&
               (confirm === a.id ? (
                 <ConfirmAction
                   message="Withdraw this application?"

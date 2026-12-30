@@ -1,15 +1,9 @@
-import { Screen, Select } from '../../ui'
+import { Screen } from '../../ui'
 import { PeopleTable } from '../../sections/PeopleTable'
 import { ApplicationDetails } from '../../sections/Applications'
 
-import {
-  changeRole,
-  stages,
-  setStage,
-  useRequest,
-  useWorkspace,
-  type Stage,
-} from '../../demo/store'
+import { StageControls } from '../../demo/workflow/Activity'
+import { changeRole, useRequest, useWorkspace } from '../../demo/store'
 import { Feedback, PreviewNote } from '../../demo/Feedback'
 export default function AdminUsersPage() {
   const { me, people, queue } = useWorkspace()
@@ -35,18 +29,7 @@ export default function AdminUsersPage() {
               application={a}
               applicant={a.applicant ?? people.find((p) => p.id === a.owner)?.name}
             >
-              {a.stage !== 'Withdrawn' && (
-                <Select
-                  label="Application status"
-                  value={a.stage}
-                  disabled={request.pending}
-                  options={stages.filter((s) => s !== 'Withdrawn')}
-                  onChange={(e) => {
-                    const next = e.target.value as Stage
-                    request.run(() => setStage(a.id, next), 'Status updated.')
-                  }}
-                />
-              )}
+              <StageControls viewer={me} application={a} />
             </ApplicationDetails>
           ))}
         </>

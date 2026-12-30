@@ -1,3 +1,4 @@
+import { InboxLink } from '../demo/workflow/Notifications'
 import { GlobalSearch } from '../demo/hub/GlobalSearch'
 import { NavLink } from 'react-router-dom'
 import { Avatar, Button } from '../ui'
@@ -30,6 +31,7 @@ export function SiteHeader({
         </div>
         <div className="accountLinks">
           {showLibrary && <GlobalSearch className="portal-search" />}
+          {showLibrary && account && <InboxLink />}
           {account ? (
             <>
               <Avatar name={account.name} />

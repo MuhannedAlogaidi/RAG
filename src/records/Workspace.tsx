@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
+  Workflow as WorkflowIcon,
   Layers3,
   ClipboardList,
   Files,
@@ -47,6 +48,8 @@ import {
 } from './model'
 import { SplitButton, Banner, Popover, Divider, Stack, Tabs, Dialog } from './Controls'
 import { Home, Dashboard } from '../demo/hub/Overview'
+import { Workflow } from '../demo/workflow/Workflow'
+import { InboxLink } from '../demo/workflow/Notifications'
 import { FilesPage } from '../demo/forms/Files'
 import { RequestPage } from '../demo/forms/Wizard'
 import { GlobalSearch } from '../demo/hub/GlobalSearch'
@@ -71,7 +74,7 @@ const pageSize = 7
 export default function Workspace({
   section,
 }: {
-  section?: 'Home' | 'Dashboard' | 'Forms' | 'Files'
+  section?: 'Home' | 'Dashboard' | 'Forms' | 'Files' | 'Workflow' | 'Notifications'
 }) {
   const [rows, setRows] = useState(readRecords)
   const [params, setParams] = useSearchParams()
@@ -306,7 +309,7 @@ export default function Workspace({
           <ChartColumn />
           <span>Dashboard</span>
         </Link>
-        {(['Forms', 'Files'] as const).map((name) => (
+        {(['Forms', 'Files', 'Workflow'] as const).map((name) => (
           <Link
             key={name}
             to={'/' + name.toLowerCase()}
@@ -318,7 +321,7 @@ export default function Workspace({
               setProblem('')
             }}
           >
-            {name === 'Forms' ? <ClipboardList /> : <Files />}
+            {name === 'Forms' ? <ClipboardList /> : name === 'Files' ? <Files /> : <WorkflowIcon />}
             <span>{name}</span>
           </Link>
         ))}
@@ -424,6 +427,7 @@ export default function Workspace({
             </>
           )}
           <GlobalSearch rows={rows} />
+          <InboxLink />
           <div className="rec-demo">Demo</div>
         </div>
         <div role="main" className="rec-main" id="workspace" tabIndex={-1}>
@@ -474,6 +478,8 @@ export default function Workspace({
               <RequestPage busy={busy} save={(fields) => run({ type: 'save', fields })} />
             ) : section === 'Files' ? (
               <FilesPage />
+            ) : section === 'Workflow' || section === 'Notifications' ? (
+              <Workflow notifications={section === 'Notifications'} />
             ) : creating || editing ? (
               <Editor
                 key={id}

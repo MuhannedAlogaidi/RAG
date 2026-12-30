@@ -1,3 +1,4 @@
+import { Timeline } from '../demo/workflow/Activity'
 import type { ReactNode } from 'react'
 import type { Submission, Stage } from '../demo/store'
 import { Summary } from '../demo/hub/Summary'
@@ -58,6 +59,7 @@ export function ApplicationDetails({
         <p key={detail}>{detail}</p>
       ))}
       {a.interests.length > 0 && <p>{a.interests.join(' · ')}</p>}
+      {a.timeline && <Timeline events={a.timeline} />}
       {children}
     </Disclosure>
   )

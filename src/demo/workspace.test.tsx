@@ -61,6 +61,10 @@ it('filters opportunities, applies as an applicant and lets an admin review the 
   fireEvent.change(within(details).getByLabelText('Application status'), {
     target: { value: 'Action required' },
   })
+  fireEvent.change(within(details).getByLabelText('Requested changes'), {
+    target: { value: 'Please confirm your availability.' },
+  })
+  fireEvent.click(within(details).getByText('Update status'))
   await screen.findByText('Status updated.')
   fill('Search people', 'Jordan')
   await click(/Make admin/)

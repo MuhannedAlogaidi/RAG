@@ -50,6 +50,8 @@ export function searchIndex(rows: Entry[], applications: Submission[], admin = f
     ['Dashboard', '/dashboard', 'Status charts and summary widgets'],
     ['All records', '/records', 'Table, list and grid'],
     ['New request', '/forms', 'Dynamic forms, drafts and review'],
+    ['Workflow', '/workflow', 'Application timeline and review queue'],
+    ['Notifications', '/notifications', 'Inbox and archived alerts'],
     ['Files', '/files', 'Upload, preview and download attachments'],
     ['New record', '/records/new', 'Create a record'],
     ['Starred', '/records?folder=Starred', 'Saved records'],
