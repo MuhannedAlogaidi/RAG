@@ -1,10 +1,15 @@
+import { simulated } from '../demo/simulated'
+import { isAdminPath } from '../demo/admin/policy'
 import { replace, type LoaderFunctionArgs } from 'react-router-dom'
 import { browserSession } from '../services/auth/session'
 import { appDestination } from './loginDestination'
 import { ROUTES } from './paths'
 
 export function loginForApp(pathname: string) {
-  const returnTo = pathname === ROUTES.admin.users ? ROUTES.admin.users : appDestination(pathname)
+  const returnTo =
+    pathname === ROUTES.admin.users || (simulated && isAdminPath(pathname))
+      ? pathname
+      : appDestination(pathname)
   const query = new URLSearchParams({ returnTo })
   return `${ROUTES.auth.login}?${query}`
 }

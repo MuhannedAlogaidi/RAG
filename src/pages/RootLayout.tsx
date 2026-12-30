@@ -1,5 +1,5 @@
 import { Notice, Button } from '../ui'
-import { simulated, useViewer } from '../demo/store'
+import { simulated, useViewer, useSettings } from '../demo/store'
 import { useLocation } from 'react-router-dom'
 import { signOut, logoutState, subscribeLogout } from '../services/auth/signOut'
 import { useSyncExternalStore } from 'react'
@@ -11,6 +11,7 @@ import { Outlet } from 'react-router-dom'
 export default function RootLayout() {
   const session = useSyncExternalStore(browserSession.subscribe, browserSession.getSnapshot)
   const me = useViewer()
+  const settings = useSettings()
   const location = useLocation()
   const logout = useSyncExternalStore(subscribeLogout, logoutState)
   if (logout === 'pending')
@@ -57,7 +58,7 @@ export default function RootLayout() {
       <main tabIndex={-1} id="content">
         {simulated && (
           <div className="demo">
-            <i /> Demo workspace · {me?.name ?? 'Guest'} · Resets on reload
+            <i /> {settings.name} · {me?.name ?? 'Guest'} · Resets on reload
           </div>
         )}
         <div key={location.pathname}>

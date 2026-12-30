@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight, UserRound } from 'lucide-react'
 import { Button, Input } from '../../ui'
+import { isAdminPath } from '../admin/policy'
 import { accounts, enter } from '../store'
 import { opportunities } from '../opportunities'
 import { loginDestination } from '../../router/loginDestination'
@@ -27,7 +28,7 @@ export function DemoLogin() {
   const requested = search.get('returnTo')
   const workflow = requested === '/workflow' || requested === '/notifications'
   const preset =
-    workflow || requested === '/app/profile'
+    workflow || requested === '/app/profile' || isAdminPath(requested ?? '')
       ? people.slice(0, 3).find((p) => p.id === search.get('sample'))
       : undefined
   const [email, setEmail] = useState(preset?.email ?? remembered)
@@ -55,6 +56,15 @@ export function DemoLogin() {
     setPassword('')
     setSample('')
     warn('')
+    if (person.status !== 'Active') {
+      setProvider('')
+      warn(
+        person.status === 'Invited'
+          ? 'Ask an admin to activate this invitation.'
+          : 'This account is suspended.'
+      )
+      return
+    }
     if (person.mfa) choose(person)
     else complete(person)
   }

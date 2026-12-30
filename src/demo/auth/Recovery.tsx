@@ -48,7 +48,7 @@ export function RequestReset() {
         onSubmit={(e) => {
           e.preventDefault()
           const account = lookup(email)
-          if (!account) {
+          if (account?.status !== 'Active') {
             warn('Use a registered demo email such as maya@example.test.')
             return
           }

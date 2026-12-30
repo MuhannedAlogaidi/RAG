@@ -1,3 +1,4 @@
+import { demoEmail, validEmail } from './email'
 import { accounts, register, simulated, current, saveSecurityChange } from '../store'
 
 // Fictional credentials only. This simulator never contacts a provider or a mail service.
@@ -9,12 +10,7 @@ const retries = new Map<string, { left: number; unlock: number }>()
 const recovery = new Map<string, string[]>()
 const retryLimit = 3
 export type Account = ReturnType<typeof accounts>[number]
-export function demoEmail(value: string) {
-  return value.trim().toLowerCase()
-}
-export function validEmail(value: string) {
-  return /^[a-z0-9][a-z0-9._+-]*@example\.test$/.test(demoEmail(value))
-}
+export { demoEmail, validEmail }
 export function lookup(email: string) {
   return accounts().find((p) => demoEmail(p.email) === demoEmail(email))
 }
@@ -49,6 +45,7 @@ export function createAccount(name: string, email: string, password: string) {
   passwords.set(id, password)
 }
 export function requestLink(account: Account, now = Date.now()) {
+  if (lookup(account.email)?.status !== 'Active') throw Error('Account unavailable.')
   const ticket = crypto.randomUUID()
   resetLinks.set(account.id, { ticket, expires: now + 5 * 60_000 })
   return ticket
@@ -56,7 +53,7 @@ export function requestLink(account: Account, now = Date.now()) {
 export function linkOwner(ticket: string, now = Date.now()) {
   return accounts().find((p) => {
     const link = resetLinks.get(p.id)
-    return link?.ticket === ticket && link.expires > now
+    return p.status === 'Active' && link?.ticket === ticket && link.expires > now
   })
 }
 export function resetPassword(ticket: string, password: string, now = Date.now()) {

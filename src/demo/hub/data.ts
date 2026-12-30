@@ -1,3 +1,4 @@
+import { pages as adminPages, pageTitles } from '../admin/policy'
 import { type Entry, groups, phases } from '../../records/model'
 import type { Submission } from '../store'
 import { opportunities } from '../opportunities'
@@ -63,7 +64,12 @@ export function searchIndex(rows: Entry[], applications: Submission[], admin = f
     ['Settings', '/app/settings', 'Appearance, language and time zone preferences'],
     ['Account', '/app/settings/account', 'Sign-in email and password'],
     ['Security', '/app/settings/security', 'Sessions, devices, activity and two-step verification'],
-    ...(admin ? [['Admin Users', '/admin/users', 'People and reviews']] : []),
+    ...(admin
+      ? [
+          ['Admin Users', '/admin/users', 'People and reviews'],
+          ...adminPages.map((p) => [pageTitles[p], '/admin/' + p, 'Administration']),
+        ]
+      : []),
   ]
   const result: Result[] = []
   for (const r of rows) {

@@ -1,3 +1,5 @@
+import { allows, defaults, features, type Action, type Settings, type Status } from './admin/policy'
+import { demoEmail, validEmail } from './auth/email'
 import { accountDefaults, languages, zones, validateProfile, type Details } from './account/model'
 import {
   available,
@@ -27,6 +29,7 @@ export type Person = ReturnType<typeof accountDefaults> & {
   name: string
   email: string
   bio: string
+  status: Status
   admin: boolean
   compact: boolean
   dark: boolean
@@ -44,7 +47,12 @@ export type Submission = {
   timeline?: Activity[]
   preferences?: string[]
 }
-type Data = { people: Person[]; applications: Submission[]; receipts: Record<string, Receipts> }
+type Data = {
+  settings: Settings
+  people: Person[]
+  applications: Submission[]
+  receipts: Record<string, Receipts>
+}
 function person(id: string, name: string, email: string, admin = false): Person {
   return {
     ...accountDefaults(['applicant', 'reviewer', 'lee'].includes(id)),
@@ -52,6 +60,7 @@ function person(id: string, name: string, email: string, admin = false): Person 
     name,
     email,
     admin,
+    status: 'Active',
     bio: '',
     compact: false,
     dark: false,
@@ -62,6 +71,7 @@ function submitted(id: string, day: string, actor = 'applicant', name = 'Maya Ch
 }
 const reviewer = { actor: 'reviewer', name: 'Sam Rivera' }
 const initial: Data = {
+  settings: defaults,
   receipts: {},
   people: [
     person('applicant', 'Maya Chen', 'maya@example.test'),
@@ -116,7 +126,7 @@ const initial: Data = {
     },
   ],
 }
-const empty: Data = { people: [], applications: [], receipts: {} }
+const empty: Data = { settings: defaults, people: [], applications: [], receipts: {} }
 let data = simulated ? initial : empty
 const listeners = new Set<() => void>()
 function subscribe(fn: () => void) {
@@ -132,8 +142,11 @@ function save(next: Data) {
 function useAccountState() {
   const session = useSyncExternalStore(browserSession.subscribe, browserSession.getSnapshot)
   const state = useSyncExternalStore(subscribe, () => data)
-  const me = state.people.find((p) => p.id === session.user?.id)
+  const me = state.people.find((p) => p.id === session.user?.id && p.status === 'Active')
   return { me, state }
+}
+export function useSettings() {
+  return useSyncExternalStore(subscribe, () => data.settings)
 }
 export function useViewer() {
   return useAccountState().me
@@ -143,9 +156,9 @@ export function useWorkspace() {
   return {
     me,
     alerts: me ? inbox(state.applications, me, state.receipts[me.id] ?? {}) : [],
-    people: me?.admin ? state.people : [],
+    people: me && allows(me, 'users', state.settings) ? state.people : [],
     applications: state.applications.filter((a) => a.owner === me?.id),
-    queue: me?.admin ? state.applications : [],
+    queue: me && allows(me, 'review', state.settings) ? state.applications : [],
   }
 }
 function requireDemo() {
@@ -154,13 +167,13 @@ function requireDemo() {
 export function current() {
   requireDemo()
   const p = data.people.find((item) => item.id === browserSession.getSnapshot().user?.id)
-  if (!p) throw new Error('Choose a demo account first.')
+  if (p?.status !== 'Active') throw new Error('Choose an active demo account first.')
   return p
 }
 export function enter(id: string) {
   requireDemo()
   const p = data.people.find((item) => item.id === id)
-  if (!p) throw new Error('Account unavailable.')
+  if (p?.status !== 'Active') throw new Error('Account unavailable.')
   update({ ...p, signedIn: new Date().toISOString() }, 'Signed in')
   publish(p)
 }
@@ -183,7 +196,14 @@ export function register(name: string, email: string) {
   return p.id
 }
 export function accounts() {
-  return data.people.map(({ id, name, admin, email, mfa }) => ({ id, name, admin, email, mfa }))
+  return data.people.map(({ id, name, admin, email, mfa, status }) => ({
+    id,
+    name,
+    admin,
+    email,
+    mfa,
+    status,
+  }))
 }
 function update(p: Person, action?: string) {
   const next = action
@@ -239,11 +259,60 @@ export function saveSecurityChange(change: { email: string } | { mfa: boolean } 
     update({ ...p, email: change.email }, 'Sign-in email changed')
   }
 }
-export function changeRole(id: string) {
-  const admin = current()
+function authorize(action: Action) {
+  const actor = current()
+  if (!allows(actor, action, data.settings))
+    throw Error('This action is unavailable for this account.')
+  return actor
+}
+function otherPerson(id: string, action: 'roles' | 'access') {
+  const actor = authorize(action)
   const target = data.people.find((p) => p.id === id)
-  if (!admin.admin || !target || id === admin.id) throw new Error('Role change denied.')
-  update({ ...target, admin: !target.admin })
+  if (!target || id === actor.id) throw Error('Choose another account.')
+  return target
+}
+export function changeRole(id: string) {
+  const target = otherPerson(id, 'roles')
+  if (target.status !== 'Active') throw Error('Activate this account first.')
+  update({ ...target, admin: !target.admin }, 'Role updated')
+}
+export function invite(name: string, address: string, admin: boolean) {
+  authorize('invitations')
+  const email = demoEmail(address)
+  if (!name.trim() || name.trim().length > 60 || !validEmail(email) || email.length > 120)
+    throw Error('Use a name and an email ending in @example.test.')
+  if (data.people.some((p) => p.email.toLowerCase() === email))
+    throw Error('That address is already registered or invited.')
+  const entry = person(crypto.randomUUID(), name.trim(), email, admin)
+  entry.status = 'Invited'
+  save({ ...data, people: [...data.people, entry] })
+}
+export function setAccess(id: string, status: 'Active' | 'Suspended') {
+  const target = otherPerson(id, 'access')
+  const next = target.status === 'Active' ? 'Suspended' : 'Active'
+  if (status !== next) throw Error('This account change is unavailable.')
+  update(
+    { ...target, status, devices: status === 'Suspended' ? [] : target.devices },
+    'Account ' + status.toLowerCase()
+  )
+}
+export function configure(settings: Settings) {
+  authorize('system')
+  const name = settings.name.trim()
+  if (
+    !name ||
+    name.length > 48 ||
+    ![5, 10, 20].includes(settings.pageSize) ||
+    Object.keys(features).some(
+      (key) => typeof settings.enabled[key as keyof typeof features] !== 'boolean'
+    )
+  )
+    throw Error('Check the workspace settings.')
+  save({ ...data, settings: { ...settings, name, enabled: { ...settings.enabled } } })
+}
+export function reportRows() {
+  authorize('reports')
+  return data.applications
 }
 export function apply(
   opportunity: string,
@@ -253,7 +322,7 @@ export function apply(
   applicant: string,
   preferences: string[] = []
 ) {
-  const author = current()
+  const author = authorize('applications')
   const owner = author.id
   if (!opportunities.some((j) => j.title === opportunity)) throw new Error('Choose an opportunity.')
   if (
@@ -280,6 +349,7 @@ export function apply(
 export function setStage(id: string, stage: Stage, reason = '') {
   const p = current()
   const row = data.applications.find((a) => a.id === id)
+  if (row && p.id !== row.owner) authorize('review')
   if (!row || !available(row, p).includes(stage))
     throw new Error('This status change is unavailable.')
   const note = reason.trim()

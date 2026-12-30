@@ -25,6 +25,7 @@ import ProfilePage from './pages/app/ProfilePage'
 import SettingsPage from './pages/app/SettingsPage'
 
 // admin pages
+import { pages as adminPages } from './demo/admin/policy'
 import AdminUsersPage from './pages/admin/AdminUsersPage'
 
 // error fallback page
@@ -100,7 +101,12 @@ export const router = createRouter([
         loader: requireAppSession,
         shouldRevalidate: () => true,
         element: <AdminLayout />,
-        children: [{ path: ROUTE_SEGMENTS.admin.users, element: <AdminUsersPage /> }],
+        children: [
+          { path: ROUTE_SEGMENTS.admin.users, element: <AdminUsersPage /> },
+          ...(simulated
+            ? adminPages.map((page) => ({ path: page, element: <AdminUsersPage page={page} /> }))
+            : []),
+        ],
       },
 
       { path: ROUTE_SEGMENTS.error, element: <ErrorPage /> },

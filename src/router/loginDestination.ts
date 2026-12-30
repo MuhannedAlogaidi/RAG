@@ -1,3 +1,4 @@
+import { isAdminPath } from '../demo/admin/policy'
 import { simulated } from '../demo/simulated'
 import { hasAdminRole } from '../services/auth/roles'
 import { ROUTES } from './paths'
@@ -13,6 +14,7 @@ export function loginDestination(search: URLSearchParams, roles: readonly string
   const targets = search.getAll('returnTo')
   if (targets.length !== 1) return ROUTES.app.dashboard
   const [target] = targets
-  if (target === ROUTES.admin.users && hasAdminRole(roles)) return ROUTES.admin.users
+  if ((target === ROUTES.admin.users || (simulated && isAdminPath(target))) && hasAdminRole(roles))
+    return target
   return appDestination(target)
 }

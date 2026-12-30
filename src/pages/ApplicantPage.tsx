@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Wizard } from '../demo/forms/Wizard'
 import { opportunities } from '../demo/opportunities'
-import { apply, simulated, useRequest, useWorkspace } from '../demo/store'
+import { apply, simulated, useRequest, useWorkspace, useSettings } from '../demo/store'
 import { Feedback, PreviewNote } from '../demo/Feedback'
 
 function Application() {
@@ -14,6 +14,9 @@ function Application() {
       opportunities[0].title
   )
   const request = useRequest()
+  const settings = useSettings()
+  if (!settings.enabled.applications)
+    return <p role="status">New applications are paused by the administrator.</p>
   if (request.message)
     return (
       <>
