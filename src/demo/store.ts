@@ -48,7 +48,7 @@ import {
   type Receipts,
 } from './workflow/model'
 import { opportunities } from './opportunities'
-import { useState, useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore, useRef, useEffect } from 'react'
 import { browserSession } from '../services/auth/session'
 
 import { simulated } from './simulated'
@@ -576,28 +576,79 @@ export function updateInbox(action: 'read' | 'unread' | 'archived' | 'readAll', 
   }
   save({ ...data, receipts: { ...data.receipts, [p.id]: receipts } })
 }
-export function useRequest() {
-  const [feedback, setFeedback] = useState({ pending: false, error: '', message: '' })
-  async function run(action: () => void, message: string) {
-    const before = browserSession.getSnapshot()
-    setFeedback({ pending: true, error: '', message: '' })
-    await new Promise((resolve) => setTimeout(resolve, 260))
-    try {
-      if (before !== browserSession.getSnapshot()) throw new Error('Account changed. Try again.')
-
-      action()
-      setFeedback({ pending: false, message, error: '' })
-    } catch (e) {
-      setFeedback({
-        pending: false,
-        error: e instanceof Error ? e.message : 'Try again.',
-        message: '',
-      })
-    }
+// Only failures known to occur before a mutation may be replayed.
+export class TemporaryFailure extends Error {}
+export function useRequest(delay = 260) {
+  const [feedback, setFeedback] = useState({
+    pending: false,
+    error: '',
+    message: '',
+    canceled: false,
+    retryable: false,
+  })
+  const active = useRef<null | (() => void)>(null)
+  const replay = useRef<null | (() => void)>(null)
+  useEffect(
+    () => () => {
+      active.current?.()
+      replay.current = null
+    },
+    []
+  )
+  function cancel() {
+    if (!active.current) return
+    active.current()
+    setFeedback({ pending: false, error: '', message: '', canceled: true, retryable: false })
   }
-  return { ...feedback, run }
+  function run(action: () => void, message: string): Promise<void> {
+    if (active.current) return Promise.resolve()
+    replay.current = null
+    const before = browserSession.getSnapshot()
+    setFeedback({ pending: true, error: '', message: '', canceled: false, retryable: false })
+    return new Promise<void>((resolve) => {
+      const timer = setTimeout(() => {
+        active.current = null
+        try {
+          if (before !== browserSession.getSnapshot()) throw Error('Account changed. Try again.')
+          action()
+          setFeedback({ pending: false, message, error: '', canceled: false, retryable: false })
+        } catch (e) {
+          const retryable = e instanceof TemporaryFailure
+          if (retryable)
+            replay.current = () => {
+              replay.current = null
+              if (before !== browserSession.getSnapshot()) {
+                setFeedback({
+                  pending: false,
+                  message: '',
+                  error: 'Account changed. Try again.',
+                  canceled: false,
+                  retryable: false,
+                })
+                return
+              }
+              void run(action, message)
+            }
+          setFeedback({
+            pending: false,
+            error: e instanceof Error ? e.message : 'Try again.',
+            message: '',
+            canceled: false,
+            retryable,
+          })
+        } finally {
+          resolve()
+        }
+      }, delay)
+      active.current = () => {
+        clearTimeout(timer)
+        active.current = null
+        resolve()
+      }
+    })
+  }
+  return { ...feedback, run, cancel, retry: () => replay.current?.() }
 }
-
 export function removeCurrentAccount(expectedId: string) {
   const person = current()
   if (person.id !== expectedId) throw Error('The signed-in account changed.')

@@ -237,6 +237,12 @@ function ConnectionPanel({ row, lock }: { row: Connection; lock: (locked: boolea
           )}
         </>
       )}
+      {pending && (
+        <button type="button" className="secondary" onClick={request.cancel}>
+          Cancel request
+        </button>
+      )}
+      {request.canceled && <output>Request canceled.</output>}
       {request.error ? (
         <div role="alert">{request.error}</div>
       ) : (
