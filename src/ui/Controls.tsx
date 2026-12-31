@@ -136,3 +136,46 @@ export function ChoiceGroup({
     </fieldset>
   )
 }
+
+export function ReferenceInput({
+  label,
+  value,
+  onChange,
+}: {
+  label: string
+  value: string
+  onChange: (digits: string) => void
+}) {
+  const format = (digits: string) => digits.replace(/^(\d{3})(\d)/, '$1-$2')
+  return (
+    <Input
+      label={label}
+      value={format(value)}
+      placeholder="123-456"
+      hint="Six digits. The separator is added automatically."
+      inputMode="numeric"
+      autoComplete="off"
+      required
+      onKeyDown={(e) => {
+        const { selectionStart: start, selectionEnd: end } = e.currentTarget
+        if (start === end && start === 4 && e.key === 'Backspace') {
+          e.preventDefault()
+          onChange(value.slice(0, 2) + value.slice(3))
+          const el = e.currentTarget
+          requestAnimationFrame(() => el.setSelectionRange(2, 2))
+        }
+      }}
+      onChange={(e) => {
+        const el = e.currentTarget
+        const digits = (s: string) => s.replace(/\D/g, '').slice(0, 6)
+        const position = format(
+          digits(el.value.slice(0, el.selectionStart ?? el.value.length))
+        ).length
+        onChange(digits(el.value))
+        requestAnimationFrame(() => {
+          if (el === document.activeElement) el.setSelectionRange(position, position)
+        })
+      }}
+    />
+  )
+}
