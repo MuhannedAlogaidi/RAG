@@ -157,3 +157,56 @@ export function FormSection({
     </form>
   )
 }
+
+type Space = 0 | 4 | 8 | 12 | 16 | 24 | 32
+type Box = ComponentProps<'div'> & { gap?: Space }
+function spacing(gap: Space) {
+  return gap ? 'var(--space-' + gap + ')' : '0px'
+}
+export function Flex({
+  gap = 12,
+  align = 'center',
+  justify = 'flex-start',
+  className = '',
+  style,
+  ...props
+}: Box & {
+  align?: 'flex-start' | 'center' | 'stretch' | 'flex-end'
+  justify?: 'flex-start' | 'space-between' | 'center' | 'flex-end'
+}) {
+  return (
+    <div
+      className={'ui-flex ' + className}
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: align,
+        justifyContent: justify,
+        gap: spacing(gap),
+        ...style,
+      }}
+      {...props}
+    />
+  )
+}
+export function Stack({ gap = 16, className = '', style, ...props }: Box) {
+  return (
+    <div
+      className={'ui-stack ' + className}
+      style={{ display: 'flex', flexDirection: 'column', gap: spacing(gap), ...style }}
+      {...props}
+    />
+  )
+}
+export function Divider({ space = 0 }: { space?: Space }) {
+  return (
+    <hr
+      style={{
+        border: 0,
+        borderTop: '1px solid var(--line)',
+        marginBlock: spacing(space),
+        width: '100%',
+      }}
+    />
+  )
+}
