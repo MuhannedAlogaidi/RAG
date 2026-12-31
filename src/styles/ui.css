@@ -542,3 +542,56 @@ progress,
   background: var(--wash);
   color: var(--accent);
 }
+.ui-bars {
+  padding: 0;
+}
+.ui-bars li {
+  display: grid;
+  grid-template-columns: 38px 1fr 22px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.ui-bars li div {
+  background: var(--wash);
+  border-radius: 5px;
+  height: 16px;
+}
+.ui-bars li div div {
+  background: var(--accent);
+}
+.ui-gauge {
+  text-align: center;
+}
+.ui-gauge div,
+.ui-gauge strong {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.ui-gauge div {
+  width: min(100%, 150px);
+  margin: 0 auto 12px;
+}
+.ui-gauge strong {
+  width: 78%;
+  background: var(--paper);
+  font-size: var(--type-heading);
+}
+.ui-heat {
+  display: grid;
+  gap: 4px;
+  font-size: var(--type-small);
+  text-align: center;
+}
+.ui-heat > div > div {
+  border-radius: 6px;
+  padding: 8px 0;
+  margin: 6px 0;
+  font-size: var(--type-caption);
+}
+.ui-heat strong {
+  display: block;
+  font-size: var(--type-lead);
+}
