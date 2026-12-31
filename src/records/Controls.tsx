@@ -199,56 +199,7 @@ export function MultiSelect({
     </fieldset>
   )
 }
-export function Tabs({ items, panels }: { items: string[]; panels: ReactNode[] }) {
-  const [active, setActive] = useState(0),
-    id = useId()
-  return (
-    <>
-      <div role="tablist" aria-label="Record information">
-        {items.map((v, i) => (
-          <button
-            key={v}
-            id={id + i}
-            role="tab"
-            aria-controls={id + 'panel' + i}
-            aria-selected={active === i}
-            tabIndex={active === i ? 0 : -1}
-            onClick={() => setActive(i)}
-            onKeyDown={(e) => {
-              const next = (
-                {
-                  ArrowRight: (i + 1) % items.length,
-                  ArrowLeft: (i + items.length - 1) % items.length,
-                  Home: 0,
-                  End: items.length - 1,
-                } as Record<string, number>
-              )[e.key]
-              if (next !== undefined) {
-                e.preventDefault()
-                setActive(next)
-                document.getElementById(id + next)?.focus()
-              }
-            }}
-          >
-            {v}
-          </button>
-        ))}
-      </div>
-      {panels.map((node, i) => (
-        <div
-          key={items[i]}
-          role="tabpanel"
-          tabIndex={0}
-          id={id + 'panel' + i}
-          aria-labelledby={id + i}
-          hidden={active !== i}
-        >
-          {node}
-        </div>
-      ))}
-    </>
-  )
-}
+export { Tabs } from '../ui/Organization'
 export function Hint({ text }: { text: string }) {
   const id = useId()
   const [show, setShow] = useState(false)

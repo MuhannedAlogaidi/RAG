@@ -489,3 +489,32 @@ progress,
 .ui-page-banner p {
   margin: 4px 0;
 }
+.ex-body [role='tablist'] {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.ex-body [role='tab'][aria-selected='false'],
+.ui-accordion button {
+  background: var(--paper);
+  color: var(--ink);
+}
+.ui-accordion button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: start;
+  padding: 16px 4px;
+  font-size: var(--type-body);
+}
+.ui-accordion h2 {
+  margin: 0;
+}
+.ui-accordion > div {
+  border-bottom: 1px solid var(--line);
+}
+.ui-accordion > div > div {
+  padding: 0 4px 20px;
+  color: var(--muted);
+}
