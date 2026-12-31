@@ -270,11 +270,11 @@ export default function Workspace({
   }
   function folderLink(name: Folder) {
     const Icon = icons[folders.indexOf(name)]
+    const count = project(rows, name, '', '').length
     return (
       <Link
         key={name}
         title={name}
-        aria-label={name}
         aria-current={!section && folder === name ? 'page' : undefined}
         to={name === folders[0] ? '/records' : '/records?folder=' + encodeURIComponent(name)}
         onClick={() => {
@@ -283,8 +283,7 @@ export default function Workspace({
         }}
       >
         <Icon />
-        <span>{name}</span>
-        <small>{project(rows, name, '', '').length}</small>
+        <span>{name}</span> <small>{count}</small>
       </Link>
     )
   }
@@ -333,7 +332,7 @@ export default function Workspace({
             }}
           >
             {name === 'Forms' ? <ClipboardList /> : name === 'Files' ? <Files /> : <WorkflowIcon />}
-            <span>{name}</span>
+            <span>{name}</span>{' '}
           </Link>
         ))}
         <Link

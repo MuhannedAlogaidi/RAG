@@ -657,3 +657,6 @@ main:has(.hero) .demo {
     padding: 9px;
   }
 }
+.hub-trigger kbd[data-keys]::before {
+  content: attr(data-keys);
+}

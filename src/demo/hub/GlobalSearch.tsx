@@ -248,7 +248,12 @@ export function GlobalSearch({
       >
         <Search size={17} aria-hidden="true" />
         <span>{label}</span>
-        {shortcut && <kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd>}
+        {shortcut && (
+          <kbd
+            aria-hidden="true"
+            data-keys={/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}
+          />
+        )}
       </button>
       {show &&
         createPortal(
