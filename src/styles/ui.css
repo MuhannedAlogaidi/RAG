@@ -376,3 +376,36 @@ progress,
   font-size: 36px;
   font-weight: 700;
 }
+.ui-split {
+  position: relative;
+  display: inline-flex;
+  gap: 1px;
+}
+.ui-split > button:first-child {
+  border-radius: 9px 0 0 9px;
+}
+.ui-split > button:nth-child(2) {
+  border-radius: 0 9px 9px 0;
+  padding-inline: 12px;
+}
+.ui-action-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  background: var(--paper);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 6px;
+  box-shadow: var(--shadow);
+  width: max-content;
+  max-width: 80vw;
+  z-index: 12;
+}
+.ui-action-menu button {
+  width: 100%;
+  display: flex;
+  justify-content: start;
+}
+.ui-action-menu button:focus {
+  background: var(--wash);
+}
