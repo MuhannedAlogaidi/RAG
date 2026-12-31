@@ -1,3 +1,4 @@
+import { previewWarning } from '../session/IdleGuard'
 import { useState } from 'react'
 import { KeyRound, Laptop, Mail, Monitor, ShieldCheck, Smartphone } from 'lucide-react'
 import { Button, ConfirmAction, FormSection, Input } from '../../ui'
@@ -263,6 +264,13 @@ export function Security({ me }: { me: Person }) {
           </div>
         ))}
         <Feedback request={request} />
+      </div>
+      <div className="acct-card">
+        <h2>Session timeout</h2>
+        <p>After 14 idle minutes, you have one minute to renew your demo session.</p>
+        <Button variant="secondary" onClick={previewWarning}>
+          Preview timeout
+        </Button>
       </div>
       <div className="acct-card">
         <h2>Recent activity</h2>

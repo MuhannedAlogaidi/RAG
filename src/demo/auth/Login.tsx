@@ -31,6 +31,7 @@ export function DemoLogin() {
     workflow ||
     requested === '/app/support' ||
     requested === '/app/profile' ||
+    requested === '/app/settings/security' ||
     isAdminPath(requested ?? '')
       ? people.slice(0, 3).find((p) => p.id === search.get('sample'))
       : undefined

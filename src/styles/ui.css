@@ -352,3 +352,27 @@ progress,
   color: var(--accent);
   margin-right: var(--space-8);
 }
+.prompt {
+  border-radius: 18px;
+  padding: clamp(20px, 4vw, 32px);
+}
+.prompt h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+}
+.prompt p {
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.prompt .actions {
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.prompt time {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-size: 36px;
+  font-weight: 700;
+}
