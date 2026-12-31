@@ -1,6 +1,7 @@
 import { demoEmail, validEmail } from './email'
 import {
   logPasswordReset,
+  removeCurrentAccount,
   accounts,
   register,
   simulated,
@@ -158,4 +159,35 @@ export function toggleMfa(password: string) {
   const account = confirmPassword(password)
   recovery.delete('login:' + account.id)
   saveSecurityChange({ mfa: !account.mfa })
+}
+
+export function deleteDemoAccount(expectedId: string, password: string) {
+  const account = confirmPassword(password)
+  if (expectedId !== account.id) throw Error('Verify the current account again.')
+  removeCurrentAccount(expectedId)
+  passwords.delete(expectedId)
+  resetLinks.delete(expectedId)
+  recovery.delete('login:' + expectedId)
+  for (const key of ['login:' + expectedId, 'email:' + expectedId, 'verify:' + account.email])
+    retries.delete(key)
+  let cleared = true
+  if (lastEmail() === account.email) cleared = rememberEmail('')
+  try {
+    for (const key of Object.keys(sessionStorage)) {
+      if (
+        key === 'orbit.files.' + expectedId ||
+        key === 'orbit.find.' + expectedId ||
+        key.startsWith('orbit.wizard.v1.' + expectedId + '.') ||
+        ['records', 'applications'].some((area) =>
+          ['', '.chart'].some(
+            (suffix) => key === 'orbit.widgets.' + area + '.' + expectedId + suffix
+          )
+        )
+      )
+        sessionStorage.removeItem(key)
+    }
+  } catch {
+    cleared = false
+  }
+  return cleared
 }

@@ -1,3 +1,4 @@
+import { DeleteAccount } from './DeleteAccount'
 import { previewWarning } from '../session/IdleGuard'
 import { useState } from 'react'
 import { KeyRound, Laptop, Mail, Monitor, ShieldCheck, Smartphone } from 'lucide-react'
@@ -272,6 +273,7 @@ export function Security({ me }: { me: Person }) {
           Preview timeout
         </Button>
       </div>
+      <DeleteAccount key={me.id} me={me} />
       <div className="acct-card">
         <h2>Recent activity</h2>
         <ol className="acct-log">

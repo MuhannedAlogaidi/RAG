@@ -33,7 +33,9 @@ export function DemoLogin() {
     requested === '/app/profile' ||
     requested === '/app/settings/security' ||
     isAdminPath(requested ?? '')
-      ? people.slice(0, 3).find((p) => p.id === search.get('sample'))
+      ? people
+          .filter((person) => ['applicant', 'reviewer', 'lee'].includes(person.id))
+          .find((p) => p.id === search.get('sample'))
       : undefined
   const [email, setEmail] = useState(preset?.email ?? remembered)
   const [sample, setSample] = useState(preset?.id ?? '')
@@ -92,18 +94,20 @@ export function DemoLogin() {
         step="Simulated sign-in"
       >
         <div className="auth-people">
-          {people.slice(0, 3).map((person) => (
-            <Button key={person.id} variant="secondary" onClick={() => identify(person)}>
-              <UserRound aria-hidden="true" size={18} />
-              <span>
-                {person.name}
+          {people
+            .filter((person) => ['applicant', 'reviewer', 'lee'].includes(person.id))
+            .map((person) => (
+              <Button key={person.id} variant="secondary" onClick={() => identify(person)}>
+                <UserRound aria-hidden="true" size={18} />
                 <span>
-                  {person.email} · {person.admin ? 'Admin' : 'User'}
+                  {person.name}
+                  <span>
+                    {person.email} · {person.admin ? 'Admin' : 'User'}
+                  </span>
                 </span>
-              </span>
-              <ArrowRight size={16} />
-            </Button>
-          ))}
+                <ArrowRight size={16} />
+              </Button>
+            ))}
         </div>
         <Button variant="quiet" className="auth-back" onClick={() => setProvider('')}>
           Back to login
@@ -148,11 +152,13 @@ export function DemoLogin() {
             }}
           >
             <option value="">Choose a sample to fill the form</option>
-            {people.slice(0, 3).map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name} · {p.admin ? 'Admin' : 'User'}
-              </option>
-            ))}
+            {people
+              .filter((person) => ['applicant', 'reviewer', 'lee'].includes(person.id))
+              .map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name} · {p.admin ? 'Admin' : 'User'}
+                </option>
+              ))}
           </select>
         </label>
         <Input

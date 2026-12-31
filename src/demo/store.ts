@@ -589,3 +589,24 @@ export function useRequest() {
   }
   return { ...feedback, run }
 }
+
+export function removeCurrentAccount(expectedId: string) {
+  const person = current()
+  if (person.id !== expectedId) throw Error('The signed-in account changed.')
+  const people = data.people.filter((p) => p.id !== person.id)
+  if (person.admin && !people.some((p) => p.admin && p.status === 'Active'))
+    throw Error('Assign another active administrator first.')
+  const receipts = { ...data.receipts }
+  delete receipts[person.id]
+  browserSession.logout()
+  save(
+    {
+      ...data,
+      people,
+      receipts,
+      applications: data.applications.filter((row) => row.owner !== person.id),
+      tickets: data.tickets.filter((row) => row.owner !== person.id),
+    },
+    accountEvent(person, person, person, 'Account deleted')
+  )
+}

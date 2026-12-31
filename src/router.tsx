@@ -1,3 +1,4 @@
+import { Deleted } from './demo/account/Deleted'
 import { SystemPreview } from './demo/system/SystemPreview'
 import { scenarios } from './demo/system/SystemDemo'
 import { ErrorPreview } from './demo/errors/ErrorPreview'
@@ -73,6 +74,7 @@ export const router = createRouter([
             ? documents.map((page) => ({ path: 'legal/' + page, element: <Legal page={page} /> }))
             : []),
           ...(simulated ? [{ path: 'opportunities', element: <HomePage /> }] : []),
+          ...(simulated ? [{ path: 'account-deleted', element: <Deleted /> }] : []),
           ...(simulated
             ? codes.map((code) => ({
                 path: 'errors/' + code,

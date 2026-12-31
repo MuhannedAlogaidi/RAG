@@ -30,6 +30,7 @@ it('exposes recovery, forms and file routes only in the simulator', () => {
     '/admin/support',
     ...['400', '401', '403', '404', '500', '503'].map((code) => '/errors/' + code),
     '/system/offline',
+    '/account-deleted',
     '/system/maintenance',
     '/legal/terms',
     '/legal/privacy',
