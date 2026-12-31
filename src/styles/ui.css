@@ -595,3 +595,35 @@ progress,
   display: block;
   font-size: var(--type-lead);
 }
+.ui-order {
+  list-style: none;
+  padding: 0;
+}
+.ui-order li {
+  display: flex;
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  align-items: center;
+  cursor: grab;
+  margin-block: 8px;
+  border-radius: 10px;
+}
+.ui-order li[data-over='true'] {
+  border-color: var(--accent);
+  background: var(--wash);
+}
+.ui-order .order-name {
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  justify-content: flex-start;
+  flex: 1;
+  cursor: grab;
+  padding: 8px;
+}
+.ui-order .ui-action-menu {
+  inset-inline-end: 0;
+  inset-inline-start: auto;
+}
