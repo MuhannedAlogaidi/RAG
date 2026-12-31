@@ -518,3 +518,27 @@ progress,
   padding: 0 4px 20px;
   color: var(--muted);
 }
+.ui-crumbs,
+.ui-command {
+  padding: 0;
+  list-style: none;
+}
+.ui-crumbs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ui-crumbs span {
+  margin-inline-start: 8px;
+  color: var(--muted);
+}
+.ui-command li {
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ui-command li:hover,
+.ui-command li[aria-selected='true'] {
+  background: var(--wash);
+  color: var(--accent);
+}
