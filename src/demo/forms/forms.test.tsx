@@ -158,6 +158,10 @@ it('handles invalid drafts and unavailable browser storage', () => {
   visit()
   fill('Request title', 'Still editable')
   expect(screen.getByText(/Draft not saved/)).toBeVisible()
+  expect(screen.getByText('Unsaved changes')).toBeVisible()
+  expect(window.dispatchEvent(new Event('beforeunload', { cancelable: true }))).toBe(false)
+  cleanup()
+  expect(window.dispatchEvent(new Event('beforeunload', { cancelable: true }))).toBe(true)
 })
 it('rejects empty, mismatched, oversize and duplicate files', async () => {
   const file = new File(['Résumé'], 'note.txt', { type: 'text/plain' })

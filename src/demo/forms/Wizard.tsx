@@ -1,3 +1,4 @@
+import { useUnsavedWarning } from './useUnsavedWarning'
 import { useState, useRef, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
@@ -209,12 +210,12 @@ export function Wizard({ scope, opportunity, initial, busy, onSubmit }: WizardPr
   const selected = attached.map((f) => f.id)
   const missing = selected.length !== values.attachments.length
 
+  const [dirty, setDirty] = useState(false)
+  useUnsavedWarning(dirty)
   function persist(next: Answers, page: number) {
-    status(
-      saveDraft(key, { answers: next, step: page })
-        ? 'Draft saved in this tab'
-        : 'Storage full or disabled. Draft not saved.'
-    )
+    const stored = saveDraft(key, { answers: next, step: page })
+    setDirty(!stored)
+    status(stored ? 'Draft saved in this tab' : 'Storage full or disabled. Draft not saved.')
   }
   function update(patch: Partial<Answers>) {
     const next = normalize({ ...values, attachments: selected, ...patch })
@@ -234,7 +235,9 @@ export function Wizard({ scope, opportunity, initial, busy, onSubmit }: WizardPr
     })
   }
   function clear() {
-    status(saveDraft(key, null) ? 'Not started' : 'Could not clear the saved draft.')
+    const cleared = saveDraft(key, null)
+    setDirty(!cleared)
+    status(cleared ? 'Not started' : 'Could not clear the saved draft.')
   }
   function submit(e: FormEvent) {
     e.preventDefault()
@@ -395,6 +398,7 @@ export function Wizard({ scope, opportunity, initial, busy, onSubmit }: WizardPr
       </form>
       <div className="flow-bottom">
         <span role="status">{note}</span>
+        {dirty && <strong>Unsaved changes</strong>}
         {note !== 'Not started' && (
           <button type="button" disabled={locked} onClick={() => reset(true)}>
             <RotateCcw size={14} />
