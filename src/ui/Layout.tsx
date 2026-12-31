@@ -210,3 +210,34 @@ export function Divider({ space = 0 }: { space?: Space }) {
     />
   )
 }
+
+export function Banner({
+  title,
+  action,
+  onAction,
+  dismiss,
+  children,
+}: {
+  title: string
+  action: string
+  onAction: () => void
+  dismiss: () => void
+  children: ReactNode
+}) {
+  return (
+    <section aria-label={title} className="ui-page-banner">
+      <Flex justify="space-between">
+        <div role="status">
+          <strong>{title}</strong>
+          <p>{children}</p>
+        </div>
+        <Flex gap={4}>
+          <Button onClick={onAction}>{action}</Button>
+          <Button variant="quiet" aria-label="Dismiss banner" onClick={dismiss}>
+            ×
+          </Button>
+        </Flex>
+      </Flex>
+    </section>
+  )
+}

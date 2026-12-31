@@ -480,3 +480,12 @@ progress,
     width: 100%;
   }
 }
+.ui-page-banner {
+  border-inline-start: 4px solid var(--accent);
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: var(--wash);
+}
+.ui-page-banner p {
+  margin: 4px 0;
+}
