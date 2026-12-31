@@ -75,6 +75,11 @@ it('previews the selected locale and time zone and scopes changes to one account
   expect(time.textContent).toBe(formatTime(time.dateTime, 'ar-IQ', 'Asia/Baghdad'))
   click('Save preferences')
   await screen.findByText('Preferences saved.')
+  expect(screen.getByRole('navigation', { name: 'إعدادات الحساب' })).toHaveAttribute('dir', 'rtl')
+  expect(screen.getByRole('link', { name: 'الأمان' })).toHaveAttribute(
+    'href',
+    '/app/settings/security'
+  )
   expect(current().zone).toBe('Asia/Baghdad')
   expect(() => preferences(true, false, 'en-US', 'Invalid/Zone')).toThrow()
   cleanup()

@@ -62,8 +62,8 @@ function Preferences({ me }: { me: Person }) {
         <Choice kind="switch" label="Compact cards" name="compact" defaultChecked={me.compact} />
         <h2 className="acct-divider">Language and time</h2>
         <p>
-          These preferences format dates in activity, timelines and notifications. Menus stay in
-          English.
+          These preferences format dates in activity, timelines and notifications. The account menu
+          follows your language. Other pages use English.
         </p>
         <div className="acct-pair">
           <Select

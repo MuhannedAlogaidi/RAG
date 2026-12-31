@@ -1,3 +1,4 @@
+import { localize } from './locale'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import {
@@ -16,10 +17,10 @@ import type { Person } from '../store'
 import './account.css'
 
 const links = [
-  ['/app/profile', 'Profile details', UserRound],
-  ['/app/settings/account', 'Account', KeyRound],
-  ['/app/settings', 'Preferences', SlidersHorizontal],
-  ['/app/settings/security', 'Security', ShieldCheck],
+  ['/app/profile', 'profile', UserRound],
+  ['/app/settings/account', 'account', KeyRound],
+  ['/app/settings', 'preferences', SlidersHorizontal],
+  ['/app/settings/security', 'security', ShieldCheck],
 ] as const
 const icons = { Orbit, Bloom: Flower2, Mountain, Waves, Sun }
 export function Portrait({ name, avatar }: { name: string; avatar?: string }) {
@@ -45,6 +46,7 @@ export function AccountLayout({
   description: string
   children: ReactNode
 }) {
+  const { t, lang, dir } = localize(me.language)
   return (
     <div className="acct">
       <aside>
@@ -55,11 +57,11 @@ export function AccountLayout({
             <small>{me.email}</small>
           </div>
         </div>
-        <div className="acct-links" role="navigation" aria-label="Account settings">
+        <div className="acct-links" role="navigation" aria-label={t('menu')} lang={lang} dir={dir}>
           {links.map(([to, label, Icon]) => (
             <NavLink key={to} end to={to}>
               <Icon size={18} />
-              {label}
+              {t(label)}
             </NavLink>
           ))}
         </div>
