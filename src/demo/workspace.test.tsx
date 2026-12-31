@@ -53,6 +53,7 @@ it('filters opportunities, applies as an applicant and lets an admin review the 
   link('Track application →')
   await screen.findByText('Sample application')
   await click(/Sign out/)
+  fireEvent.click(screen.getByRole('button', { name: 'Confirm sign out' }))
   await signIn('reviewer')
   link('Admin Users')
   await screen.findByRole('heading', { name: 'Admin Users' })
@@ -72,6 +73,7 @@ it('filters opportunities, applies as an applicant and lets an admin review the 
   await click(/Remove admin/)
   await screen.findByRole('button', { name: 'Make admin' })
   await click(/Sign out/)
+  fireEvent.click(screen.getByRole('button', { name: 'Confirm sign out' }))
   await signIn('applicant')
   link('Dashboard')
   const item = (await screen.findByText('Sample application')).closest('details')!

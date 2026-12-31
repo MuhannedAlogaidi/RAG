@@ -14,6 +14,7 @@ for asset in re.findall(r'url\((\./[^)]+\.png)\)', css):
     css = css.replace(asset, 'data:image/png;base64,' + data)
 js = js.replace('</script', r'<\/script')
 screens = {
+    '56': ('/auth/login?returnTo=%2Fapp%2Fprofile&sample=applicant', 'Logout'),
     '55': ('/auth/login?returnTo=%2Fapp%2Fsettings%2Fsecurity&sample=applicant', 'Session management'),
     'records': ('/records', 'Records preview'),
     'auth': ('/auth/login', 'Login preview'),

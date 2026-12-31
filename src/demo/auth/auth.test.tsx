@@ -74,6 +74,7 @@ it('keeps the session signed out until the latest code succeeds and restores a p
   expect(localStorage.length).toBe(1)
   expect(localStorage.getItem(localStorage.key(0)!)).toBe('maya@example.test')
   click('Sign out')
+  fireEvent.click(screen.getByRole('button', { name: 'Confirm sign out' }))
   expect(await screen.findByLabelText('Demo email')).toHaveValue('maya@example.test')
   expect(screen.getByLabelText('Demo password')).toHaveValue('')
   fireEvent.click(screen.getByLabelText('Remember email'))

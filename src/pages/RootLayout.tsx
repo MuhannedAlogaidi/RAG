@@ -1,8 +1,8 @@
-import { Notice, Button } from '../ui'
+import { Notice, Button, Prompt } from '../ui'
 import { simulated, useViewer, useSettings } from '../demo/store'
 import { useLocation } from 'react-router-dom'
 import { signOut, logoutState, subscribeLogout } from '../services/auth/signOut'
-import { useSyncExternalStore } from 'react'
+import { useSyncExternalStore, useState } from 'react'
 import { SiteHeader, SiteFooter } from '../sections/Navigation'
 import { browserSession } from '../services/auth/session'
 import { hasAdminRole } from '../services/auth/roles'
@@ -10,6 +10,8 @@ import { Outlet } from 'react-router-dom'
 
 export default function RootLayout() {
   const session = useSyncExternalStore(browserSession.subscribe, browserSession.getSnapshot)
+  const [confirm, setConfirm] = useState<typeof session | null>(null)
+  const close = () => setConfirm(null)
   const me = useViewer()
   const settings = useSettings()
   const location = useLocation()
@@ -53,8 +55,27 @@ export default function RootLayout() {
             ? { name: session.user.name, avatar: me?.avatar, admin: hasAdminRole(session.roles) }
             : undefined
         }
-        onSignOut={() => void signOut()}
+        onSignOut={() => setConfirm(session)}
       />
+      {confirm === session && session.status === 'authenticated' && (
+        <Prompt title="Sign out of Orbit?" cancel={close}>
+          <p>You’re signed in as {session.user.name}. Unsaved changes on this page may be lost.</p>
+          <div className="actions">
+            <Button variant="secondary" onClick={close}>
+              Cancel
+            </Button>
+            <Button
+              variant="danger"
+              onClick={() => {
+                close()
+                if (browserSession.getSnapshot() === session) void signOut()
+              }}
+            >
+              Confirm sign out
+            </Button>
+          </div>
+        </Prompt>
+      )}
       <main tabIndex={-1} id="content">
         {simulated && (
           <div className="demo">

@@ -31,8 +31,9 @@ async function openAdmin(fetcher: ReturnType<typeof vi.fn>) {
   })
   render(<RouterProvider router={current} />)
   await screen.findByRole('heading', { name: 'Admin Users' })
+  fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
   await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm sign out' }))
   })
   expect(browserSession.getSnapshot()).toEqual({ status: 'guest', user: null })
   expect(screen.queryByTestId('page-admin-users')).not.toBeInTheDocument()
@@ -93,4 +94,23 @@ it.each([403, 503, 200])('requires retry after unconfirmed logout (%s)', async (
   await screen.findByRole('heading', { name: 'Login' })
   expect(sessionStorage.getItem('rag.logoutPending')).toBeNull()
   expect(fetcher).toHaveBeenCalledTimes(3)
+})
+
+it('cancels sign-out without clearing the session or sending a logout request', async () => {
+  const fetcher = vi.fn().mockResolvedValue(sessionResponse())
+  vi.stubGlobal('fetch', fetcher)
+  browserSession.beginCheck()({ status: 'guest', user: null })
+  const memory = createMemoryRouter(router.routes, { initialEntries: ['/admin/users'] })
+  render(<RouterProvider router={memory} />)
+  const trigger = await screen.findByRole('button', { name: 'Sign out' })
+  const before = fetcher.mock.calls.length
+  for (const escape of [false, true]) {
+    fireEvent.click(trigger)
+    const dialog = screen.getByRole('dialog', { name: 'Sign out of Orbit?' })
+    if (escape) fireEvent(dialog, new Event('cancel'))
+    else fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(browserSession.getSnapshot().status).toBe('authenticated')
+    expect(fetcher).toHaveBeenCalledTimes(before)
+  }
 })
