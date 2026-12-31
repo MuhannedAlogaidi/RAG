@@ -1,3 +1,5 @@
+import { Recovery } from '../pages/errors/Recovery'
+import { codes, statusCode } from '../pages/errors/status'
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
@@ -406,7 +408,8 @@ export default function Workspace({
       {r.title}
     </Link>
   )
-  const active = issue ? problems[issue as keyof typeof problems] : undefined
+  const code = statusCode(issue)
+  const active = issue === 'offline' || issue === 'maintenance' ? problems[issue] : undefined
   const sorting = (
     <button
       className="sort"
@@ -480,18 +483,54 @@ export default function Workspace({
               {retry?.type === 'save' && ' Submit the form again to retry.'}
             </Banner>
           )}
+          {code && (
+            <Recovery
+              code={code}
+              title={code === '404' ? 'Record not found' : undefined}
+              message={
+                code === '404'
+                  ? 'This record is unavailable. Return to the list to find another record.'
+                  : code === '401'
+                    ? 'Sign in to open your dashboard, or resume the demo in this tab.'
+                    : undefined
+              }
+            >
+              {code === '401' && <Link to="/auth/login">Sign in</Link>}
+              {code === '400' && (
+                <Link to="/records" onClick={() => setProblem('')}>
+                  Clear filters
+                </Link>
+              )}
+              {code === '403' && (
+                <Link to="/dashboard" onClick={() => setProblem('')}>
+                  Return to dashboard
+                </Link>
+              )}
+              <button
+                onClick={() => {
+                  setProblem('')
+                  if (!problem && code === '404') go(back)
+                }}
+              >
+                {code === '500' || code === '503' ? 'Try again' : 'Resume workspace'}
+              </button>
+              {code !== '400' && (
+                <Link to="/records" onClick={() => setProblem('')}>
+                  All records
+                </Link>
+              )}
+            </Recovery>
+          )}
           {active && (
             <div className="rec-box">
               <h1>{active[0]}</h1>
               <p>{active[1]}</p>
               <Stack row>
-                {issue === '401' && <Link to="/auth/login">Login</Link>}
                 <button
                   className="filled"
                   onClick={() => {
                     disconnected(!navigator.onLine)
                     setProblem('')
-                    if (!problem && !offline && issue === '404') go(back)
                   }}
                 >
                   {offline ? 'Check connection' : 'Resume workspace'}
@@ -502,7 +541,7 @@ export default function Workspace({
               </Stack>
             </div>
           )}
-          <div hidden={!!active}>
+          <div hidden={!!active || !!code}>
             {section === 'Home' ? (
               <Home rows={rows} />
             ) : section === 'Dashboard' ? (
@@ -809,7 +848,7 @@ export default function Workspace({
           </label>
           <h3>Preview a system state</h3>
           <Stack row gap={8}>
-            {Object.keys(problems).map((x) => (
+            {[...codes, ...Object.keys(problems)].map((x) => (
               <button
                 key={x}
                 onClick={() => {

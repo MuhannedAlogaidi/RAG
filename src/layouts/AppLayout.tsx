@@ -1,4 +1,5 @@
-import { Button, Notice, Screen } from '../ui'
+import { Recovery, ReturnHome } from '../pages/errors/Recovery'
+import { Button, Notice } from '../ui'
 import { useSyncExternalStore } from 'react'
 import {
   Link,
@@ -22,10 +23,13 @@ export default function AppLayout({ adminOnly = false }: Readonly<{ adminOnly?: 
   if (session.status === 'authenticated') {
     if (adminOnly && !hasAdminRole(session.roles)) {
       return (
-        <Screen title="Access denied">
-          <p>You need administrator access to view this page.</p>
+        <Recovery
+          code="403"
+          message="You need administrator access to view this page. Contact your workspace administrator if you need access."
+        >
           <Link to={ROUTES.app.dashboard}>Return to dashboard</Link>
-        </Screen>
+          <ReturnHome />
+        </Recovery>
       )
     }
     return <Outlet />

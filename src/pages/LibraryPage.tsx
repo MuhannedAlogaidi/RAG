@@ -205,6 +205,10 @@ function FeedbackSamples() {
   return (
     <>
       <Card>
+        <h3>Error pages</h3>
+        <Link to="/errors/404">Preview six HTTP errors and recovery actions</Link>
+      </Card>
+      <Card>
         <h3>Overlays</h3>
         <div className="actions">
           <Dialog trigger="Open dialog" title="Application received">

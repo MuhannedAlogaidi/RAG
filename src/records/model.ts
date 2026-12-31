@@ -244,12 +244,6 @@ export function project(rows: Entry[], folder: Folder, q: string, phase: string)
   )
 }
 export const problems = {
-  '400': ['Invalid request', 'Check the record address and try again.'],
-  '401': ['Sign-in required', 'Choose a demo account to continue in the portal.'],
-  '403': ['Access denied', 'This account cannot open the requested screen.'],
-  '404': ['Record not found', 'The requested record is unavailable in this tab.'],
-  '500': ['Something went wrong', 'The simulated server could not finish this request.'],
-  '503': ['Service unavailable', 'This service is temporarily unavailable. Try again.'],
   offline: [
     'You are offline',
     'Reconnect to resume the workspace. Your saved records stay in this tab.',

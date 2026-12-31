@@ -1,3 +1,5 @@
+import { ErrorPreview } from './demo/errors/ErrorPreview'
+import { codes } from './pages/errors/status'
 import { Legal, documents } from './demo/legal/Legal'
 import { Landing } from './demo/hub/Landing'
 import Workspace from './records/Workspace'
@@ -40,14 +42,19 @@ const createRouter = location.protocol === 'file:' ? createHashRouter : createBr
 export const router = createRouter([
   ...(simulated
     ? [
-        { path: '/records/:id?/:action?', element: <Workspace /> },
-        { path: '/workflow', element: <Workspace section="Workflow" /> },
-        { path: '/notifications', element: <Workspace section="Notifications" /> },
-        { path: '/transfer', element: <Workspace section="Import & export" /> },
-        { path: '/forms', element: <Workspace section="Forms" /> },
-        { path: '/files', element: <Workspace section="Files" /> },
-        { path: '/home', element: <Workspace section="Home" /> },
-        { path: '/dashboard', element: <Workspace section="Dashboard" /> },
+        {
+          errorElement: <RouteErrorPage />,
+          children: [
+            { path: '/records/:id?/:action?', element: <Workspace /> },
+            { path: '/workflow', element: <Workspace section="Workflow" /> },
+            { path: '/notifications', element: <Workspace section="Notifications" /> },
+            { path: '/transfer', element: <Workspace section="Import & export" /> },
+            { path: '/forms', element: <Workspace section="Forms" /> },
+            { path: '/files', element: <Workspace section="Files" /> },
+            { path: '/home', element: <Workspace section="Home" /> },
+            { path: '/dashboard', element: <Workspace section="Dashboard" /> },
+          ],
+        },
       ]
     : []),
   {
@@ -64,6 +71,12 @@ export const router = createRouter([
             ? documents.map((page) => ({ path: 'legal/' + page, element: <Legal page={page} /> }))
             : []),
           ...(simulated ? [{ path: 'opportunities', element: <HomePage /> }] : []),
+          ...(simulated
+            ? codes.map((code) => ({
+                path: 'errors/' + code,
+                element: <ErrorPreview key={code} code={code} />,
+              }))
+            : []),
           ...(simulated ? [{ path: 'ui', element: <LibraryPage /> }] : []),
           { path: ROUTE_SEGMENTS.about, element: <AboutPage /> },
           { path: ROUTE_SEGMENTS.applicant, element: <ApplicantPage /> },
