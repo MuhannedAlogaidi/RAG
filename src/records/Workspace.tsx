@@ -1,3 +1,4 @@
+import { RecordExtras } from '../demo/examples/RecordExtras'
 import { scenarios, SystemDemo } from '../demo/system/SystemDemo'
 import { Recovery } from '../pages/errors/Recovery'
 import { codes, statusCode } from '../pages/errors/status'
@@ -573,6 +574,7 @@ export default function Workspace({
                     items={['Overview', 'Related', 'Activity']}
                     panels={[
                       <Stack key="info" gap={20}>
+                        <RecordExtras id={item.id} />
                         <div className="rec-row">
                           <Mark row={item} />
                           {item.group} · REC-{item.id}

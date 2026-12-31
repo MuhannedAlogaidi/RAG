@@ -1,5 +1,7 @@
 # Orbit design gallery
 
+[Browse all 80 features](catalog.md) · Open `/ui?example=80` in the React demo for the searchable catalog.
+
 [Milestone summary and page-by-page index](Orbit_Milestone_Summary.pdf) · [Interactive UI practice](Orbit_UI_Practice.html)
 
 Download the practice HTML and open it in a browser. Use fictional data only. Reloading resets the demo.

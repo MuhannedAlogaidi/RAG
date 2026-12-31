@@ -314,7 +314,7 @@ export default function LibraryPage() {
   const Panel = panels[group]
   return (
     <Screen title="UI library" className="library">
-      <Link className="ex-result" to="/ui?example=58">
+      <Link className="ex-result" to="/ui?example=80">
         Browse interactive examples →
       </Link>
       <ButtonGroup label="Component category" options={groups} value={group} onChange={setGroup} />

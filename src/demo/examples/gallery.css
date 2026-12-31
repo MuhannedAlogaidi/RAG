@@ -112,3 +112,131 @@
     gap: 6px;
   }
 }
+.orbit-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  margin: 16px auto;
+  text-align: center;
+}
+.orbit-days button {
+  min-width: 0;
+  padding: 0;
+  font-size: clamp(12px, 3vw, 16px);
+  border-radius: 6px;
+}
+.ex-box [draggable='true'] {
+  cursor: grab;
+}
+.ex-body {
+  overflow-wrap: anywhere;
+}
+.ex-body .ex-row > * {
+  max-width: 100%;
+}
+.orbit-drop {
+  border: 1px dashed var(--muted);
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+.orbit-node {
+  padding-block: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.orbit-node:hover,
+.orbit-node[aria-selected='true'] {
+  background: var(--wash);
+  color: var(--accent);
+}
+@media (min-width: 980px) {
+  .ex-grid.orbit-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .orbit-board .ex-box,
+  .orbit-board .ex-result {
+    padding: 10px;
+  }
+  .orbit-board .ex-box h2 {
+    font-size: 1.1rem;
+  }
+  .orbit-board .ex-result {
+    font-size: 0.9rem;
+  }
+}
+.orbit-group {
+  margin-top: 32px;
+}
+.orbit-group h2 {
+  font-size: var(--type-title);
+}
+.orbit-index {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 2vw, 20px);
+  padding: 15px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.orbit-index > span {
+  font-size: 0.875rem;
+  line-height: 36px;
+  width: 36px;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: 700;
+  background: var(--wash);
+}
+.orbit-index a {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+}
+.orbit-index p {
+  margin: 0;
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+  font-size: 0.9rem;
+}
+.orbit-index:hover a {
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+.orbit-index {
+  position: relative;
+  color: var(--accent);
+}
+.orbit-index a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.orbit-filters .ui-field {
+  margin: 0;
+}
+.orbit-filters {
+  align-items: end;
+}
+.ex-gallery:has(.orbit-filters) .ex-head button {
+  display: none;
+}
+@media (max-width: 540px) {
+  .ex-gallery:has(.orbit-filters) {
+    margin-top: 0;
+  }
+  .ex-gallery:has(.orbit-filters) .ex-head {
+    margin: 14px 0;
+  }
+  .orbit-group h2 {
+    font-size: 1.2rem;
+  }
+  .orbit-index {
+    gap: 9px;
+  }
+}

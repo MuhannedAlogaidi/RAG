@@ -178,6 +178,7 @@ export function deleteDemoAccount(expectedId: string, password: string) {
         key === 'orbit.files.' + expectedId ||
         key === 'orbit.find.' + expectedId ||
         key.startsWith('orbit.wizard.v1.' + expectedId + '.') ||
+        key.startsWith('orbit.example.media.' + expectedId + '.') ||
         ['records', 'applications'].some((area) =>
           ['', '.chart'].some(
             (suffix) => key === 'orbit.widgets.' + area + '.' + expectedId + suffix
