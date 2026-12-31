@@ -1,3 +1,5 @@
+import { Gallery } from '../demo/examples/Gallery'
+import { useSearchParams } from 'react-router-dom'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -307,9 +309,14 @@ const exercises = {
 const panels = { Foundations, Controls, Tables, Feedback: FeedbackSamples, Sections }
 export default function LibraryPage() {
   const [group, setGroup] = useState<(typeof groups)[number]>('Foundations')
+  const [query] = useSearchParams()
+  if (query.has('example')) return <Gallery />
   const Panel = panels[group]
   return (
     <Screen title="UI library" className="library">
+      <Link className="ex-result" to="/ui?example=58">
+        Browse interactive examples →
+      </Link>
       <ButtonGroup label="Component category" options={groups} value={group} onChange={setGroup} />
       <section aria-label={group}>
         <p className="practice" aria-live="polite">

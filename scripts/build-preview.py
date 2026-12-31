@@ -34,6 +34,8 @@ screens = {
     'workspace': ('/', 'Workspace'),
 }
 mode = sys.argv[3] if len(sys.argv) > 3 else 'records'
+if mode.isdecimal() and Path('src/demo/examples', mode + '.tsx').is_file():
+    screens[mode] = ('/ui?example=' + mode, 'UI library · ' + mode)
 if mode not in screens:
     raise SystemExit('Choose records, auth, forms, workflow, account, admin, audit, integrations, billing, support, legal, errors, system, transfer or workspace')
 start, title = screens[mode]

@@ -1,10 +1,20 @@
+:root {
+  --type-display: clamp(2.25rem, 4vw, 3.25rem);
+  --type-heading: 1.875rem;
+  --type-title: 1.4375rem;
+  --type-lead: 1.125rem;
+  --type-body: 1rem;
+  --type-control: 0.9375rem;
+  --type-small: 0.875rem;
+  --type-caption: 0.75rem;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
   font:
-    16px/1.55 'Segoe UI',
+    var(--type-body)/1.55 'Segoe UI',
     Arial,
     sans-serif;
   background: #fff;
@@ -69,7 +79,7 @@ button,
   border-radius: 10px;
   line-height: 1.35;
   font-family: inherit;
-  font-size: 15px;
+  font-size: var(--type-control);
   font-weight: 600;
   min-height: 44px;
 }
@@ -149,7 +159,7 @@ footer,
 }
 nav {
   min-height: 78px;
-  font-size: 15px;
+  font-size: var(--type-control);
   font-weight: 600;
 }
 nav a:not(.primary) {
@@ -227,7 +237,7 @@ nav a:not(.primary):hover {
   background: #d47323;
 }
 .eyebrow {
-  font-size: 12px;
+  font-size: var(--type-caption);
   color: var(--accent);
   font-weight: 800;
   text-transform: uppercase;
@@ -241,14 +251,14 @@ h3 {
   margin: 0 0 18px;
 }
 h1 {
-  font-size: clamp(36px, 4vw, 52px);
+  font-size: var(--type-display);
 }
 h2 {
-  font-size: 30px;
+  font-size: var(--type-heading);
   margin: 32px 0 20px;
 }
 h3 {
-  font-size: 23px;
+  font-size: var(--type-title);
   margin: 24px 0 7px;
 }
 .bar {
@@ -276,7 +286,7 @@ small,
 small {
   margin-left: 6px;
   padding: 5px 10px;
-  font-size: 16px;
+  font-size: var(--type-body);
 }
 .grid {
   display: grid;
@@ -337,13 +347,13 @@ p,
 }
 .meta,
 footer {
-  font-size: 14px;
+  font-size: var(--type-small);
 }
 .lead {
-  font-size: 18px;
+  font-size: var(--type-lead);
 }
 article p {
-  font-size: 15px;
+  font-size: var(--type-control);
   margin: 14px 0 24px;
 }
 footer {
@@ -361,7 +371,7 @@ footer {
 }
 label,
 legend {
-  font-size: 14px;
+  font-size: var(--type-small);
   font-weight: 600;
   display: block;
 }
@@ -377,7 +387,7 @@ textarea {
   width: 100%;
   font: inherit;
   font-weight: 400;
-  font-size: 16px;
+  font-size: var(--type-body);
   line-height: 1.35;
   padding: 12px 14px;
   border: 1px solid var(--line);
@@ -491,7 +501,7 @@ pre {
     width: 100%;
     flex-wrap: wrap;
     gap: 14px 22px;
-    font-size: 14px;
+    font-size: var(--type-small);
   }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -543,7 +553,7 @@ pre {
     font-size: 26px;
   }
   .demo {
-    font-size: 12px;
+    font-size: var(--type-caption);
   }
   .actions {
     gap: 8px;
@@ -640,7 +650,7 @@ main:has(.hero) .demo {
     flex: 1;
     min-width: 0;
     width: 0;
-    font-size: 14px;
+    font-size: var(--type-small);
     padding: 10px 5px;
   }
   .accountLinks a:not(.primary) {
