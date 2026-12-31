@@ -58,7 +58,8 @@ export default function RootLayout() {
       <main tabIndex={-1} id="content">
         {simulated && (
           <div className="demo">
-            <i /> {settings.name} · {me?.name ?? 'Guest'} · Resets on reload
+            <i /> {settings.name} · {me?.name ?? 'Guest'} ·{' '}
+            {location.pathname.startsWith('/legal/') ? 'Demo policies' : 'Resets on reload'}
           </div>
         )}
         <div key={location.pathname}>

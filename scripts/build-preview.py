@@ -18,6 +18,7 @@ screens = {
     'auth': ('/auth/login', 'Login preview'),
     'forms': ('/forms', 'Forms and files'),
     'transfer': ('/transfer', 'Import and export'),
+    'legal': ('/legal/cookies', 'Legal and privacy'),
     'support': ('/auth/login?returnTo=%2Fapp%2Fsupport&sample=applicant', 'Support tickets'),
     'billing': ('/auth/login?returnTo=%2Fadmin%2Fbilling&sample=reviewer', 'Billing'),
     'integrations': ('/auth/login?returnTo=%2Fadmin%2Fintegrations&sample=reviewer', 'Integrations'),
@@ -29,7 +30,7 @@ screens = {
 }
 mode = sys.argv[3] if len(sys.argv) > 3 else 'records'
 if mode not in screens:
-    raise SystemExit('Choose records, auth, forms, workflow, account, admin, audit, integrations, billing, support, transfer or workspace')
+    raise SystemExit('Choose records, auth, forms, workflow, account, admin, audit, integrations, billing, support, legal, transfer or workspace')
 start, title = screens[mode]
 init = f"if(!location.hash) location.hash='{start}';"
 html = html.replace('Orbit Application Portal', f'Orbit · {title}')

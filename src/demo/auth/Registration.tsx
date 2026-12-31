@@ -97,6 +97,10 @@ export function Registration() {
           hint="Use 8 or more characters starting with demo-"
           error={submitted ? issues.password : ''}
         />
+        <p className="auth-final">
+          <Link to="/legal/terms">Terms of use</Link> ·{' '}
+          <Link to="/legal/privacy">Privacy notice</Link>
+        </p>
         <label className="check">
           <input
             type="checkbox"

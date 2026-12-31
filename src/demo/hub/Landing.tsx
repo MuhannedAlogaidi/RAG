@@ -192,6 +192,9 @@ export function Landing() {
           <Link to="/opportunities">Opportunities</Link>
           <Link to="/about">About</Link>
           <Link to="/auth/register">Register</Link>
+          <Link to="/legal/terms">Terms</Link>
+          <Link to="/legal/privacy">Privacy</Link>
+          <Link to="/legal/cookies">Cookie settings</Link>
         </div>
       </div>
     </div>

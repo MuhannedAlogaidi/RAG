@@ -1,3 +1,4 @@
+import { Legal, documents } from './demo/legal/Legal'
 import { Landing } from './demo/hub/Landing'
 import Workspace from './records/Workspace'
 import LibraryPage from './pages/LibraryPage'
@@ -59,6 +60,9 @@ export const router = createRouter([
         element: <PublicLayout />,
         children: [
           { index: true, element: simulated ? <Landing /> : <HomePage /> },
+          ...(simulated
+            ? documents.map((page) => ({ path: 'legal/' + page, element: <Legal page={page} /> }))
+            : []),
           ...(simulated ? [{ path: 'opportunities', element: <HomePage /> }] : []),
           ...(simulated ? [{ path: 'ui', element: <LibraryPage /> }] : []),
           { path: ROUTE_SEGMENTS.about, element: <AboutPage /> },

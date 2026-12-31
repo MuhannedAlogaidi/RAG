@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { readChoices } from '../legal/preferences'
 import { Link } from 'react-router-dom'
 import { SlidersHorizontal } from 'lucide-react'
 import { useWorkspace } from '../store'
@@ -86,6 +87,12 @@ export function Summary({ title, stats, totalLabel, storageName, defaults, targe
               Status chart
             </label>
           </fieldset>
+          {!readChoices().layouts && (
+            <p>
+              Changes last until you leave this page. Enable dashboard layouts in{' '}
+              <Link to="/legal/cookies">Cookie settings</Link> to keep them.
+            </p>
+          )}
           {!draft.length && <div role="alert">Select at least one summary widget.</div>}
           <div>
             <button

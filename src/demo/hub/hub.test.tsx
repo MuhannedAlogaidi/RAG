@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi, beforeAll, afterAll } from 'vitest'
 import { cleanup, render, screen, fireEvent, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 vi.hoisted(() => vi.stubEnv('MODE', 'demo'))
+import { saveChoices, allChoices } from '../legal/preferences'
 import { router } from '../../router'
 import { browserSession } from '../../services/auth/session'
 import { enter } from '../store'
@@ -70,6 +71,7 @@ it('opens only records matching the selected collection and phase', async () => 
   expect(screen.queryByText('Workspace permissions')).toBeNull()
 })
 it('allows cancel, save, persistence and restoring dashboard defaults', () => {
+  saveChoices(allChoices)
   visit('/dashboard')
   button('Customize')
   fireEvent.click(screen.getByLabelText('Status chart'))
@@ -98,6 +100,7 @@ it('prevents empty layouts and handles an empty dataset', () => {
   expect(screen.getByText('Save layout')).toBeDisabled()
 })
 it('uses keyboard suggestions and remembers only searches that were opened', async () => {
+  saveChoices(allChoices)
   visit('/home')
   fireEvent.keyDown(window, { key: 'k', ctrlKey: true })
   const field = screen.getByRole('combobox', { name: 'Search Orbit' })
@@ -129,11 +132,13 @@ it('filters by type, collection and status and lets users clear empty results', 
   expect(dialog.getByText('Suggested')).toBeVisible()
 })
 it('keeps application results and search history scoped to the active demo account', async () => {
+  saveChoices(allChoices)
   enter('applicant')
   visit('/home')
   const input = search('A-103')
   fireEvent.keyDown(input, { key: 'Enter' })
-  const note = await screen.findByText(/I would like to join/)
+  expect(sessionStorage.getItem('orbit.find.applicant')).toBe(JSON.stringify(['A-103']))
+  const note = await screen.findByText(/I would like to join/, {}, { timeout: 3000 })
   expect(note.closest('details')).toHaveAttribute('open')
   cleanup()
   enter('lee')

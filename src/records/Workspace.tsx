@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
+  ShieldCheck,
   ArrowRightLeft,
   Workflow as WorkflowIcon,
   Layers3,
@@ -369,6 +370,10 @@ export default function Workspace({
         <Link title="Opportunities" to="/opportunities">
           <Compass />
           <span>Opportunities</span>
+        </Link>
+        <Link title="Legal and privacy" to="/legal/cookies">
+          <ShieldCheck />
+          <span>Legal &amp; privacy</span>
         </Link>
         <Link title="Orbit landing page" to="/">
           <Orbit />

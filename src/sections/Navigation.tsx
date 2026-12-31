@@ -58,6 +58,13 @@ export function SiteFooter({ showLibrary = false }: { showLibrary?: boolean }) {
     <footer>
       Orbit Application Portal {showLibrary && <NavLink to="/ui">UI library</NavLink>}{' '}
       {showLibrary && <NavLink to="/app/support">Support</NavLink>}
+      {showLibrary && (
+        <div className="lg-links">
+          <NavLink to="/legal/terms">Terms</NavLink>
+          <NavLink to="/legal/privacy">Privacy</NavLink>
+          <NavLink to="/legal/cookies">Cookie settings</NavLink>
+        </div>
+      )}
       <span>Sample workspace · Use fictional data only</span>
     </footer>
   )

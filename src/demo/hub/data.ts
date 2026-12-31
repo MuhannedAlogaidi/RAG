@@ -1,3 +1,4 @@
+import { permits } from '../legal/preferences'
 import { pages as adminPages, pageTitles } from '../admin/policy'
 import { type Entry, groups, phases } from '../../records/model'
 import type { Submission } from '../store'
@@ -18,6 +19,7 @@ export function recordStats(rows: Entry[]) {
   )
 }
 export function savedList(key: string, fallback: string[]) {
+  if (!permits(key)) return fallback
   try {
     const data = JSON.parse(sessionStorage.getItem(key) ?? 'null')
     if (Array.isArray(data) && data.every((value) => typeof value === 'string'))
@@ -28,6 +30,7 @@ export function savedList(key: string, fallback: string[]) {
   return fallback
 }
 export function storeList(key: string, values: string[]) {
+  if (!permits(key)) return
   try {
     sessionStorage.setItem(key, JSON.stringify(values))
   } catch {
@@ -60,6 +63,9 @@ export function searchIndex(rows: Entry[], applications: Submission[], admin = f
     ['Trash', '/records?folder=Trash', 'Restore a deleted record'],
     ['Opportunities', '/opportunities', 'Browse the catalog'],
     ['UI library', '/ui', 'Components and controls'],
+    ['Terms of use', '/legal/terms', 'Demo agreement'],
+    ['Privacy notice', '/legal/privacy', 'How Orbit uses data'],
+    ['Cookie settings', '/legal/cookies', 'Manage storage and consent preferences'],
     ['My support tickets', '/app/support', 'Send feedback, track a request or reopen an issue'],
     ['My applications', '/app/dashboard', 'Personal dashboard'],
     ['Profile', '/app/profile', 'Edit your profile'],

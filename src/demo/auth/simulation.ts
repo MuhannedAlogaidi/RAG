@@ -35,12 +35,13 @@ export function lastEmail() {
   }
 }
 export function rememberEmail(email: string) {
-  if (!simulated) return
+  if (!simulated) return false
   try {
     if (validEmail(email)) localStorage.setItem(rememberedKey, demoEmail(email))
     else localStorage.removeItem(rememberedKey)
+    return true
   } catch {
-    /* Login still works with storage disabled. */
+    return false
   }
 }
 export function matches(account: Account, password: string) {
