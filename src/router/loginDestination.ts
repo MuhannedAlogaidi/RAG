@@ -4,7 +4,12 @@ import { hasAdminRole } from '../services/auth/roles'
 import { ROUTES } from './paths'
 
 export function appDestination(target: string) {
-  if (simulated && (target === '/app/settings/account' || target === '/app/settings/security'))
+  if (
+    simulated &&
+    (target === '/app/support' ||
+      target === '/app/settings/account' ||
+      target === '/app/settings/security')
+  )
     return target
   const { dashboard, profile, settings } = ROUTES.app
   return [dashboard, profile, settings].find((path) => path === target) ?? dashboard

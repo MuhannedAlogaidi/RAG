@@ -20,6 +20,7 @@ import { RequestReset, ResetPassword } from './demo/auth/Recovery'
 import RegisterPage from './pages/auth/RegisterPage'
 
 // app pages
+import { Support } from './demo/support/Support'
 import DashboardPage from './pages/app/DashboardPage'
 import ProfilePage from './pages/app/ProfilePage'
 import SettingsPage from './pages/app/SettingsPage'
@@ -90,6 +91,7 @@ export const router = createRouter([
           { path: ROUTE_SEGMENTS.app.settings, element: <SettingsPage /> },
           ...(simulated
             ? [
+                { path: 'support', element: <Support /> },
                 { path: 'settings/account', element: <SettingsPage section="account" /> },
                 { path: 'settings/security', element: <SettingsPage section="security" /> },
               ]

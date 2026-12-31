@@ -35,7 +35,10 @@ function PersonalDashboard({
   const [confirm, setConfirm] = useState('')
   return (
     <>
-      <p className="lead">Welcome back, {viewer.name}. Here’s where your applications stand.</p>
+      <p className="lead">
+        Welcome back, {viewer.name}. Here’s where your applications stand.{' '}
+        <Link to="/app/support">My support tickets</Link>
+      </p>
       <ApplicationStats applications={applications} />
       <SectionHeader title="My applications">
         <Link className="more" to="/opportunities">

@@ -27,6 +27,14 @@ import {
   type Subscription,
   type BillingAction,
 } from './admin/subscriptions'
+import {
+  createTicket,
+  sampleTickets,
+  updateTicket,
+  type Ticket,
+  type Submission as TicketInput,
+  type Update,
+} from './support/model'
 import type { Change, Entry } from '../records/model'
 import { allows, defaults, features, type Action, type Settings, type Status } from './admin/policy'
 import { demoEmail, validEmail } from './auth/email'
@@ -78,6 +86,7 @@ export type Submission = {
   preferences?: string[]
 }
 type Data = {
+  tickets: readonly Ticket[]
   billing?: Subscription
   connections: readonly Connection[]
   audit: readonly AuditEvent[]
@@ -104,6 +113,7 @@ function submitted(id: string, day: string, actor = 'applicant', name = 'Maya Ch
 }
 const reviewer = { actor: 'reviewer', name: 'Sam Rivera' }
 const initial: Data = {
+  tickets: sampleTickets(),
   billing: sampleSubscription(),
   connections: sampleConnections(),
   audit: [],
@@ -163,6 +173,7 @@ const initial: Data = {
   ],
 }
 const empty: Data = {
+  tickets: [],
   connections: [],
   audit: [],
   settings: defaults,
@@ -187,6 +198,43 @@ function useAccountState() {
   const state = useSyncExternalStore(subscribe, () => data)
   const me = state.people.find((p) => p.id === session.user?.id && p.status === 'Active')
   return { me, state }
+}
+export function useTickets(queue = false) {
+  const { me, state } = useAccountState()
+  if (!me) return []
+  if (queue) return allows(me, 'support', state.settings) ? state.tickets : []
+  return state.tickets.filter((row) => row.owner === me.id)
+}
+function saveTicket(actor: Person, row: Ticket, previous?: Ticket) {
+  const last = row.posts[row.posts.length - 1]
+  const changes =
+    previous?.status === row.status
+      ? []
+      : [{ field: 'Status', before: previous?.status ?? '—', after: row.status }]
+  const entry = event(
+    actor,
+    'Support',
+    'Ticket ' + last.action.toLowerCase(),
+    'Support ticket',
+    row.id,
+    changes,
+    last.at
+  )
+  save({ ...data, tickets: [row, ...data.tickets.filter((t) => t.id !== row.id)] }, entry)
+}
+export function submitTicket(input: TicketInput) {
+  const actor = current()
+  const row = createTicket(actor, 'T-' + (1001 + data.tickets.length), input)
+  saveTicket(actor, row)
+  return row.id
+}
+export function postTicket(expected: Ticket, kind: Update, message: string) {
+  const actor = current()
+  const row = data.tickets.find((t) => t.id === expected.id)
+  if (!row || (row.owner !== actor.id && !allows(actor, 'support', data.settings)))
+    throw Error('Ticket unavailable.')
+  if (row !== expected) throw Error('Ticket changed. Review the latest message and try again.')
+  saveTicket(actor, updateTicket(row, actor, kind, message), row)
 }
 export function useBilling() {
   const { me, state } = useAccountState()

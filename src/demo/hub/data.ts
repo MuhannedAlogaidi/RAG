@@ -60,6 +60,7 @@ export function searchIndex(rows: Entry[], applications: Submission[], admin = f
     ['Trash', '/records?folder=Trash', 'Restore a deleted record'],
     ['Opportunities', '/opportunities', 'Browse the catalog'],
     ['UI library', '/ui', 'Components and controls'],
+    ['My support tickets', '/app/support', 'Send feedback, track a request or reopen an issue'],
     ['My applications', '/app/dashboard', 'Personal dashboard'],
     ['Profile', '/app/profile', 'Edit your profile'],
     ['Settings', '/app/settings', 'Appearance, language and time zone preferences'],

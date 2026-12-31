@@ -1,8 +1,10 @@
 import { NavLink } from 'react-router-dom'
 import { AuditLog } from '../../demo/admin/AuditLog'
 import { Integrations } from '../../demo/admin/Integrations'
+import { Support } from '../../demo/support/Support'
 import { Billing } from '../../demo/admin/Billing'
 import {
+  LifeBuoy,
   CreditCard,
   Blocks,
   History,
@@ -32,6 +34,7 @@ const icons = {
   audit: History,
   integrations: Blocks,
   billing: CreditCard,
+  support: LifeBuoy,
 }
 const labels = { ...pageTitles, users: 'Users', permissions: 'Permissions', system: 'System' }
 export default function AdminUsersPage({ page = 'users' }: { page?: AdminPage }) {
@@ -78,6 +81,7 @@ export default function AdminUsersPage({ page = 'users' }: { page?: AdminPage })
           </div>
         </>
       )}
+      {page === 'support' && <Support queue />}
       {page === 'billing' && <Billing key={me.id} />}
       {page === 'integrations' && <Integrations key={me.id} />}
       {page === 'audit' && <AuditLog key={me.id} />}

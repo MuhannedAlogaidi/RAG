@@ -6,6 +6,7 @@ export const pages = [
   'audit',
   'integrations',
   'billing',
+  'support',
 ] as const
 export type AdminPage = 'users' | (typeof pages)[number]
 export const pageTitles: Record<AdminPage, string> = {
@@ -17,6 +18,7 @@ export const pageTitles: Record<AdminPage, string> = {
   audit: 'Audit logs',
   integrations: 'Integrations',
   billing: 'Billing',
+  support: 'Support queue',
 }
 export const features = {
   invitations: 'Invite users',
@@ -30,6 +32,7 @@ export const actions = {
   audit: 'View and export audit logs',
   integrations: 'Manage workspace connections',
   billing: 'Manage subscriptions and view invoices',
+  support: 'Manage all support tickets',
   access: 'Activate or suspend other accounts',
   roles: 'Grant or remove admin access for others',
   review: 'Review other applications',

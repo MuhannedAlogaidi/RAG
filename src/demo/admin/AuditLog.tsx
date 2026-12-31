@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  LifeBuoy,
   CreditCard,
   Blocks,
   ShieldCheck,
@@ -27,6 +28,7 @@ const icons = {
   Records: Layers,
   Integrations: Blocks,
   Billing: CreditCard,
+  Support: LifeBuoy,
 }
 const dateLabel = new Intl.DateTimeFormat('en-US', {
   month: 'short',

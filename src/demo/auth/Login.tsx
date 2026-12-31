@@ -28,7 +28,10 @@ export function DemoLogin() {
   const requested = search.get('returnTo')
   const workflow = requested === '/workflow' || requested === '/notifications'
   const preset =
-    workflow || requested === '/app/profile' || isAdminPath(requested ?? '')
+    workflow ||
+    requested === '/app/support' ||
+    requested === '/app/profile' ||
+    isAdminPath(requested ?? '')
       ? people.slice(0, 3).find((p) => p.id === search.get('sample'))
       : undefined
   const [email, setEmail] = useState(preset?.email ?? remembered)

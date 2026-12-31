@@ -1,0 +1,253 @@
+.sp-note,
+.sp-tools,
+.sp-author,
+.sp-meta,
+.sp-state,
+.sp-list h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sp-note {
+  margin: 16px 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sp-note svg {
+  color: var(--accent);
+  width: 19px;
+  flex: none;
+}
+.sp-note a {
+  margin-left: auto;
+}
+.sp-tools {
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.sp-tools :is(input, select) {
+  margin: 0;
+  font-size: 14px;
+  min-height: 42px;
+  padding: 8px 12px;
+}
+.sp-tools input {
+  max-width: 370px;
+  flex: 1 1 220px;
+}
+.sp-tools select {
+  width: 155px;
+}
+.sp-tools button {
+  margin-left: auto;
+  min-height: 42px;
+  font-size: 14px;
+  gap: 7px;
+}
+.sp-grid {
+  display: grid;
+  grid-template-columns: minmax(275px, 33%) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.sp .ad-card {
+  margin-top: 0;
+  min-width: 0;
+}
+.sp .sp-list {
+  padding: 10px;
+  max-height: 665px;
+  overflow: auto;
+}
+.sp .sp-list h2 {
+  margin: 10px 12px 18px;
+  font-size: 17px;
+}
+.sp-list h2 span {
+  background: var(--wash);
+  color: var(--accent);
+  font-size: 12px;
+  border-radius: 18px;
+  padding: 3px 9px;
+}
+.sp .sp-list button {
+  width: 100%;
+  flex-direction: column;
+  align-items: start;
+  border-color: transparent;
+  text-align: left;
+  padding: 13px;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.sp-list button strong {
+  font-size: 15px;
+  color: var(--ink);
+  width: 100%;
+}
+.sp-list button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--wash) 58%, var(--paper));
+  border-color: var(--accent);
+}
+.sp-meta {
+  width: 100%;
+  color: var(--muted);
+  font-size: 13px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sp-state {
+  background: #e4efff;
+  color: #155a9b;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.sp-state:before {
+  content: '';
+  border-radius: 50%;
+  background: currentColor;
+  width: 6px;
+  height: 6px;
+}
+.sp-state[data-status='Resolved'] {
+  background: #dcf7ee;
+  color: #0f6956;
+}
+.sp-state[data-status='In progress'] {
+  background: #fff0cf;
+  color: #80460d;
+}
+.sp .sp-thread h2 {
+  margin: 7px 0 18px;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+.sp-thread ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sp-thread li {
+  display: flex;
+  gap: 12px;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+}
+.sp-thread li > div {
+  min-width: 0;
+  flex: 1;
+}
+.sp-thread .avatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+}
+.sp-author {
+  font-size: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  gap: 5px 8px;
+  overflow-wrap: anywhere;
+}
+.sp-author strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+.sp-author time {
+  margin-left: auto;
+}
+.sp .sp-thread li p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  margin: 5px 0 0;
+  line-height: 1.6;
+}
+.sp-thread form {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.sp .ui-field {
+  margin: 0 0 14px;
+}
+.sp textarea {
+  font-size: 14px;
+  resize: vertical;
+}
+.sp .sp-compose {
+  max-width: 710px;
+  margin: 0 auto;
+}
+.sp .sp-back {
+  display: none;
+}
+.sp-notice:not(:empty) {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 12px 0;
+}
+.sp-empty {
+  text-align: center;
+}
+.sp-empty button {
+  margin-top: 16px;
+}
+@media (max-width: 780px) {
+  .sp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sp-grid[data-open='true'] .sp-list,
+  .sp-grid[data-open='false'] .sp-thread {
+    display: none;
+  }
+  .sp .sp-back {
+    display: inline-flex;
+    margin-bottom: 12px;
+    padding-left: 0;
+  }
+  .sp .sp-list {
+    max-height: none;
+  }
+  .sp-list button[aria-pressed='true']:not(:hover) {
+    background: var(--paper);
+    border-color: transparent;
+  }
+  .sp-note {
+    flex-wrap: wrap;
+  }
+  .sp-note a,
+  .sp-author time {
+    margin-left: 0;
+  }
+}
+@media (max-width: 510px) {
+  .sp-tools input {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .sp-tools select {
+    width: 46%;
+  }
+  .sp-tools button {
+    padding: 8px 10px;
+  }
+  .sp .sp-thread h2 {
+    font-size: 19px;
+  }
+  .sp-thread .avatar {
+    display: none;
+  }
+  .sp-author time {
+    width: 100%;
+  }
+}
+.sp-note span {
+  flex: 1 1 175px;
+}
