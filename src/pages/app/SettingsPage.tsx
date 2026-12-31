@@ -1,3 +1,4 @@
+import { ThemeControls } from '../../demo/account/Theme'
 import { useState } from 'react'
 import { Globe2 } from 'lucide-react'
 import { Choice, FormSection, Screen, Select } from '../../ui'
@@ -41,6 +42,8 @@ export default function SettingsPage({
 }
 function Preferences({ me }: { me: Person }) {
   const request = useRequest()
+  const [accent, setAccent] = useState(me.accent ?? 'Blue')
+  const [contrast, setContrast] = useState(me.contrast ?? false)
   const [language, setLanguage] = useState(me.language)
   const [zone, setZone] = useState(me.zone)
   const [now] = useState(() => new Date().toISOString())
@@ -52,7 +55,11 @@ function Preferences({ me }: { me: Person }) {
         feedback={<Feedback request={request} />}
         onSave={(fields) =>
           request.run(
-            () => preferences(fields.has('dark'), fields.has('compact'), language, zone),
+            () =>
+              preferences(fields.has('dark'), fields.has('compact'), language, zone, {
+                accent,
+                contrast,
+              }),
             'Preferences saved.'
           )
         }
@@ -60,6 +67,12 @@ function Preferences({ me }: { me: Person }) {
         <h2>Appearance</h2>
         <Choice kind="switch" label="Dark mode" name="dark" defaultChecked={me.dark} />
         <Choice kind="switch" label="Compact cards" name="compact" defaultChecked={me.compact} />
+        <ThemeControls
+          accent={accent}
+          contrast={contrast}
+          onAccent={setAccent}
+          onContrast={setContrast}
+        />
         <h2 className="acct-divider">Language and time</h2>
         <p>
           These preferences format dates in activity, timelines and notifications. The account menu

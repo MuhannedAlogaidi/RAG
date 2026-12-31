@@ -1,4 +1,4 @@
-.shell:has(.ex-gallery):not(.dark) {
+.shell:where(:has(.ex-gallery):not(.dark)) {
   --brand: #5443cb;
   --accent: #4d3abb;
   --ink: #1b2238;

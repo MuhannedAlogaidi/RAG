@@ -71,6 +71,8 @@ export type Person = ReturnType<typeof accountDefaults> & {
   admin: boolean
   compact: boolean
   dark: boolean
+  contrast?: boolean
+  accent?: string
 }
 export type Submission = {
   id: string
@@ -414,7 +416,13 @@ export function profile(name: string, bio: string, details?: Details) {
   update(next, 'Profile updated')
   publish(next)
 }
-export function preferences(dark: boolean, compact: boolean, language?: string, zone?: string) {
+export function preferences(
+  dark: boolean,
+  compact: boolean,
+  language?: string,
+  zone?: string,
+  theme?: { accent: string; contrast: boolean }
+) {
   const p = current()
   if (
     !languages.some((option) => option.value === (language ?? p.language)) ||
@@ -422,7 +430,7 @@ export function preferences(dark: boolean, compact: boolean, language?: string, 
   )
     throw Error('Choose a supported language and time zone.')
   update(
-    { ...p, dark, compact, language: language ?? p.language, zone: zone ?? p.zone },
+    { ...p, ...theme, dark, compact, language: language ?? p.language, zone: zone ?? p.zone },
     'Preferences saved'
   )
 }

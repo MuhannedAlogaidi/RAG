@@ -1,3 +1,4 @@
+import { themeClass } from '../demo/account/Theme'
 import { Notice, Button, Prompt } from '../ui'
 import { simulated, useViewer, useSettings } from '../demo/store'
 import { useLocation } from 'react-router-dom'
@@ -37,7 +38,7 @@ export default function RootLayout() {
   }
   if (simulated && location.pathname === '/') return <Outlet />
   return (
-    <div className={['shell', me?.dark ? 'dark' : '', me?.compact ? 'compact' : ''].join(' ')}>
+    <div className={['shell', themeClass(me ?? {}), me?.compact ? 'compact' : ''].join(' ')}>
       <a
         href="#content"
         className="skip"

@@ -660,3 +660,56 @@ main:has(.hero) .demo {
 .hub-trigger kbd[data-keys]::before {
   content: attr(data-keys);
 }
+.theme-preview:not(.dark) {
+  --ink: #051639;
+  --line: #d5dce6;
+  --paper: white;
+  --muted: #41516b;
+  --wash: #edf4ff;
+}
+:is(.shell, .theme-preview)[class*='accent-'] {
+  --action: #004abc;
+  --link-light: #004abc;
+  --link-dark: #9fcfff;
+}
+:is(.shell, .theme-preview).accent-Violet {
+  --action: #5732b8;
+  --link-light: #472298;
+  --link-dark: #d4bfff;
+}
+:is(.shell, .theme-preview).accent-Teal {
+  --action: #00645d;
+  --link-light: #00564f;
+  --link-dark: #78f5dd;
+}
+:is(.shell, .theme-preview)[class*='accent-']:not(.dark) {
+  --brand: var(--action);
+  --accent: var(--link-light);
+}
+:is(.shell, .theme-preview).dark[class*='accent-'] {
+  --brand: var(--action);
+  --accent: var(--link-dark);
+}
+:is(.shell, .theme-preview).strong-contrast {
+  --ink: #000;
+  --paper: #fff;
+  --muted: #111;
+  --line: #000;
+  --wash: #eee;
+  background: var(--paper);
+  color: var(--ink);
+}
+:is(.shell, .theme-preview).dark.strong-contrast {
+  --ink: white;
+  --paper: black;
+  --muted: white;
+  --line: white;
+  --wash: #171717;
+}
+.strong-contrast :is(button, .primary, input, textarea, select) {
+  border: 2px solid var(--ink);
+}
+.strong-contrast :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}

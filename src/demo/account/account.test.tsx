@@ -150,3 +150,13 @@ it('honors the two-step choice at sign-in and restores the challenge when enable
   expect(await screen.findByLabelText('Verification code')).toBeVisible()
   expect(browserSession.getSnapshot().status).toBe('guest')
 })
+it('applies contrast and accent choices to the signed-in shell', async () => {
+  enter('lee')
+  visit('/app/settings')
+  await screen.findByLabelText('Accent color')
+  fill('Accent color', 'Teal')
+  fireEvent.click(screen.getByLabelText('High contrast'))
+  click('Save preferences')
+  await screen.findByText('Preferences saved.')
+  expect(document.querySelector('.shell')).toHaveClass('strong-contrast', 'accent-Teal')
+})
