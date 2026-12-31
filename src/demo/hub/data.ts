@@ -63,6 +63,7 @@ export function searchIndex(rows: Entry[], applications: Submission[], admin = f
     ['Trash', '/records?folder=Trash', 'Restore a deleted record'],
     ['Opportunities', '/opportunities', 'Browse the catalog'],
     ['UI library', '/ui', 'Components and controls'],
+    ['System states', '/system/offline', 'Offline, maintenance and reconnect'],
     ['Error pages', '/errors/404', 'Recovery actions for 400, 401, 403, 404, 500 and 503'],
     ['Terms of use', '/legal/terms', 'Demo agreement'],
     ['Privacy notice', '/legal/privacy', 'How Orbit uses data'],

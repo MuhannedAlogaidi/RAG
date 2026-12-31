@@ -1,3 +1,5 @@
+import { SystemPreview } from './demo/system/SystemPreview'
+import { scenarios } from './demo/system/SystemDemo'
 import { ErrorPreview } from './demo/errors/ErrorPreview'
 import { codes } from './pages/errors/status'
 import { Legal, documents } from './demo/legal/Legal'
@@ -75,6 +77,12 @@ export const router = createRouter([
             ? codes.map((code) => ({
                 path: 'errors/' + code,
                 element: <ErrorPreview key={code} code={code} />,
+              }))
+            : []),
+          ...(simulated
+            ? scenarios.map((mode) => ({
+                path: 'system/' + mode,
+                element: <SystemPreview key={mode} mode={mode} />,
               }))
             : []),
           ...(simulated ? [{ path: 'ui', element: <LibraryPage /> }] : []),

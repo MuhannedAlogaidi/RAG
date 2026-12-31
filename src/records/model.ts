@@ -243,10 +243,3 @@ export function project(rows: Entry[], folder: Folder, q: string, phase: string)
       [r.title, r.notes, r.group, 'REC-' + r.id, ...r.tags].join(' ').toLowerCase().includes(phrase)
   )
 }
-export const problems = {
-  offline: [
-    'You are offline',
-    'Reconnect to resume the workspace. Your saved records stay in this tab.',
-  ],
-  maintenance: ['Maintenance in progress', 'The demo is paused. Resume when you are ready.'],
-}

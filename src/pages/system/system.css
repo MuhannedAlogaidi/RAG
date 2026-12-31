@@ -1,0 +1,71 @@
+.system-panel {
+  --brand: #5646d2;
+  --accent: #5440c8;
+  --wash: #f0edff;
+}
+.dark .system-panel {
+  --accent: #c3bbff;
+  --wash: #27395b;
+}
+.system-panel[data-state='ready'] .recovery-label {
+  color: #08715a;
+}
+.system-panel[data-state='maintenance'] .recovery-label {
+  color: #a45012;
+}
+.dark .system-panel[data-state='ready'] .recovery-label {
+  color: #7ce8c6;
+}
+.dark .system-panel[data-state='maintenance'] .recovery-label {
+  color: #ffbc85;
+}
+.system-panel .recovery-label {
+  letter-spacing: 0.02em;
+}
+.system-panel .recovery-art svg {
+  width: 28px;
+  height: 28px;
+}
+.system-panel .recovery-actions button:disabled {
+  cursor: wait;
+}
+.system-feedback:not(:empty) {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+dialog.system-dialog {
+  width: min(940px, 94vw);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+}
+.system-dialog::backdrop {
+  background: #0e1637a6;
+}
+.system-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  max-width: 94vw;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #182440;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .system-panel.recovery {
+    padding: 20px;
+  }
+  .system-panel.recovery .recovery-art {
+    width: 155px;
+  }
+}

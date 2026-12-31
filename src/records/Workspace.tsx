@@ -1,6 +1,7 @@
+import { scenarios, SystemDemo } from '../demo/system/SystemDemo'
 import { Recovery } from '../pages/errors/Recovery'
 import { codes, statusCode } from '../pages/errors/status'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   ShieldCheck,
@@ -48,7 +49,6 @@ import {
   readRecords,
   writeRecords,
   project,
-  problems,
 } from './model'
 import { SplitButton, Banner, Popover, Divider, Stack, Tabs, Dialog } from './Controls'
 import { recordActor, logRecordChange } from '../demo/store'
@@ -114,12 +114,14 @@ export default function Workspace({
   const folder = folders.find((v) => v === params.get('folder')) || 'All records'
   const view = views.find((v) => v === params.get('view')) || 'Table'
   const phase = phases.find((v) => v === params.get('phase')) || ''
-  const [offline, disconnected] = useState(!navigator.onLine)
-  const problemKey = offline ? 'offline' : problem
+  const resume = useCallback(() => {
+    setProblem('')
+    document.getElementById('workspace')?.focus({ preventScroll: true })
+  }, [])
   const item = rows.find((r) => String(r.id) === id)
   const creating = id === 'new'
   const editing = action === 'edit' && item && !item.deleted
-  const issue = problemKey || ((id && !creating && !item) || (action && !editing) ? '404' : '')
+  const issue = problem || ((id && !creating && !item) || (action && !editing) ? '404' : '')
   const back = '/records' + search
   const list = project(rows, folder, query, phase)
   if (ascending !== null) list.sort((a, b) => a.title.localeCompare(b.title) * (ascending ? 1 : -1))
@@ -127,14 +129,8 @@ export default function Workspace({
   const page = Math.min(pages, Math.max(1, parseInt(params.get('page') || '1') || 1))
   const shown = list.slice((page - 1) * pageSize, page * pageSize)
   useEffect(() => {
-    const off = () => disconnected(true),
-      on = () => disconnected(false)
-    window.addEventListener('offline', off)
-    window.addEventListener('online', on)
     return () => {
       pending.current?.abort()
-      window.removeEventListener('offline', off)
-      window.removeEventListener('online', on)
     }
   }, [])
   useEffect(() => {
@@ -409,7 +405,7 @@ export default function Workspace({
     </Link>
   )
   const code = statusCode(issue)
-  const active = issue === 'offline' || issue === 'maintenance' ? problems[issue] : undefined
+  const active = scenarios.find((mode) => mode === issue)
   const sorting = (
     <button
       className="sort"
@@ -521,26 +517,7 @@ export default function Workspace({
               )}
             </Recovery>
           )}
-          {active && (
-            <div className="rec-box">
-              <h1>{active[0]}</h1>
-              <p>{active[1]}</p>
-              <Stack row>
-                <button
-                  className="filled"
-                  onClick={() => {
-                    disconnected(!navigator.onLine)
-                    setProblem('')
-                  }}
-                >
-                  {offline ? 'Check connection' : 'Resume workspace'}
-                </button>
-                <Link to="/records" onClick={() => setProblem('')}>
-                  All records
-                </Link>
-              </Stack>
-            </div>
-          )}
+          {active && <SystemDemo mode={active} key={active} resume={resume} />}
           <div hidden={!!active || !!code}>
             {section === 'Home' ? (
               <Home rows={rows} />
@@ -848,7 +825,7 @@ export default function Workspace({
           </label>
           <h3>Preview a system state</h3>
           <Stack row gap={8}>
-            {[...codes, ...Object.keys(problems)].map((x) => (
+            {[...codes, ...scenarios].map((x) => (
               <button
                 key={x}
                 onClick={() => {

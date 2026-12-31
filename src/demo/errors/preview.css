@@ -1,4 +1,4 @@
-.shell:has(.error-preview) {
+.shell:has(.error-preview, .sys-preview) {
   --brand: #5646d2;
   --accent: #5040c3;
   --ink: #1c233a;
@@ -7,7 +7,7 @@
   --wash: #efedff;
   background: #f7f8fc;
 }
-.shell.dark:has(.error-preview) {
+.shell.dark:has(.error-preview, .sys-preview) {
   --accent: #c3bbff;
   --ink: #f5f7ff;
   --muted: #bbc8de;

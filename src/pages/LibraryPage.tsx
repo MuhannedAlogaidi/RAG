@@ -205,6 +205,10 @@ function FeedbackSamples() {
   return (
     <>
       <Card>
+        <h3>System states</h3>
+        <Link to="/system/offline">Try offline and maintenance recovery</Link>
+      </Card>
+      <Card>
         <h3>Error pages</h3>
         <Link to="/errors/404">Preview six HTTP errors and recovery actions</Link>
       </Card>
