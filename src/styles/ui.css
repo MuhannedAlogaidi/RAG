@@ -454,3 +454,29 @@ progress,
 .ui-range > div {
   min-width: 0;
 }
+.help-anchor {
+  position: relative;
+  display: inline-block;
+}
+.help-anchor > div {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  width: min(240px, 72vw);
+  z-index: 20;
+}
+.help-anchor > [role='tooltip'] {
+  background: #17233b;
+  color: white;
+  font-size: 14px;
+}
+@media (max-width: 650px) {
+  .help-anchor {
+    width: 100%;
+  }
+}
