@@ -446,3 +446,11 @@ progress,
 .ui-star svg {
   pointer-events: none;
 }
+.ui-range {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 16px;
+}
+.ui-range > div {
+  min-width: 0;
+}
